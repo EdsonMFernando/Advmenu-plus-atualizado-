@@ -13,6 +13,9 @@ on:
       - "android-project/tools/sync-hbmame.sh"
       - "patches-hbm/**"
       - ".github/workflows/hbm-port-build.yml"
+    paths-ignore:
+      - "**/*.md"
+      - "logs/**"
   workflow_dispatch:
 
 permissions:
