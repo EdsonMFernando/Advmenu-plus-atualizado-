@@ -96,7 +96,10 @@ devices). Nao ha atalho de "colar": e preciso portar o nucleo novo.
     `"language.h"` de `ui/ui.h` resolver no util (sem o
     `using util::lang_translate`) e `luaengine.cpp` falhar; agora `lib/util`
     esta so nos blocos de alvo, depois de `frontend/mame`.
-- [ ] Fase 4 (parte 2 — glue)
+- [x] Fase 4 (parte 2 — glue do APK avulso) **ALCANÇADA**: alvo `main` SHARED
+    com `HBM_APK_GLUE=ON` (whole-archive das 5 libs + SDL2 estatico) e o
+    `glue/hbmmain.cpp` (HOME/cwd no dlopen); projeto Gradle proprio em
+    `android-project-hbm/` (pacote `com.edsonmfernando.hbmame`) no CI
   - **fundo do menu de navegacao interno**: a UI interna do MAME/HBMAME
     carrega `background.jpg` (depois `background.png`) DA RAIZ do emulador
     quando `use_background = 1` (padrao ja ligado,`moptions.cpp:77`) na tela
@@ -104,14 +107,13 @@ devices). Nao ha atalho de "colar": e preciso portar o nucleo novo.
     ja guarda o `background.jpg` oficial (dragao em fogo, Full HD, Full-bleed)
     para ser instalado na raiz de arquivos do APK avulso na Fase 4 — igual ao
     que o Advmenu usa no tema (`art/background_hbmame.jpg`)
-- [ ] Fase 5 (build verde)
-
-- [ ] Fase 5 (build verde) — CI pronto e atualizado: o workflow
-  `.github/workflows/hbm-port-build.yml` (manual, aba Actions) baixa o
-  vendor fixado e compila `hbmcore + hbmemu + hbmosd + hbmfrontend` E o
-  `libmain.so` do APK avulso (`-DHBM_APK_GLUE=ON`) com o clang do NDK
-  em arm64-v8a e armeabi-v7a, subindo o log de erros como artefato para
-  corrigir por lotes
+- [~] Fase 5 (build verde) — EM ITERACAO: o workflow
+  `.github/workflows/hbm-port-build.yml` roda automaticamente a cada push
+  do port (e manualmente), com fail-fast desligado (as 2 ABIs compilam
+  ate o fim), e compila `hbmcore + hbmemu + hbmosd + hbmfrontend +
+  hbmdrivers` E o `libmain.so` do APK avulso (`-DHBM_APK_GLUE=ON`) com o
+  clang do NDK; em falha o log completo e publicado em `logs/` (Contents
+  API) para correcao por lotes
 
 - [~] Fase 2.6 (core libretro proprio) — PARTE 1 ALCANCADA: o
   `hbm-port/libretro/hbmame_libretro.cpp` implementa a API retro_*
