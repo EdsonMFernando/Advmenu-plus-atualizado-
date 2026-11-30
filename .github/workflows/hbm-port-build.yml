@@ -1,10 +1,10 @@
 name: HBMAME port (CI)
 
-# Iteracao da Fase 5 (build verde) do port nativo HBMAME: roda manualmente
-# (aba Actions > Run workflow). Compila os alvos hbmcore/hbmemu/hbmosd/
-# hbmfrontend e — com HBM_APK_GLUE=ON — o libmain.so do APK avulso HBMAME
-# Android, com o clang do NDK; sobe o log de erros como artefato para
-# corrigir por lotes.
+# Iteracao da Fase 5 (build verde) do port nativo HBMAME: roda a cada push
+# no port (e manualmente). Compila hbmcore/hbmemu/hbmosd/hbmfrontend/
+# hbmdrivers, o libmain.so do APK avulso (HBM_APK_GLUE=ON) e o core
+# libretro (HBM_LIBRETRO=ON) com o clang do NDK, em arm64-v8a e armeabi-v7a.
+# Em falha, publica o log completo em logs/ via Contents API (aqui eu leio).
 on:
   push:
     paths:
@@ -21,6 +21,7 @@ permissions:
 jobs:
   hbmport:
     strategy:
+      fail-fast: false
       matrix:
         abi: [arm64-v8a, armeabi-v7a]
     runs-on: ubuntu-latest
@@ -53,43 +54,29 @@ jobs:
             > build-${{ matrix.abi }}.log 2>&1
           rc=$?
           tail -n 400 build-${{ matrix.abi }}.log
-          if [ $rc -ne 0 ]; then
-            {
-              echo "### Erros do build (${{ matrix.abi }})"
-              echo '```'
-              grep -m 60 -E "error:|Error:|undefined reference|fatal error" build-${{ matrix.abi }}.log | head -n 60
-              echo '```'
-              echo '<details><summary>ultimas 300 linhas</summary>'
-              echo '```'
-              tail -n 300 build-${{ matrix.abi }}.log
-              echo '```'
-              echo '</details>'
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
           exit $rc
 
-      - name: Publicar log via API (sem git client)
+      - name: Publicar log via API
         if: failure()
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          b64=$(base64 -w0 build-\${{ matrix.abi }}.log)
-          path="logs/build-\${{ matrix.abi }}-run\${{ github.run_number }}.log"
+          b64=$(base64 -w0 build-${{ matrix.abi }}.log)
+          path="logs/build-${{ matrix.abi }}-run${{ github.run_number }}.log"
           for i in 1 2 3 4 5; do
-            sha=$(curl -fsSL -H "Authorization: Bearer \$GH_TOKEN" \
-              "https://api.github.com/repos/\${{ github.repository }}/contents/\$path?ref=main" \
+            sha=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/$path?ref=main" \
               | grep -oE '"sha": *"[0-9a-f]+"' | grep -oE '[0-9a-f]{40}' || echo "")
-            body=$(printf '{"message":"CI log run %s","content":"%s","branch":"main"%s}' \
-              "\${{ github.run_number }}" "\$b64" \\
-              "$( [ -n "\$sha" ] && printf ',"sha":"%s"' "\$sha" )")
+            if [ -n "$sha" ]; then extra=",\"sha\":\"$sha\""; else extra=""; fi
+            body=$(printf '{"message":"CI log","content":"%s","branch":"main"%s}' "$b64" "$extra")
             code=$(curl -s -o /dev/null -w "%{http_code}" -X PUT \
-              -H "Authorization: Bearer \$GH_TOKEN" \
-              "https://api.github.com/repos/\${{ github.repository }}/contents/\$path" \
-              -d "\$body")
-            [ "\$code" = "200" ] || [ "\$code" = "201" ] && break
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/$path" \
+              -d "$body")
+            echo "upload http=$code (tentativa $i)"
+            [ "$code" = "200" ] || [ "$code" = "201" ] && break
             sleep 3
           done
-          echo "upload rc=\$code"
 
       - name: Subir log de build como artefato
         if: always()
@@ -99,12 +86,15 @@ jobs:
           path: build-${{ matrix.abi }}.log
           if-no-files-found: error
 
-      - name: Subir libmain.so do APK HBMAME como artefato
+      - name: Subir libmain.so e core libretro como artefato
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: hbmame-libmain-${{ matrix.abi }}
-          path: build/${{ matrix.abi }}/libmain.so
+          path: |
+            build/${{ matrix.abi }}/libmain.so
+            build/${{ matrix.abi }}/libhbmame_libretro.so
+            android-project/hbm-port/build/${{ matrix.abi }}/libhbmame_libretro.so
           if-no-files-found: error
 
   hbm-apk:
@@ -122,8 +112,8 @@ jobs:
       - name: Instalar JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
           java-version: '17'
+          distribution: temurin
 
       - name: Instalar Gradle 8.7
         uses: gradle/actions/setup-gradle@v3
@@ -144,3 +134,4 @@ jobs:
           name: HBMAME-Android-apk
           path: android-project-hbm/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
