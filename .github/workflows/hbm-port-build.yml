@@ -58,27 +58,18 @@ jobs:
           tail -n 400 build-${{ matrix.abi }}.log
           exit $rc
 
-      - name: Publicar log via API
+      - name: Erros do compilador em anotacoes do run
         if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          b64=$(base64 -w0 build-${{ matrix.abi }}.log)
-          path="logs/build-${{ matrix.abi }}-run${{ github.run_number }}.log"
-          for i in 1 2 3 4 5; do
-            sha=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-              "https://api.github.com/repos/${{ github.repository }}/contents/$path?ref=main" \
-              | grep -oE '"sha": *"[0-9a-f]+"' | grep -oE '[0-9a-f]{40}' || echo "")
-            if [ -n "$sha" ]; then extra=",\"sha\":\"$sha\""; else extra=""; fi
-            body=$(printf '{"message":"CI log","content":"%s","branch":"main"%s}' "$b64" "$extra")
-            code=$(curl -s -o /dev/null -w "%{http_code}" -X PUT \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              "https://api.github.com/repos/${{ github.repository }}/contents/$path" \
-              -d "$body")
-            echo "upload http=$code (tentativa $i)"
-            [ "$code" = "200" ] || [ "$code" = "201" ] && break
-            sleep 3
+          LOG="build-${{ matrix.abi }}.log"
+          echo "### Erros (${{ matrix.abi }})" >> "$GITHUB_STEP_SUMMARY"
+          grep -n -m 12 -E 'error:|fatal error:|undefined reference' "$LOG" | head -n 12 | while IFS= read -r l; do
+            short=$(printf "%.240s" "$l")
+            echo "::error::$short"
+            echo "$short" >> "$GITHUB_STEP_SUMMARY"
           done
+          { echo
+            tail -n 80 "$LOG"; } >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Subir log de build como artefato
         if: always()
