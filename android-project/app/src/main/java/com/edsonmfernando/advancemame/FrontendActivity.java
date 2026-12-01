@@ -608,6 +608,8 @@ public class FrontendActivity extends Activity {
     private boolean storageGranted;
     private LinkedHashMap<String, File> themeDirs = new LinkedHashMap<>();
     private String activeTheme;
+    /** Visual da lista de jogos: false = lista normal, true = roleta de wheels (AdvMenu Plus). */
+    private boolean roletaMode;
     private boolean systemsMode;
     private boolean systemGamesMode;
     private boolean showFavs;
@@ -654,6 +656,8 @@ public class FrontendActivity extends Activity {
                 .getString("theme", null);
         activeTheme = savedTheme == null ? "NATIVO: adv-multi"
                 : (savedTheme.isEmpty() ? null : savedTheme);
+        roletaMode = getSharedPreferences("advmenu", Context.MODE_PRIVATE)
+                .getBoolean("roleta", false);
 
         adapter = new GameAdapter();
         loadAdapterAsync(true, null);
@@ -694,7 +698,6 @@ public class FrontendActivity extends Activity {
                 }
                 showGameMenu(position);
                 return true;
-            }
         });
         list.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -1395,7 +1398,6 @@ public class FrontendActivity extends Activity {
         list.setSelection(0);
         updateEmptyState();
         updateCount(0);
-        list.setVisibility(View.GONE);
         carousel.setGamesMode(false);
         carousel.setVisibility(View.VISIBLE);
         showGameName(null);
@@ -1700,6 +1702,8 @@ public class FrontendActivity extends Activity {
         labels.add("FAVORITOS: " + (showFavs ? "LIGADO" : "DESLIGADO"));
         labels.add(hasPhysicalController()
                 ? "GAMEPAD FISICO: DETECTADO" : "GAMEPAD FISICO: NAO DETECTADO");
+        labels.add("VISUAL DA LISTA: "
+                + (roletaMode ? "ROLETA DE WHEELS" : "LISTA CLASSICA"));
         labels.add("RECARREGAR JOGOS");
         themedDialog("CONFIGURACAO", labels, new android.content.DialogInterface.OnClickListener() {
             @Override
@@ -1718,6 +1722,8 @@ public class FrontendActivity extends Activity {
                     toggleFavs();
                 } else if (which == 7) {
                     reloadGames();
+                } else if (which == 8) {
+                    toggleRoleta();
                 }
             }
         });
@@ -2071,6 +2077,17 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
         }
     }
 
+    /** Liga/desliga o visual de roleta de wheels na lista de jogos (estilo AdvMenu Plus). */
+    private void toggleRoleta() {
+        roletaMode = !roletaMode;
+        getSharedPreferences("advmenu", Context.MODE_PRIVATE)
+                .edit().putBoolean("roleta", roletaMode).apply();
+        list.invalidateViews();
+        android.widget.Toast.makeText(this,
+                roletaMode ? "Visual: ROLETA DE WHEELS" : "Visual: LISTA CLASSICA",
+                android.widget.Toast.LENGTH_SHORT).show();
+    }
+
     /** Seletor de temas: padrao Advmenu + temas ES (pastas nativas ou do cartao). */
     private void showThemePicker() {
         ArrayList<String> names = new ArrayList<>();
@@ -2081,7 +2098,6 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
             names.add(k.toUpperCase(Locale.US));
             keys.add(k);
         }
-        final String[] arr = names.toArray(new String[0]);
         new android.app.AlertDialog.Builder(this)
                 .setTitle("TEMA (EMULATIONSTATION)")
                 .setItems(arr, new android.content.DialogInterface.OnClickListener() {
@@ -2782,7 +2798,6 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
                 new android.content.DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(android.content.DialogInterface dialog, int which) {
-                        openGameFile(system.games.get(which), system.key);
                     }
                 });
     }
@@ -2798,6 +2813,7 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
         }
     }
 
+    private void addNamedDirs(ArrayList<File> out, ArrayList<File> roots, String[] names) {
         for (File rootDir : roots) {
             File[] children = rootDir.listFiles();
             if (children == null) {
@@ -3482,7 +3498,6 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
         public int getCount() {
             return roms.size();
         }
-
         @Override
         public Object getItem(int position) {
             return roms.get(position);
@@ -3500,6 +3515,75 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
             row.setGravity(Gravity.CENTER);
             int pad = dp(sel ? 6 : 2);
             row.setPadding(dp(16), pad, dp(16), pad);
+
+            if (roletaMode) {
+                // Visual "roleta de wheels" (AdvMenu Plus): placas em roda,
+                // item central grande e colorido, vizinhos menores e apagados.
+                int dist = Math.abs(position - selected);
+                if (dist > 3) {
+                    dist = 3;
+                }
+                android.graphics.drawable.GradientDrawable plate =
+                        new android.graphics.drawable.GradientDrawable();
+                plate.setCornerRadius(dp(18));
+                int plateColor;
+                if (dist == 0) {
+                    plateColor = 0xFF2A4A66;   // selecionado
+                } else if (dist == 1) {
+                    plateColor = 0xFF1C2E40;
+                } else {
+                    plateColor = 0xFF131C28;
+                }
+                plate.setColor(plateColor);
+                plate.setStroke(dp(dist == 0 ? 3 : 1),
+                        dist == 0 ? COR_DETALHE : 0xFF3A4A5C);
+                row.setBackgroundDrawable(plate);
+                int vpad = dp(dist == 0 ? 10 : (dist == 1 ? 6 : 3));
+                row.setPadding(dp(20), vpad, dp(20), vpad);
+
+                if (emuListMode) {
+                    TextView dot = new TextView(FrontendActivity.this);
+                    dot.setText("\u25CF");
+                    dot.setTextSize(dist == 0 ? 30 : 20);
+                    dot.setTextColor(emuEnabled(roms.get(position))
+                            ? 0xFF35D06A : 0xFFE04848);
+                    dot.setShadowLayer(dp(2), 0, dp(1), Color.BLACK);
+                    LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT);
+                    dlp.rightMargin = dp(12);
+                    row.addView(dot, dlp);
+                }
+
+                Bitmap cover = emuListMode ? null : thumb(roms.get(position), dp(dist == 0 ? 56 : 40));
+                if (cover != null) {
+                    ImageView img = new ImageView(FrontendActivity.this);
+                    img.setImageBitmap(cover);
+                    img.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                            dp(dist == 0 ? 56 : 40), dp(dist == 0 ? 56 : 40));
+                    lp.rightMargin = dp(12);
+                    row.addView(img, lp);
+                }
+
+                TextView tv = new TextView(FrontendActivity.this);
+                tv.setText(titles.get(position));
+                tv.setSingleLine(true);
+                tv.setTypeface(Typeface.create("sans-serif-condensed",
+                        dist == 0 ? Typeface.BOLD : Typeface.NORMAL));
+                tv.setTextSize(dist == 0 ? 24 : (dist == 1 ? 17 : 13));
+                tv.setShadowLayer(dp(2), 0, dp(1), Color.BLACK);
+                if (dist == 0) {
+                    tv.setTextColor(COR_TEXTO);
+                } else if (dist == 1) {
+                    tv.setTextColor(0xFFB8C4D0);
+                } else {
+                    tv.setTextColor(0xFF5A6674);
+                }
+                row.addView(tv, new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                return row;
+            }
 
             if (emuListMode) {
                 TextView dot = new TextView(FrontendActivity.this);
