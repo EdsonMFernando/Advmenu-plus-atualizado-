@@ -1115,8 +1115,18 @@ public class FrontendActivity extends Activity {
             }
             return true;
         }
+        int act = actionForKey(keyCode);
+        if (act < 0 && keyCode == KeyEvent.KEYCODE_BUTTON_Y) act = 6;   // LB/PgUp
+        if (act < 0 && keyCode == KeyEvent.KEYCODE_BUTTON_X) act = 7;   // RB/PgDn
+        if (act >= 0 && handleAction(act, event)) {
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    /** Acao de navegacao (0..7) no carrossel OU na lista; reuso pelo joystick analogico. */
+    private boolean handleAction(int act, KeyEvent event) {
         if (carousel != null && carousel.getVisibility() == View.VISIBLE) {
-            int act = actionForKey(keyCode);
             if (act == 0 || act == 2) { carousel.move(-1); return true; }
             if (act == 1 || act == 3) { carousel.move(1); return true; }
             if (act == 4) {
@@ -1132,7 +1142,6 @@ public class FrontendActivity extends Activity {
             if (act == 7) { carousel.move(5); return true; }
         }
         if (list != null) {
-            int act = actionForKey(keyCode);
             if (act == 0) { sendKey(KeyEvent.KEYCODE_DPAD_UP); return true; }
             if (act == 1) { sendKey(KeyEvent.KEYCODE_DPAD_DOWN); return true; }
             if (act == 2) { sendKey(KeyEvent.KEYCODE_DPAD_LEFT); return true; }
@@ -1142,7 +1151,37 @@ public class FrontendActivity extends Activity {
             if (act == 6) { sendKey(KeyEvent.KEYCODE_PAGE_UP); return true; }
             if (act == 7) { sendKey(KeyEvent.KEYCODE_PAGE_DOWN); return true; }
         }
-        return super.onKeyDown(keyCode, event);
+        return false;
+    }
+
+    /** Gamepad analogico: alavanca/hat viram navegacao (sem precisar mapear). */
+    private long lastAxisAt = 0;
+
+    @Override
+    public boolean onGenericMotionEvent(MotionEvent ev) {
+        if ((ev.getSource() & android.view.InputDevice.SOURCE_CLASS_JOYSTICK) != 0) {
+            int act = -1;
+            float hx = ev.getAxisValue(MotionEvent.AXIS_HAT_X);
+            float hy = ev.getAxisValue(MotionEvent.AXIS_HAT_Y);
+            float lx = ev.getAxisValue(MotionEvent.AXIS_X);
+            float ly = ev.getAxisValue(MotionEvent.AXIS_Y);
+            if (hx < -0.5f) act = 2; else if (hx > 0.5f) act = 3;
+            else if (hy < -0.5f) act = 0; else if (hy > 0.5f) act = 1;
+            else if (lx < -0.6f) act = 2; else if (lx > 0.6f) act = 3;
+            else if (ly < -0.6f) act = 0; else if (ly > 0.6f) act = 1;
+            if (act >= 0) {
+                long now = android.os.SystemClock.uptimeMillis();
+                if (now - lastAxisAt > 160) {
+                    lastAxisAt = now;
+                    if (handleAction(act, null)) {
+                        return true;
+                    }
+                } else {
+                    return true;
+                }
+            }
+        }
+        return super.onGenericMotionEvent(ev);
     }
 
     /** Menu de navegacao de SISTEMAS/EMULADORES com o tema ativo; volta com o mesmo botao. */
@@ -1463,7 +1502,7 @@ public class FrontendActivity extends Activity {
         }
         PackageManager pm = getPackageManager();
         for (String[] alias : EMU_ALIASES) {
-            if (pm.getLaunchIntentForPackage(alias[0]) != null && !pkgs.contains(alias[0])) {
+            if (pinballAppPackage(alias[0]) != null && !pkgs.contains(alias[0])) {
                 pkgs.add(alias[0]);
                 apks.add(null);
                 labels.add("APP: " + alias[1]);
