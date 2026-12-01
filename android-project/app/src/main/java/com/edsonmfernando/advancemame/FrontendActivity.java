@@ -1098,6 +1098,17 @@ public class FrontendActivity extends Activity {
             mapTarget = -1;
             return true;
         }
+        if (keyCode == KeyEvent.KEYCODE_BUTTON_START && event != null
+                && event.getRepeatCount() > 0) {
+            return true; // START: ignora auto-repeat (evita ligar/desligar sozinho)
+        }
+        if (keyCode == KeyEvent.KEYCODE_BUTTON_START) {
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now - lastStartAt < 500) {
+                return true; // antirressalto: 1 toggle a cada 500ms
+            }
+            lastStartAt = now;
+        }
         if (keyCode == KeyEvent.KEYCODE_BUTTON_START && systemsMode
                 && carousel != null && carousel.getVisibility() == View.VISIBLE) {
             // START: aperta uma vez = LIGA; aperta de novo = DESLIGA
@@ -1156,6 +1167,9 @@ public class FrontendActivity extends Activity {
 
     /** Gamepad analogico: alavanca/hat viram navegacao (sem precisar mapear). */
     private long lastAxisAt = 0;
+
+    /** Antirressalto do START (liga/desliga sistema/emulador). */
+    private long lastStartAt = 0;
 
     @Override
     public boolean onGenericMotionEvent(MotionEvent ev) {
