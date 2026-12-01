@@ -31,7 +31,17 @@ jobs:
 
       - name: Compilar APK (arm64-v8a + armeabi-v7a)
         working-directory: android-project
-        run: gradle --no-daemon assembleDebug
+        run: |
+          set +e
+          gradle --no-daemon assembleDebug > /tmp/apk-build.log 2>&1
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            tail -n 60 /tmp/apk-build.log || true
+            grep -n -m 12 -E 'error:|erro|FAILURE|Compilation' /tmp/apk-build.log | while IFS= read -r l; do
+              echo "::error::$(printf '%.240s' "$l")"
+            done
+          fi
+          exit $rc
 
       - name: Publicar APK como artefato
         uses: actions/upload-artifact@v4
