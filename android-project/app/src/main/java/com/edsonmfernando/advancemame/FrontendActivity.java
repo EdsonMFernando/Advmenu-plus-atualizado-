@@ -1501,8 +1501,16 @@ public class FrontendActivity extends Activity {
             apks.add(null);
         }
         PackageManager pm = getPackageManager();
+        // UMA unica varredura de pacotes para todos os emuladores (o loop
+        // anterior enumerava todos os apps 36x e travava a UI — ANR).
+        final java.util.List<android.content.pm.PackageInfo> installedPkgs;
+        try {
+            installedPkgs = pm.getInstalledPackages(0);
+        } catch (Throwable ex) {
+            installedPkgs = new java.util.ArrayList<>();
+        }
         for (String[] alias : EMU_ALIASES) {
-            if (pinballAppPackage(alias[0]) != null && !pkgs.contains(alias[0])) {
+            if (!pkgs.contains(alias[0]) && emuPrefixInstalled(pm, installedPkgs, alias[0])) {
                 pkgs.add(alias[0]);
                 apks.add(null);
                 labels.add("APP: " + alias[1]);
@@ -2291,6 +2299,25 @@ public class FrontendActivity extends Activity {
             startActivity(pm.getLaunchIntentForPackage("com.winlator"));
             return true;
         }
+    }
+
+    /** Casa o prefixo do pacote em UMA unica varredura (sem ANR). */
+    private boolean emuPrefixInstalled(PackageManager pm,
+            java.util.List<android.content.pm.PackageInfo> installed, String prefix) {
+        String pre = prefix.toLowerCase(Locale.US);
+        for (android.content.pm.PackageInfo pi : installed) {
+            if (pi == null || pi.packageName == null) {
+                continue;
+            }
+            String p = pi.packageName.toLowerCase(Locale.US);
+            if (!p.startsWith(pre) && !p.contains(pre)) {
+                continue;
+            }
+            if (pm.getLaunchIntentForPackage(pi.packageName) != null) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Acha emulador instalado casando prefixos de pacote conhecidos. */
