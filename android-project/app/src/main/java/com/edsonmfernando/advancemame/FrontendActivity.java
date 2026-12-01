@@ -464,6 +464,121 @@ public class FrontendActivity extends Activity {
         SYSTEM_PACKAGES.put("retroarch", "com.retroarch");
     }
 
+    /**
+     * Rota do sistema -> nome do sistema no banco publico libretro-thumbnails
+     * (raw.githubusercontent.com), usado pelo scraping de capas (igual ao
+     * RetroArch). Sistemas fora do mapa (arcade/MAME) usam "Mame 2003 Plus".
+     */
+    private static final HashMap<String, String> LIBRETRO_SYSTEMS = new HashMap<>();
+    static {
+        LIBRETRO_SYSTEMS.put("nes", "Nintendo - Nintendo Entertainment System");
+        LIBRETRO_SYSTEMS.put("famicom", "Nintendo - Nintendo Entertainment System");
+        LIBRETRO_SYSTEMS.put("fds", "Nintendo - Family Computer Disk System");
+        LIBRETRO_SYSTEMS.put("snes", "Nintendo - Super Nintendo Entertainment System");
+        LIBRETRO_SYSTEMS.put("n64", "Nintendo - Nintendo 64");
+        LIBRETRO_SYSTEMS.put("gameboy", "Nintendo - Game Boy");
+        LIBRETRO_SYSTEMS.put("gb", "Nintendo - Game Boy");
+        LIBRETRO_SYSTEMS.put("gbc", "Nintendo - Game Boy Color");
+        LIBRETRO_SYSTEMS.put("gba", "Nintendo - Game Boy Advance");
+        LIBRETRO_SYSTEMS.put("nds", "Nintendo - Nintendo DS");
+        LIBRETRO_SYSTEMS.put("3ds", "Nintendo - Nintendo 3DS");
+        LIBRETRO_SYSTEMS.put("virtualboy", "Nintendo - Virtual Boy");
+        LIBRETRO_SYSTEMS.put("psx", "Sony - PlayStation");
+        LIBRETRO_SYSTEMS.put("ps1", "Sony - PlayStation");
+        LIBRETRO_SYSTEMS.put("ps2", "Sony - PlayStation 2");
+        LIBRETRO_SYSTEMS.put("ps3", "Sony - PlayStation 3");
+        LIBRETRO_SYSTEMS.put("psp", "Sony - PlayStation Portable");
+        LIBRETRO_SYSTEMS.put("psvita", "Sony - PlayStation Vita");
+        LIBRETRO_SYSTEMS.put("vita", "Sony - PlayStation Vita");
+        LIBRETRO_SYSTEMS.put("dreamcast", "Sega - Dreamcast");
+        LIBRETRO_SYSTEMS.put("saturn", "Sega - Saturn");
+        LIBRETRO_SYSTEMS.put("megadrive", "Sega - Mega Drive - Genesis");
+        LIBRETRO_SYSTEMS.put("genesis", "Sega - Mega Drive - Genesis");
+        LIBRETRO_SYSTEMS.put("mastersystem", "Sega - Master System - Mark III");
+        LIBRETRO_SYSTEMS.put("sms", "Sega - Master System - Mark III");
+        LIBRETRO_SYSTEMS.put("gamegear", "Sega - Game Gear");
+        LIBRETRO_SYSTEMS.put("segacd", "Sega - Mega-CD - Sega CD");
+        LIBRETRO_SYSTEMS.put("sega32x", "Sega - 32X");
+        LIBRETRO_SYSTEMS.put("neogeo", "SNK - Neo Geo");
+        LIBRETRO_SYSTEMS.put("neogeopocket", "SNK - Neo Geo Pocket");
+        LIBRETRO_SYSTEMS.put("wonderswan", "Bandai - WonderSwan");
+        LIBRETRO_SYSTEMS.put("wonderswancolor", "Bandai - WonderSwan Color");
+        LIBRETRO_SYSTEMS.put("atari2600", "Atari - 2600");
+        LIBRETRO_SYSTEMS.put("a2600", "Atari - 2600");
+        LIBRETRO_SYSTEMS.put("atari5200", "Atari - 5200");
+        LIBRETRO_SYSTEMS.put("atari7800", "Atari - 7800");
+        LIBRETRO_SYSTEMS.put("atarilynx", "Atari - Lynx");
+        LIBRETRO_SYSTEMS.put("atarijaguar", "Atari - Jaguar");
+        LIBRETRO_SYSTEMS.put("colecovision", "Coleco - ColecoVision");
+        LIBRETRO_SYSTEMS.put("intellivision", "Mattel - Intellivision");
+        LIBRETRO_SYSTEMS.put("vectrex", "GCE - Vectrex");
+        LIBRETRO_SYSTEMS.put("gamecube", "Nintendo - GameCube");
+        LIBRETRO_SYSTEMS.put("gc", "Nintendo - GameCube");
+        LIBRETRO_SYSTEMS.put("wii", "Nintendo - Wii");
+        LIBRETRO_SYSTEMS.put("wiiu", "Nintendo - Wii U");
+        LIBRETRO_SYSTEMS.put("switch", "Nintendo - Switch");
+        LIBRETRO_SYSTEMS.put("xbox", "Microsoft - Xbox");
+        LIBRETRO_SYSTEMS.put("xbox360", "Microsoft - Xbox 360");
+    }
+
+    /** Cor de marca por sistema: anel do sistema selecionado no carrossel. */
+    private static final HashMap<String, Integer> SYSTEM_COLORS = new HashMap<>();
+    static {
+        SYSTEM_COLORS.put("nes", 0xFFD2001C);
+        SYSTEM_COLORS.put("famicom", 0xFFB33A3A);
+        SYSTEM_COLORS.put("fds", 0xFFB33A3A);
+        SYSTEM_COLORS.put("snes", 0xFF5B4A9E);
+        SYSTEM_COLORS.put("n64", 0xFF3C6E47);
+        SYSTEM_COLORS.put("gameboy", 0xFF9BA65D);
+        SYSTEM_COLORS.put("gb", 0xFF9BA65D);
+        SYSTEM_COLORS.put("gbc", 0xFF8B3FA8);
+        SYSTEM_COLORS.put("gba", 0xFF6B5CA5);
+        SYSTEM_COLORS.put("nds", 0xFF7E8894);
+        SYSTEM_COLORS.put("3ds", 0xFFCC2E2E);
+        SYSTEM_COLORS.put("virtualboy", 0xFFD02E2E);
+        SYSTEM_COLORS.put("psx", 0xFF5A6B8C);
+        SYSTEM_COLORS.put("ps1", 0xFF5A6B8C);
+        SYSTEM_COLORS.put("ps2", 0xFF2B4C9B);
+        SYSTEM_COLORS.put("ps3", 0xFF2B4C9B);
+        SYSTEM_COLORS.put("psp", 0xFF4A5A6A);
+        SYSTEM_COLORS.put("psvita", 0xFF00A0E9);
+        SYSTEM_COLORS.put("vita", 0xFF00A0E9);
+        SYSTEM_COLORS.put("dreamcast", 0xFFCC6600);
+        SYSTEM_COLORS.put("saturn", 0xFF465AA4);
+        SYSTEM_COLORS.put("megadrive", 0xFF1C6BB5);
+        SYSTEM_COLORS.put("genesis", 0xFF1C6BB5);
+        SYSTEM_COLORS.put("mastersystem", 0xFF2E5FA3);
+        SYSTEM_COLORS.put("sms", 0xFF2E5FA3);
+        SYSTEM_COLORS.put("gamegear", 0xFF6A3FA0);
+        SYSTEM_COLORS.put("segacd", 0xFF3B7DBF);
+        SYSTEM_COLORS.put("sega32x", 0xFF444A57);
+        SYSTEM_COLORS.put("neogeo", 0xFFE8B32A);
+        SYSTEM_COLORS.put("neogeopocket", 0xFF8A5CC0);
+        SYSTEM_COLORS.put("wonderswan", 0xFF5E8FBF);
+        SYSTEM_COLORS.put("wonderswancolor", 0xFF3F6FB5);
+        SYSTEM_COLORS.put("atari2600", 0xFFD5442B);
+        SYSTEM_COLORS.put("a2600", 0xFFD5442B);
+        SYSTEM_COLORS.put("atari5200", 0xFFC25B3A);
+        SYSTEM_COLORS.put("atari7800", 0xFFB5522E);
+        SYSTEM_COLORS.put("atarilynx", 0xFF2E6E5A);
+        SYSTEM_COLORS.put("atarijaguar", 0xFFB5342E);
+        SYSTEM_COLORS.put("colecovision", 0xFFD98E2B);
+        SYSTEM_COLORS.put("intellivision", 0xFFC29A3B);
+        SYSTEM_COLORS.put("vectrex", 0xFF3F6FB5);
+        SYSTEM_COLORS.put("gamecube", 0xFF5C4E9E);
+        SYSTEM_COLORS.put("gc", 0xFF5C4E9E);
+        SYSTEM_COLORS.put("wii", 0xFF5FB8E8);
+        SYSTEM_COLORS.put("wiiu", 0xFF00A3E0);
+        SYSTEM_COLORS.put("switch", 0xFFE60012);
+        SYSTEM_COLORS.put("xbox", 0xFF107C10);
+        SYSTEM_COLORS.put("xbox360", 0xFF9BC848);
+    }
+
+    private static int brandColor(String key) {
+        Integer c = SYSTEM_COLORS.get(key);
+        return c == null ? 0xFF35D06A : c;
+    }
+
     private static final String[] GAME_FILE_EXTS = {
             ".zip", ".7z", ".rom", ".bin", ".iso", ".img", ".cue", ".chd", ".cso",
             ".nsp", ".xci", ".nca", ".nsz", ".xcz", ".pak", ".a26", ".a78", ".lnx", ".jag", ".j64",
@@ -583,7 +698,6 @@ public class FrontendActivity extends Activity {
         });
         list.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 adapter.selected = position;
                 list.invalidateViews();
             }
@@ -1284,7 +1398,6 @@ public class FrontendActivity extends Activity {
         list.setVisibility(View.GONE);
         carousel.setGamesMode(false);
         carousel.setVisibility(View.VISIBLE);
-        carousel.setSelectedIndex(adapter.selected, true);
         showGameName(null);
         updateSnapshotVisibility();
     }
@@ -1416,15 +1529,20 @@ public class FrontendActivity extends Activity {
     /** Toque longo no jogo: marca/desmarca favorito. */
     private void showGameMenu(final int position) {
         final String rom = adapter.romAt(position);
+        final File romFile = adapter.fileAt(position);
         boolean fav = isFavorite(rom);
         new android.app.AlertDialog.Builder(this)
                 .setTitle(adapter.titles.get(position))
                 .setItems(fav
-                                ? new String[]{"REMOVER DOS FAVORITOS"}
-                                : new String[]{"ADICIONAR AOS FAVORITOS"},
+                                ? new String[]{"REMOVER DOS FAVORITOS", "BAIXAR CAPA (internet)"}
+                                : new String[]{"ADICIONAR AOS FAVORITOS", "BAIXAR CAPA (internet)"},
                         new android.content.DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(android.content.DialogInterface dialog, int which) {
+                                if (which == 1) {
+                                    scrapeCover(rom, romFile);
+                                    return;
+                                }
                                 boolean now = !isFavorite(rom);
                                 getSharedPreferences("advmenu", Context.MODE_PRIVATE)
                                         .edit().putBoolean("fav:" + rom, now).apply();
@@ -1433,6 +1551,94 @@ public class FrontendActivity extends Activity {
                             }
                         })
                 .show();
+    }
+
+    /** Scraping estilo ES-DE: baixa a capa/snapshot do jogo em background. */
+    private void scrapeCover(final String rom, final File romFile) {
+        android.widget.Toast.makeText(this,
+                "Buscando capa de " + rom + "...",
+                android.widget.Toast.LENGTH_SHORT).show();
+        bgExec.execute(new Runnable() {
+            @Override
+            public void run() {
+                String saved = null;
+                try {
+                    saved = downloadCover(rom, romFile);
+                } catch (Throwable t) {
+                    android.util.Log.e("FrontendActivity", "scrapeCover", t);
+                }
+                final String ok = saved;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        android.widget.Toast.makeText(FrontendActivity.this,
+                                ok != null ? "Capa baixada (" + ok + ")"
+                                        : "Capa nao encontrada (confira a internet)",
+                                android.widget.Toast.LENGTH_SHORT).show();
+                        if (ok != null) {
+                            loadAdapterAsync(false, null);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    /**
+     * Baixa a arte do jogo do banco publico libretro-thumbnails (o mesmo que o
+     * RetroArch usa). Tenta Named_Boxarts (capa) e depois Named_Snaps (print).
+     * Salva em files/media/<sistema>/<rom>.png, onde o front-end ja procura.
+     */
+    private String downloadCover(String rom, File romFile) throws Exception {
+        String sysKey = systemGamesMode && currentSystem != null ? currentSystem.key : null;
+        String system = sysKey != null ? LIBRETRO_SYSTEMS.get(sysKey) : null;
+        if (system == null) {
+            system = "Mame 2003 Plus"; // arcade/MAME usa o nome curto da ROM
+        }
+        String name = romFile != null ? romFile.getName() : rom + ".zip";
+        int dot = name.lastIndexOf('.');
+        if (dot > 0) {
+            name = name.substring(0, dot);
+        }
+        File mediaDir = new File(getFilesDir(), "media");
+        if (sysKey != null && sysKey.length() > 0) {
+            mediaDir = new File(mediaDir, sysKey);
+        }
+        mediaDir.mkdirs();
+        String encName = java.net.URLEncoder.encode(name, "UTF-8").replace("+", "%20");
+        String encSys = java.net.URLEncoder.encode(system, "UTF-8").replace("+", "%20");
+        String[] kinds = {"Named_Boxarts", "Named_Snaps"};
+        for (String kind : kinds) {
+            String url = "https://raw.githubusercontent.com/libretro-thumbnails/"
+                    + encSys + "/master/" + kind + "/" + encName + ".png";
+            java.net.HttpURLConnection c = null;
+            try {
+                c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                c.setConnectTimeout(8000);
+                c.setReadTimeout(15000);
+                if (c.getResponseCode() != 200) {
+                    continue;
+                }
+                File dest = new File(mediaDir, rom + ".png");
+                java.io.InputStream in = c.getInputStream();
+                java.io.FileOutputStream out = new java.io.FileOutputStream(dest);
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                }
+                out.close();
+                in.close();
+                if (dest.length() > 0) {
+                    return kind.equals("Named_Boxarts") ? "capa" : "snapshot";
+                }
+            } finally {
+                if (c != null) {
+                    c.disconnect();
+                }
+            }
+        }
+        return null;
     }
 
     /**
@@ -1892,7 +2098,6 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
     }
 
     /**
-     * Dialogo com as cores do tema ativo: menus de SISTEMAS/EMULADORES e de jogos
      * de cada sistema ficam no mesmo visual do menu principal (tema aplicado).
      */
     private android.app.AlertDialog themedDialog(String title, ArrayList<String> labels,
@@ -2593,7 +2798,6 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
         }
     }
 
-    private void addNamedDirs(ArrayList<File> out, ArrayList<File> roots, String[] names) {
         for (File rootDir : roots) {
             File[] children = rootDir.listFiles();
             if (children == null) {
@@ -3074,8 +3278,11 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
                     if (sel) {
                         p.setStyle(Paint.Style.STROKE);
                         p.setStrokeWidth(dp(5));
-                        p.setColor(!forGames && systems.get(idx).games.isEmpty()
-                                ? 0xFFE04848 : 0xFF35D06A);
+                        if (!forGames && systems.get(idx).games.isEmpty()) {
+                            p.setColor(0xFFE04848); // sem jogos: vermelho
+                        } else {
+                            p.setColor(brandColor(systems.get(idx).key));
+                        }
                         canvas.drawCircle(cx, cy, r, p);
                     } else {
                         p.setStyle(Paint.Style.STROKE);
@@ -3291,7 +3498,6 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
             LinearLayout row = new LinearLayout(FrontendActivity.this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER);
-            boolean sel = position == selected;
             int pad = dp(sel ? 6 : 2);
             row.setPadding(dp(16), pad, dp(16), pad);
 

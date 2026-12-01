@@ -1,14 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- icone placeholder do AdvanceMAME -->
+<!-- Icone do Advmenu Android: cabeca de dragao dourada sobre fundo escuro -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
     android:height="48dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
+    <!-- fundo circular escuro -->
     <path
-        android:fillColor="#111318"
-        android:pathData="M4,4h40v40h-40z" />
+        android:fillColor="#0E1B2A"
+        android:pathData="M24,2 a22,22 0 1,0 0.001,0 z" />
+    <!-- anel da borda -->
     <path
-        android:fillColor="#3DDC84"
-        android:pathData="M14,16h4v4h4v-4h4v4h4v-4h4v16h-4v-4h-4v4h-4v-4h-4v4h-4z" />
+        android:strokeColor="#F5B942"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M24,4.4 a19.6,19.6 0 1,0 0.001,0 z" />
+    <!-- chifres -->
+    <path
+        android:fillColor="#E09A28"
+        android:pathData="M22,10 L27,3 L28,11 Z" />
+    <path
+        android:fillColor="#E09A28"
+        android:pathData="M29,12 L37,7 L33,15 Z" />
+    <!-- crista/escamas da nuca -->
+    <path
+        android:fillColor="#C8841E"
+        android:pathData="M33,16 L41,17 L35,21 Z" />
+    <path
+        android:fillColor="#C8841E"
+        android:pathData="M35,22 L42,25 L35,27 Z" />
+    <!-- cabeca: focinho aberto -->
+    <path
+        android:fillColor="#F5B942"
+        android:pathData="M7,20 L15,15 L20,11 L27,12 L34,16 L38,23 L34,28 L37,35 L28,32 L23,36 L20,28 L14,31 L13,26 L9,27 L11,23 Z" />
+    <!-- boca aberta (recorte escuro) -->
+    <path
+        android:fillColor="#0E1B2A"
+        android:pathData="M8,22 L15,23 L13,28 L9,26 Z" />
+    <!-- olho -->
+    <path
+        android:fillColor="#0E1B2A"
+        android:pathData="M22,18 L27,17 L28,21 L23,22 Z" />
+    <!-- brilho do olho -->
+    <path
+        android:fillColor="#F5B942"
+        android:pathData="M24.2,18.8 L25.8,18.4 L26.2,19.8 L24.6,20.2 Z" />
+    <!-- presa -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15,24 L17,24 L16,28 Z" />
 </vector>
