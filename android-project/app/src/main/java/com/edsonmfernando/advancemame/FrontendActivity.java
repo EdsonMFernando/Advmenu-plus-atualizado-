@@ -698,9 +698,11 @@ public class FrontendActivity extends Activity {
                 }
                 showGameMenu(position);
                 return true;
+            }
         });
         list.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 adapter.selected = position;
                 list.invalidateViews();
             }
@@ -815,6 +817,7 @@ public class FrontendActivity extends Activity {
             @Override
             public void onClick(View v) {
                 showThemePicker();
+            }
         });
         root.addView(themeBtn, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -2798,6 +2801,7 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
                 new android.content.DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(android.content.DialogInterface dialog, int which) {
+                        openGameFile(system.games.get(which), system.key);
                     }
                 });
     }

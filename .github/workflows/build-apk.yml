@@ -10,15 +10,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Restaurar icone dragao (base64 -> mipmap PNG)
+      - name: Restaurar icone dragao (base64 -> mipmap)
         run: |
+          set -e
           base64 -d android-project/icon/ic_launcher.png.b64 > /tmp/icon.jpg
-          mkdir -p android-project/app/src/main/res/mipmap-xxxhdpi android-project/app/src/main/res/mipmap-xxhdpi android-project/app/src/main/res/mipmap-xhdpi android-project/app/src/main/res/mipmap-hdpi android-project/app/src/main/res/mipmap-mdpi
-          convert /tmp/icon.jpg -resize 192x192^ -gravity center -extent 192x192 android-project/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          convert /tmp/icon.jpg -resize 144x144^ -gravity center -extent 144x144 android-project/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-          convert /tmp/icon.jpg -resize 96x96^ -gravity center -extent 96x96 android-project/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-          convert /tmp/icon.jpg -resize 72x72^ -gravity center -extent 72x72 android-project/app/src/main/res/mipmap-hdpi/ic_launcher.png
-          convert /tmp/icon.jpg -resize 48x48^ -gravity center -extent 48x48 android-project/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          R=android-project/app/src/main/res
+          mkdir -p $R/mipmap-xxxhdpi $R/mipmap-xxhdpi $R/mipmap-xhdpi $R/mipmap-hdpi $R/mipmap-mdpi
+          ok=0
+          if command -v magick >/dev/null 2>&1; then
+            magick /tmp/icon.jpg -resize 192x192^ -gravity center -extent 192x192 $R/mipmap-xxxhdpi/ic_launcher.png && ok=1
+            magick /tmp/icon.jpg -resize 144x144^ -gravity center -extent 144x144 $R/mipmap-xxhdpi/ic_launcher.png || true
+            magick /tmp/icon.jpg -resize 96x96^ -gravity center -extent 96x96 $R/mipmap-xhdpi/ic_launcher.png || true
+            magick /tmp/icon.jpg -resize 72x72^ -gravity center -extent 72x72 $R/mipmap-hdpi/ic_launcher.png || true
+            magick /tmp/icon.jpg -resize 48x48^ -gravity center -extent 48x48 $R/mipmap-mdpi/ic_launcher.png || true
+          elif command -v convert >/dev/null 2>&1; then
+            convert /tmp/icon.jpg -resize 192x192^ -gravity center -extent 192x192 $R/mipmap-xxxhdpi/ic_launcher.png && ok=1
+            convert /tmp/icon.jpg -resize 144x144^ -gravity center -extent 144x144 $R/mipmap-xxhdpi/ic_launcher.png || true
+            convert /tmp/icon.jpg -resize 96x96^ -gravity center -extent 96x96 $R/mipmap-xhdpi/ic_launcher.png || true
+            convert /tmp/icon.jpg -resize 72x72^ -gravity center -extent 72x72 $R/mipmap-hdpi/ic_launcher.png || true
+            convert /tmp/icon.jpg -resize 48x48^ -gravity center -extent 48x48 $R/mipmap-mdpi/ic_launcher.png || true
+          fi
+          if [ "$ok" -ne 1 ] || [ ! -s $R/mipmap-xxxhdpi/ic_launcher.png ]; then
+            echo "ImageMagick indisponivel: usa o JPEG direto como icone"
+            cp /tmp/icon.jpg $R/mipmap-xxxhdpi/ic_launcher.jpg
+          fi
+          ls -l $R/mipmap-xxxhdpi/
 
       - name: Preparar vendor (AdvanceMAME, SDL2, tabelas 68000)
         run: bash android-project/tools/sync-vendor.sh
