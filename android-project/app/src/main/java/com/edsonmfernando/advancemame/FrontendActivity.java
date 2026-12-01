@@ -63,9 +63,14 @@ import java.util.Locale;
  *   Android/data/com.edsonmfernando.advancemame/files/media/&lt;rom&gt;.jpg|.jpeg|.png|.webp|.gif
  *
  * Tambem aceita pastas na memoria interna ou no CARTAO DE MEMORIA (estilo
- * AdvMenu Plus). Em cada raiz de armazenamento (/storage/emulated/0, /storage/XXXX-XXXX):
- *   ROMs/  (ou roms/rom)      ROMs em .zip/.7z (com subpastas ate 2 niveis)
- *   snapshot/ (ou snap/snaps) snapshot avulso: &lt;rom&gt;.mp4|.avi|.mkv|.webm|.jpg|.png ...
+ * AdvMenu Plus). Em cada raiz de armazenamento (/storage/emulated/0, /storage/XXXX-XXXX),
+ * o app cria e usa (nomes em maiusculas ou minusculas, tanto faz):
+ *   ROMS/                     subpastas com o nome de cada emulador/sistema,
+ *                             com os jogos em .zip/.7z (subpastas ate 2 niveis)
+ *   snap/  (ou snapshot)      snapshot avulso: &lt;rom&gt;.mp4|.avi|.mkv|.webm|.jpg|.png ...
+ *   EMULADORES/               APKs avulsos (standalone) na raiz e em subpastas
+ *                             com o nome de cada emulador; subpasta bios/ para
+ *                             as BIOS dos emuladores (ignorada na varredura)
  *   layout/  (ou layouts)     background.(jpg|png|...) usado como fundo do menu
  *                         e qualquer imagem solta na pasta
  * As pastas fora do app precisam da permissao "Acesso a todos os arquivos"
@@ -693,7 +698,6 @@ public class FrontendActivity extends Activity {
             @Override
             public void onClick(View v) {
                 showThemePicker();
-            }
         });
         root.addView(themeBtn, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -1394,7 +1398,6 @@ public class FrontendActivity extends Activity {
             carousel.setSelectedIndex(0, true);
         }
     }
-
     /** Emulador LIGADO por padrao; o usuario desliga na lista ON/OFF (economia). */
     private boolean emuEnabled(String key) {
         return getSharedPreferences("advmenu", MODE_PRIVATE)
@@ -1531,6 +1534,44 @@ public class FrontendActivity extends Activity {
         super.onBackPressed();
     }
 
+    /**
+     * Varre a pasta EMULADORES: APKs avulsos na raiz e em subpastas com o nome
+     * de cada emulador (ate depth niveis). A subpasta bios/ e ignorada.
+     */
+    private void scanEmulatorApks(File dir, int depth, PackageManager pm,
+            ArrayList<String> pkgs, ArrayList<File> apks, ArrayList<String> labels,
+            HashSet<String> seenPkgs) {
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return;
+        }
+        for (File f : files) {
+            if (f.isDirectory() && depth > 0) {
+                if ("bios".equals(f.getName().toLowerCase(Locale.US))) {
+                    continue;
+                }
+                scanEmulatorApks(f, depth - 1, pm, pkgs, apks, labels, seenPkgs);
+                continue;
+            }
+            if (!f.isFile() || !f.getName().toLowerCase(Locale.US).endsWith(".apk")) {
+                continue;
+            }
+            android.content.pm.PackageInfo pi =
+                    pm.getPackageArchiveInfo(f.getAbsolutePath(), 0);
+            String pkg = pi != null && pi.packageName != null
+                    ? pi.packageName : "apk:" + f.getName();
+            if (seenPkgs.contains(pkg)) {
+                continue;
+            }
+            seenPkgs.add(pkg);
+            boolean installed = pm.getLaunchIntentForPackage(pkg) != null;
+            pkgs.add(pkg);
+            apks.add(installed ? null : f);
+            labels.add((installed ? "\u25b6 " : "[instalar] ")
+                    + f.getName().replaceFirst("(?i)\.apk$", ""));
+        }
+    }
+
     private void showEmulatorsList() {
         ArrayList<String> labels = new ArrayList<>();
         final ArrayList<String> pkgs = new ArrayList<>();
@@ -1572,28 +1613,8 @@ public class FrontendActivity extends Activity {
         apks.add(null);
         HashSet<String> seenPkgs = new HashSet<>(pkgs);
         for (File dir : emuDirs) {
-            File[] files = dir.listFiles();
-            if (files == null) {
-                continue;
-            }
-            for (File f : files) {
-                if (!f.isFile() || !f.getName().toLowerCase(Locale.US).endsWith(".apk")) {
-                    continue;
-                }
-                android.content.pm.PackageInfo pi =
-                        pm.getPackageArchiveInfo(f.getAbsolutePath(), 0);
-                String pkg = pi != null && pi.packageName != null
-                        ? pi.packageName : "apk:" + f.getName();
-                if (seenPkgs.contains(pkg)) {
-                    continue;
-                }
-                seenPkgs.add(pkg);
-                boolean installed = pm.getLaunchIntentForPackage(pkg) != null;
-                pkgs.add(pkg);
-                apks.add(installed ? null : f);
-                labels.add((installed ? "\u25b6 " : "[instalar] ")
-                        + f.getName().replaceFirst("(?i)\.apk$", ""));
-            }
+            // EMULADORES/: APKs avulsos na raiz e em subpastas por emulador
+            scanEmulatorApks(dir, 2, pm, pkgs, apks, labels, seenPkgs);
         }
         if (labels.isEmpty()) {
             labels.add("Pasta emuladores vazia (copie Winlator/GameHub .apk no cartao)");
@@ -2077,7 +2098,6 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
     }
 
     private void parseThemeXml(File xml, ThemeColors tc, java.util.HashMap<String, String> vars) {
-        try {
             org.xmlpull.v1.XmlPullParser p = android.util.Xml.newPullParser();
             p.setInput(new java.io.FileReader(xml));
             int evt = p.getEventType();
@@ -2157,7 +2177,7 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
      */
     /** Pastas basicas criadas automaticamente no cartao (nada manual). */
     private static final String[] CARD_DIR_NAMES = {
-            "ROMs", "snapshot", "layout", "emuladores",
+            "ROMS", "snap", "EMULADORES", "layout",
     };
 
     /** Cria (uma unica vez, se faltando) as pastas de sistema + basicas em cada armazenamento. */
@@ -2182,6 +2202,8 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
             for (String n : CARD_DIR_NAMES) {
                 new File(r, n).mkdirs();
             }
+            // BIOS dos emuladores standalone ficam em EMULADORES/bios
+            new File(r, "EMULADORES/bios").mkdirs();
             for (String n : CANONICAL_SYSTEM_DIRS) {
                 new File(r, n).mkdirs();
             }
@@ -2776,7 +2798,6 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
             return BitmapFactory.decodeFile(f.getAbsolutePath(), opts);
         } catch (Throwable t) {
             return null;
-        }
     }
 
     /**
