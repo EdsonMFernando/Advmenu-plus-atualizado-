@@ -1517,7 +1517,7 @@ public class FrontendActivity extends Activity {
         PackageManager pm = getPackageManager();
         // UMA unica varredura de pacotes para todos os emuladores (o loop
         // anterior enumerava todos os apps 36x e travava a UI — ANR).
-        final java.util.List<android.content.pm.PackageInfo> installedPkgs;
+        java.util.List<android.content.pm.PackageInfo> installedPkgs;
         try {
             installedPkgs = pm.getInstalledPackages(0);
         } catch (Throwable ex) {
