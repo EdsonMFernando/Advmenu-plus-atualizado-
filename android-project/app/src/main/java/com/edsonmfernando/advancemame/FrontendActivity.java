@@ -610,6 +610,9 @@ public class FrontendActivity extends Activity {
     private String activeTheme;
     /** Visual da lista de jogos: false = lista normal, true = roleta de wheels (AdvMenu Plus). */
     private boolean roletaMode;
+    /** Layout MULTIJOGOS: lista a esquerda, preview do jogo em moldura a direita. */
+    private boolean multijogosMode;
+    private View mjFrame;
     private boolean systemsMode;
     private boolean systemGamesMode;
     private boolean showFavs;
@@ -658,6 +661,8 @@ public class FrontendActivity extends Activity {
                 : (savedTheme.isEmpty() ? null : savedTheme);
         roletaMode = getSharedPreferences("advmenu", Context.MODE_PRIVATE)
                 .getBoolean("roleta", false);
+        multijogosMode = getSharedPreferences("advmenu", Context.MODE_PRIVATE)
+                .getBoolean("multijogos", false);
 
         adapter = new GameAdapter();
         loadAdapterAsync(true, null);
@@ -886,6 +891,7 @@ public class FrontendActivity extends Activity {
         padToggle = padBtn;
 
         updateEmptyState();
+        applyMultijogosLayout();
 
         setContentView(root);
 
@@ -1707,6 +1713,8 @@ public class FrontendActivity extends Activity {
                 ? "GAMEPAD FISICO: DETECTADO" : "GAMEPAD FISICO: NAO DETECTADO");
         labels.add("VISUAL DA LISTA: "
                 + (roletaMode ? "ROLETA DE WHEELS" : "LISTA CLASSICA"));
+        labels.add("VISUAL MULTIJOGOS (PREVIEW EM MOLDURA): "
+                + (multijogosMode ? "LIGADO" : "DESLIGADO"));
         labels.add("RECARREGAR JOGOS");
         themedDialog("CONFIGURACAO", labels, new android.content.DialogInterface.OnClickListener() {
             @Override
@@ -1724,9 +1732,11 @@ public class FrontendActivity extends Activity {
                 } else if (which == 5) {
                     toggleFavs();
                 } else if (which == 7) {
-                    reloadGames();
-                } else if (which == 8) {
                     toggleRoleta();
+                } else if (which == 8) {
+                    toggleMultijogos();
+                } else if (which == 9) {
+                    reloadGames();
                 }
             }
         });
@@ -2078,6 +2088,57 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
         if (list != null) {
             list.invalidateViews();
         }
+    }
+
+    /**
+     * Layout MULTIJOGOS (estilo AdvMenu Plus do fliperama): lista de jogos na
+     * lateral esquerda e o preview (video/imagem) do jogo selecionado numa
+     * moldura a direita. Desligado: preview ocupa o fundo da tela inteira.
+     */
+    private void applyMultijogosLayout() {
+        if (root == null || snapshotHost == null || list == null) {
+            return;
+        }
+        if (mjFrame != null) {
+            root.removeView(mjFrame);
+            mjFrame = null;
+        }
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        int w = dm.widthPixels;
+        int h = dm.heightPixels;
+        if (multijogosMode) {
+            int fw = (int) (w * 0.54f);
+            int fh = (int) (h * 0.66f);
+            android.graphics.drawable.GradientDrawable frame =
+                    new android.graphics.drawable.GradientDrawable();
+            frame.setColor(0xFF10141C);
+            frame.setStroke(dp(3), COR_DETALHE);
+            frame.setCornerRadius(dp(8));
+            mjFrame = new View(this);
+            mjFrame.setBackgroundDrawable(frame);
+            FrameLayout.LayoutParams flp = new FrameLayout.LayoutParams(
+                    fw, fh, Gravity.END | Gravity.CENTER_VERTICAL);
+            flp.rightMargin = dp(18);
+            root.addView(mjFrame, flp);
+            FrameLayout.LayoutParams sp = new FrameLayout.LayoutParams(
+                    fw - dp(16), fh - dp(16), Gravity.END | Gravity.CENTER_VERTICAL);
+            sp.rightMargin = dp(26);
+            snapshotHost.setLayoutParams(sp);
+            list.setLayoutParams(new FrameLayout.LayoutParams(
+                    (int) (w * 0.42f), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.START));
+        } else {
+            snapshotHost.setLayoutParams(snapshotFrameParams());
+            list.setLayoutParams(new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+    }
+
+    /** Liga/desliga o layout MULTIJOGOS e reinicia a tela para aplicar. */
+    private void toggleMultijogos() {
+        multijogosMode = !multijogosMode;
+        getSharedPreferences("advmenu", Context.MODE_PRIVATE)
+                .edit().putBoolean("multijogos", multijogosMode).apply();
+        recreate();
     }
 
     /** Liga/desliga o visual de roleta de wheels na lista de jogos (estilo AdvMenu Plus). */
