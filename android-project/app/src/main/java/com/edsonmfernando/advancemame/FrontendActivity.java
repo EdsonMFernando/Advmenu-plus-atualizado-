@@ -536,7 +536,7 @@ public class FrontendActivity extends Activity {
                 : (savedTheme.isEmpty() ? null : savedTheme);
 
         adapter = new GameAdapter();
-        adapter.load(this);
+        loadAdapterAsync(true, null);
 
         applyLayoutBackground();
 
@@ -698,7 +698,6 @@ public class FrontendActivity extends Activity {
         root.addView(themeBtn, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
-
         TextView sysBtn = new TextView(this);
         sysBtn.setText("SISTEMAS");
         sysBtn.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
@@ -867,22 +866,66 @@ public class FrontendActivity extends Activity {
 
     /** Recarrega ROMs/snapshots/layout/emuladores depois da permissao de armazenamento. */
     private void reloadGames() {
-        computeMediaDirs();
         applyLayoutBackground();
         applyEmulatorsButton();
-        adapter.load(this);
-        if (adapter.selected >= adapter.getCount()) {
-            adapter.selected = 0;
-        }
-        list.invalidateViews();
-        updateEmptyState();
-        if (adapter.getCount() > 0) {
-            list.setSelection(adapter.selected);
-        }
-        updateSnapshotVisibility();
-        if (carousel != null && carousel.getVisibility() == View.VISIBLE) {
-            carousel.setSelectedIndex(carousel.selected, true);
-        }
+        loadAdapterAsync(true, new Runnable() {
+            @Override
+            public void run() {
+                if (adapter.selected >= adapter.getCount()) {
+                    adapter.selected = 0;
+                }
+                if (adapter.getCount() > 0) {
+                    list.setSelection(adapter.selected);
+                }
+                updateSnapshotVisibility();
+                if (carousel != null && carousel.getVisibility() == View.VISIBLE) {
+                    carousel.setSelectedIndex(carousel.selected, true);
+                }
+            }
+        });
+    }
+
+    private final java.util.concurrent.ExecutorService bgExec =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+
+    /**
+     * Recarrega pastas (temas/ROMs/midias/emuladores) e a lista FORA da thread
+     * de UI. Evita o ANR "AdvanceMAME nao esta respondendo" ao abrir o app ou
+     * trocar de modo quando ha muitas ROMs no cartao de memoria.
+     */
+    private void loadAdapterAsync(final boolean rescanDirs, final Runnable onDone) {
+        final int sel = adapter.selected;
+        bgExec.execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (rescanDirs) {
+                        computeMediaDirs();
+                    }
+                    final GameAdapter.Data data = adapter.loadData(FrontendActivity.this);
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (isFinishing() || isDestroyed()) {
+                                return;
+                            }
+                            adapter.publish(data);
+                            if (adapter.selected >= adapter.getCount()) {
+                                adapter.selected = Math.min(sel, Math.max(0, adapter.getCount() - 1));
+                            }
+                            list.invalidateViews();
+                            updateEmptyState();
+                            updateCount(adapter.selected);
+                            if (onDone != null) {
+                                onDone.run();
+                            }
+                        }
+                    });
+                } catch (Throwable t) {
+                    android.util.Log.e("FrontendActivity", "loadAdapterAsync", t);
+                }
+            }
+        });
     }
 
     /** Botao canto inferior-direito: EMULADORES (apps de PC instalados + APKs da pasta emuladores). */
@@ -1306,10 +1349,8 @@ public class FrontendActivity extends Activity {
 
     private void exitEmuList() {
         emuListMode = false;
-        computeMediaDirs();
-        adapter.load(this);
+        loadAdapterAsync(true, null);
         list.setSelection(0);
-        updateEmptyState();
         if (systemsMode) {
             list.setVisibility(View.GONE);
             carousel.setGamesMode(false);
@@ -1334,9 +1375,7 @@ public class FrontendActivity extends Activity {
         String k = systems.get(carousel.selected).key;
         boolean on = !emuEnabled(k);
         setEmuEnabled(k, on);
-        computeMediaDirs();
-        adapter.load(this);
-        updateEmptyState();
+        loadAdapterAsync(true, null);
         carousel.setSelectedIndex(carousel.selected, true);
         updateCount(carousel.selected);
         android.widget.Toast.makeText(this,
@@ -1348,9 +1387,8 @@ public class FrontendActivity extends Activity {
     private void toggleFavs() {
         showFavs = !showFavs;
         favToggle.setAlpha(showFavs ? 1f : 0.45f);
-        adapter.load(this);
+        loadAdapterAsync(false, null);
         list.setSelection(0);
-        updateEmptyState();
         updateCount(0);
         if (carousel != null && carousel.getVisibility() == View.VISIBLE) {
             carousel.setSelectedIndex(0, true);
@@ -1360,7 +1398,6 @@ public class FrontendActivity extends Activity {
     /** Emulador LIGADO por padrao; o usuario desliga na lista ON/OFF (economia). */
     private boolean emuEnabled(String key) {
         return getSharedPreferences("advmenu", MODE_PRIVATE)
-                .getBoolean("emu_on_" + key, true);
     }
 
     private void setEmuEnabled(String key, boolean on) {
@@ -1388,7 +1425,7 @@ public class FrontendActivity extends Activity {
                                 boolean now = !isFavorite(rom);
                                 getSharedPreferences("advmenu", Context.MODE_PRIVATE)
                                         .edit().putBoolean("fav:" + rom, now).apply();
-                                adapter.load(FrontendActivity.this);
+                                loadAdapterAsync(false, null);
                                 list.invalidateViews();
                             }
                         })
@@ -1555,7 +1592,7 @@ public class FrontendActivity extends Activity {
                 pkgs.add(pkg);
                 apks.add(installed ? null : f);
                 labels.add((installed ? "\u25b6 " : "[instalar] ")
-                        + f.getName().replaceFirst("(?i)\\.apk$", ""));
+                        + f.getName().replaceFirst("(?i)\.apk$", ""));
             }
         }
         if (labels.isEmpty()) {
@@ -1646,7 +1683,11 @@ public class FrontendActivity extends Activity {
         }
         if (adapter.getCount() == 0) {
             emptyView = new TextView(this);
-            emptyView.setText("Nenhum jogo.\n\nColoque as ROMs (zip/7z) no cartao de memoria em\n/sdcard/ROMs\nou em Android/data/com.edsonmfernando.advancemame/files/rom/");
+            emptyView.setText("Nenhum jogo.
+
+Coloque as ROMs (zip/7z) no cartao de memoria em
+/sdcard/ROMs
+ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
             emptyView.setGravity(Gravity.CENTER);
             emptyView.setTextSize(16);
             emptyView.setTextColor(COR_NEIGHBOR);
@@ -2057,7 +2098,6 @@ public class FrontendActivity extends Activity {
                             || "staticimage".equals(tag)) {
                         String nm = p.getAttributeValue(null, "name");
                         boolean isBg = nm != null
-                                && nm.toLowerCase(Locale.US).contains("background");
                         String tagEnd = tag;
                         int inner = p.getEventType();
                         while (inner != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
@@ -2091,7 +2131,7 @@ public class FrontendActivity extends Activity {
                         if (inc != null) {
                             File f = new File(xml.getParentFile(), inc);
                             if (!f.isFile()) {
-                                f = new File(xml.getParentFile(), inc.replaceFirst("^\\./", ""));
+                                f = new File(xml.getParentFile(), inc.replaceFirst("^\./", ""));
                             }
                             if (f.isFile()) {
                                 parseThemeXml(f, tc, vars);
@@ -2758,7 +2798,6 @@ public class FrontendActivity extends Activity {
             texture = new TextureView(ctx);
             texture.setSurfaceTextureListener(this);
             texture.setVisibility(GONE);
-            image = new ImageView(ctx);
             image.setScaleType(ImageView.ScaleType.CENTER_CROP);
             image.setVisibility(GONE);
             dim = new ImageView(ctx);
@@ -3083,23 +3122,54 @@ public class FrontendActivity extends Activity {
         private final HashMap<String, Bitmap> thumbs = new HashMap<>();
 
         void load(FrontendActivity act) {
+            publish(loadData(act));
+        }
+
+        /** Publica os dados carregados; chamar na thread de UI. */
+        void publish(Data d) {
             roms.clear();
+            roms.addAll(d.roms);
             titles.clear();
+            titles.addAll(d.titles);
             files.clear();
+            files.addAll(d.files);
+            thumbs.clear();
+        }
+
+        static final class Data {
+            final ArrayList<String> roms;
+            final ArrayList<String> titles;
+            final ArrayList<File> files;
+
+            Data(ArrayList<String> r, ArrayList<String> t, ArrayList<File> f) {
+                roms = r;
+                titles = t;
+                files = f;
+            }
+        }
+
+        /**
+         * Varre pastas e monta as listas. Nao toca nos campos da adapter,
+         * entao pode rodar em background (evita ANR com muitas ROMs).
+         */
+        Data loadData(FrontendActivity act) {
+            ArrayList<String> roms = new ArrayList<>();
+            ArrayList<String> titles = new ArrayList<>();
+            ArrayList<File> files = new ArrayList<>();
             if (act.emuListMode) {
                 for (java.util.Map.Entry<String, String> en
                         : act.SYSTEM_FOLDERS.entrySet()) {
                     roms.add(en.getKey());
                     titles.add(en.getValue());
                 }
-                return;
+                return new Data(roms, titles, files);
             }
             if (act.systemsMode) {
                 for (SystemEntry e : act.systems) {
                     roms.add(e.key);
                     titles.add(e.label + "  (" + e.games.size() + ")");
                 }
-                return;
+                return new Data(roms, titles, files);
             }
             if (act.systemGamesMode && act.currentSystem != null) {
                 for (File g : act.currentSystem.games) {
@@ -3110,12 +3180,12 @@ public class FrontendActivity extends Activity {
                     titles.add(prettyName(n));
                     files.add(g);
                 }
-                return;
+                return new Data(roms, titles, files);
             }
             HashSet<String> seen = new HashSet<>();
             SharedPreferences pfav = act.getSharedPreferences("advmenu", Context.MODE_PRIVATE);
             for (File dir : act.romDirs) {
-                scanRomDir(dir, seen, 2);
+                scanRomDir(roms, dir, seen, 2);
             }
             Collections.sort(roms);
             ArrayList<String> keep = new ArrayList<>();
@@ -3127,11 +3197,11 @@ public class FrontendActivity extends Activity {
                 titles.add((fav ? "\u2605 " : "") + prettyName(rom));
                 keep.add(rom);
             }
-            roms.clear();
             roms.addAll(keep);
+            return new Data(roms, titles, files);
         }
 
-        private void scanRomDir(File dir, HashSet<String> seen, int depth) {
+        private void scanRomDir(ArrayList<String> out, File dir, HashSet<String> seen, int depth) {
             File[] files = dir.listFiles();
             if (files == null) {
                 return;
@@ -3141,10 +3211,10 @@ public class FrontendActivity extends Activity {
                 if (f.isFile() && (n.endsWith(".zip") || n.endsWith(".7z"))) {
                     String rom = n.substring(0, n.lastIndexOf('.'));
                     if (seen.add(rom)) {
-                        roms.add(rom);
+                        out.add(rom);
                     }
                 } else if (f.isDirectory() && depth > 0) {
-                    scanRomDir(f, seen, depth - 1);
+                    scanRomDir(out, f, seen, depth - 1);
                 }
             }
         }
@@ -3247,3 +3317,4 @@ public class FrontendActivity extends Activity {
         return name.replace('_', ' ').toUpperCase();
     }
 }
+
