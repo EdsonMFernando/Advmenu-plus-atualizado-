@@ -423,6 +423,20 @@ public class FrontendActivity extends Activity {
     }
 
     /**
+     * Sistemas "de linguiça" que NÃO entram na roda: séries de jogos tratadas
+     * como emulador (rodam no MAME/HBMAME/FBA/Neo Geo), coringas "(todos)",
+     * multi-genéricos e peso morto. A pasta ROMS correspondente é ignorada.
+     */
+    private static final HashSet<String> PLATFORM_BLOCKED = new HashSet<>(java.util.Arrays.asList(
+            "kof", "streetfighter", "mortalkombat", "marvelvscapcom",
+            "cruisn", "cruisnusa", "corrida", "outrun", "daytona", "segarally",
+            "ridgeracer", "harddrivin", "tiro", "lightgun", "timecrisis", "hotd",
+            "virtuacop", "pointblank", "opwolf", "mugen",
+            "arcade", "atari", "sega", "nintendo", "sony", "playstation", "fliperama",
+            "coinops", "retroarch", "megajet", "wondermega", "teradrive",
+            "palm", "wince", "xbla"));
+
+    /**
      * Rota do sistema -> app Android preferido (slash: MUGEN/TeknoParrot/Taito Type X e
      * qualquer jogo de Windows vao pelo Winlator; consoles usam o emulador nativo; se o
      * app preferido nao estiver instalado o jogo abre pelo escolhedor normal do Android).
@@ -2517,16 +2531,49 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
     }
 
     /** Pastas de sistema (atari2600, nes, snes, ps1, psp, switch, hbmame, fba...) em cada armazenamento. */
+    /** Verdade se alguma raiz (cartao/interna) tem pasta desse sistema. */
+    private static boolean systemFolderExists(ArrayList<File> roots, String label) {
+        if (roots == null) {
+            return false;
+        }
+        for (File rootDir : roots) {
+            File[] children = rootDir.listFiles();
+            if (children == null) {
+                continue;
+            }
+            for (File child : children) {
+                if (!child.isDirectory()) {
+                    continue;
+                }
+                String n = child.getName().toLowerCase(Locale.US);
+                String l = SYSTEM_FOLDERS.get(n);
+                if (label.equals(l)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private ArrayList<SystemEntry> collectSystems(ArrayList<File> roots) {
         LinkedHashMap<String, SystemEntry> byLabel = new LinkedHashMap<>();
         // TODOS os sistemas do catalogo entram no carrossel (anel verde/vermelho);
         // a pasta so e varrida se o emulador estiver LIGADO.
         for (java.util.Map.Entry<String, String> en : SYSTEM_FOLDERS.entrySet()) {
             String k = en.getKey();
-            String lb = PINBALL_SCAN_KEYS.contains(k) ? "PINBALL (tudo)" : en.getValue();
-            if (!byLabel.containsKey(lb)) {
-                byLabel.put(lb, new SystemEntry(k, lb));
+            if (PLATFORM_BLOCKED.contains(k)) {
+                continue;
             }
+            String lb = PINBALL_SCAN_KEYS.contains(k) ? "PINBALL (tudo)" : en.getValue();
+            if (byLabel.containsKey(lb)) {
+                continue;
+            }
+            // So entra na roda o sistema que realmente tem pasta de ROMs no cartao
+            // (sumiu a linguiça: sistemas vazios nao aparecem mais).
+            if (!systemFolderExists(roots, lb)) {
+                continue;
+            }
+            byLabel.put(lb, new SystemEntry(k, lb));
         }
         for (File rootDir : roots) {
             File[] children = rootDir.listFiles();
@@ -2539,7 +2586,7 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
                 }
                 String n = child.getName().toLowerCase(Locale.US);
                 String label = SYSTEM_FOLDERS.get(n);
-                if (label == null) {
+                if (label == null || PLATFORM_BLOCKED.contains(n)) {
                     continue;
                 }
                 if (!emuEnabled(n)) {
@@ -2557,6 +2604,21 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
             }
         }
         ArrayList<SystemEntry> out = new ArrayList<>(byLabel.values());
+        if (out.isEmpty()) {
+            // Fallback: se nenhuma pasta foi encontrada ainda (permissao nao
+            // dada, cartao fora), mostra o catalogo sem as linguiças.
+            for (java.util.Map.Entry<String, String> en : SYSTEM_FOLDERS.entrySet()) {
+                String k = en.getKey();
+                if (PLATFORM_BLOCKED.contains(k)) {
+                    continue;
+                }
+                String lb = PINBALL_SCAN_KEYS.contains(k) ? "PINBALL (tudo)" : en.getValue();
+                if (!byLabel.containsKey(lb)) {
+                    byLabel.put(lb, new SystemEntry(k, lb));
+                }
+            }
+            out = new ArrayList<>(byLabel.values());
+        }
         for (SystemEntry e : out) {
             Collections.sort(e.games, new java.util.Comparator<File>() {
                 @Override
@@ -3693,4 +3755,5 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
         return name.replace('_', ' ').toUpperCase();
     }
 }
+
 
