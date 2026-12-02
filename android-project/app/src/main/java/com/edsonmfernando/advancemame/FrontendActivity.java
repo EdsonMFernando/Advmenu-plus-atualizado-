@@ -428,10 +428,6 @@ public class FrontendActivity extends Activity {
      * multi-genéricos e peso morto. A pasta ROMS correspondente é ignorada.
      */
     private static final HashSet<String> PLATFORM_BLOCKED = new HashSet<>(java.util.Arrays.asList(
-            "kof", "streetfighter", "mortalkombat", "marvelvscapcom",
-            "cruisn", "cruisnusa", "corrida", "outrun", "daytona", "segarally",
-            "ridgeracer", "harddrivin", "tiro", "lightgun", "timecrisis", "hotd",
-            "virtuacop", "pointblank", "opwolf", "mugen",
             "arcade", "atari", "sega", "nintendo", "sony", "playstation", "fliperama",
             "coinops", "retroarch", "megajet", "wondermega", "teradrive",
             "palm", "wince", "xbla",
@@ -442,10 +438,6 @@ public class FrontendActivity extends Activity {
             "wonderswan", "wonderswancolor",
             // PC Engine / TG-16 / PC-FX
             "pcengine", "turbografx", "turbografx16", "pce", "pcecd", "tg16", "pcfx",
-            // CPS e Neo Geo
-            "cps1", "cps2", "cps3", "neogeo", "neogeocd",
-            // MAME / FBNeo / FBA
-            "mame", "fba", "fbneo", "finalburn",
             // Computadores (retro)
             "amiga", "amigacd32", "amigacdtv", "c64", "c128", "vic20", "amstradcpc", "cpc",
             "msx", "msx2", "spectrum", "zxspectrum", "zx81", "macintosh", "apple2", "apple2gs",
@@ -457,6 +449,46 @@ public class FrontendActivity extends Activity {
             "pv2000", "pc6001", "tvc", "comx", "mc1000", "spectravideo", "amstradnc", "z88",
             "newbrain", "sinclairql", "apricot", "kaypro", "interact", "mc10", "vector06c",
             "socrates", "scummvm", "dos"));
+
+    /**
+     * Sistemas que SAEM da roda mas continuam jogaveis: os jogos das pastas
+     * entram no emulador certo. (chave da pasta -> rotulo do sistema alvo)
+     */
+    private static final HashMap<String, String> PLATFORM_REDIRECT = new HashMap<>();
+    static {
+        // Arcades: MAME/CPS/Neo Geo/FBA viram HBMAME na roda
+        PLATFORM_REDIRECT.put("mame", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("cps1", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("cps2", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("cps3", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("neogeo", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("neogeocd", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("fba", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("fbneo", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("finalburn", "Arcade HBMAME (homebrew/hacks)");
+        // Series de jogos: entram no arcade tambem
+        PLATFORM_REDIRECT.put("kof", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("streetfighter", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("mortalkombat", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("marvelvscapcom", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("cruisn", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("cruisnusa", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("corrida", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("outrun", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("daytona", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("segarally", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("ridgeracer", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("harddrivin", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("tiro", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("lightgun", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("timecrisis", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("hotd", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("virtuacop", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("pointblank", "Arcade HBMAME (homebrew/hacks)");
+        PLATFORM_REDIRECT.put("opwolf", "Arcade HBMAME (homebrew/hacks)");
+        // MUGEN roda no Winlator
+        PLATFORM_REDIRECT.put("mugen", "PC Windows (Winlator)");
+    }
 
     /**
      * Rota do sistema -> app Android preferido (slash: MUGEN/TeknoParrot/Taito Type X e
@@ -2583,7 +2615,7 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
         // a pasta so e varrida se o emulador estiver LIGADO.
         for (java.util.Map.Entry<String, String> en : SYSTEM_FOLDERS.entrySet()) {
             String k = en.getKey();
-            if (PLATFORM_BLOCKED.contains(k)) {
+            if (PLATFORM_BLOCKED.contains(k) || PLATFORM_REDIRECT.containsKey(k)) {
                 continue;
             }
             String lb = PINBALL_SCAN_KEYS.contains(k) ? "PINBALL (tudo)" : en.getValue();
@@ -2610,6 +2642,12 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
                 String label = SYSTEM_FOLDERS.get(n);
                 if (label == null || PLATFORM_BLOCKED.contains(n)) {
                     continue;
+                }
+                // Pasta de sistema redirecionada (MAME/CPS/Neo Geo/series): os
+                // jogos entram no emulador alvo, a pasta nao cria sistema novo.
+                String alvo = PLATFORM_REDIRECT.get(n);
+                if (alvo != null) {
+                    label = alvo;
                 }
                 if (!emuEnabled(n)) {
                     continue;
