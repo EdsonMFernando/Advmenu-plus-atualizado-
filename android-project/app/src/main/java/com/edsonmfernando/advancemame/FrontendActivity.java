@@ -448,7 +448,13 @@ public class FrontendActivity extends Activity {
             "einstein", "cpm", "adam", "sc3000", "ti99", "sol20", "nabu", "spectrumnext", "vg5k",
             "pv2000", "pc6001", "tvc", "comx", "mc1000", "spectravideo", "amstradnc", "z88",
             "newbrain", "sinclairql", "apricot", "kaypro", "interact", "mc10", "vector06c",
-            "socrates", "scummvm", "dos"));
+            "socrates", "scummvm", "dos",
+            // Microconsolas/sistemas obscuros (sem pasta util no pacote)
+            "gameking", "loopy", "myvision", "gmaster", "rca", "vc4000", "arcadia",
+            "apfm1000", "astrocade", "cassettevision", "scv", "gamecom", "gizmondo",
+            "hypervision", "playdia", "vflash", "gamepock", "pocketchallenge",
+            "uzebox", "arduboy", "microvision", "pv1000", "megaduck", "gamate",
+            "supervision", "ereader", "vsmile", "pico"));
 
     /**
      * Sistemas que SAEM da roda mas continuam jogaveis: os jogos das pastas
@@ -488,6 +494,14 @@ public class FrontendActivity extends Activity {
         PLATFORM_REDIRECT.put("opwolf", "Arcade HBMAME (homebrew/hacks)");
         // MUGEN roda no Winlator
         PLATFORM_REDIRECT.put("mugen", "PC Windows (Winlator)");
+        // Aliases: fundem no sistema principal (nao criam entrada propria na roda)
+        PLATFORM_REDIRECT.put("genesis", "Mega Drive");
+        PLATFORM_REDIRECT.put("megacd", "Sega CD");
+        PLATFORM_REDIRECT.put("sfc", "Super Nintendo");
+        PLATFORM_REDIRECT.put("psxone", "PlayStation 1");
+        PLATFORM_REDIRECT.put("n3ds", "Nintendo 3DS");
+        PLATFORM_REDIRECT.put("n64dd", "Nintendo 64");
+        PLATFORM_REDIRECT.put("videopac", "Odyssey 2");
     }
 
     /**
@@ -3815,6 +3829,7 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
         return name.replace('_', ' ').toUpperCase();
     }
 }
+
 
 
 
