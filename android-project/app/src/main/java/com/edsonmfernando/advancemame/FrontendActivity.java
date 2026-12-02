@@ -434,7 +434,29 @@ public class FrontendActivity extends Activity {
             "virtuacop", "pointblank", "opwolf", "mugen",
             "arcade", "atari", "sega", "nintendo", "sony", "playstation", "fliperama",
             "coinops", "retroarch", "megajet", "wondermega", "teradrive",
-            "palm", "wince", "xbla"));
+            "palm", "wince", "xbla",
+            // Atari (toda a familia)
+            "atari2600", "a2600", "atari5200", "atari7800", "atari8bit", "atarixl",
+            "atari800", "atarist", "atarilynx", "atarijaguar", "atarijaguarcd", "xegs",
+            // WonderSwan
+            "wonderswan", "wonderswancolor",
+            // PC Engine / TG-16 / PC-FX
+            "pcengine", "turbografx", "turbografx16", "pce", "pcecd", "tg16", "pcfx",
+            // CPS e Neo Geo
+            "cps1", "cps2", "cps3", "neogeo", "neogeocd",
+            // MAME / FBNeo / FBA
+            "mame", "fba", "fbneo", "finalburn",
+            // Computadores (retro)
+            "amiga", "amigacd32", "amigacdtv", "c64", "c128", "vic20", "amstradcpc", "cpc",
+            "msx", "msx2", "spectrum", "zxspectrum", "zx81", "macintosh", "apple2", "apple2gs",
+            "apple1", "pet", "c16", "plus4", "samcoupe", "sordm5", "sorcerer", "trs80", "coco",
+            "dragon32", "atom", "bbc", "electron", "archimedes", "thomson", "tomytutor", "pyuuta",
+            "mtx", "vz200", "laser200", "laser310", "laser500", "uk101", "jupiter", "aquarius",
+            "x1", "mz", "fm7", "fm77av", "fmtowns", "galaksija", "enterprise", "creativision",
+            "einstein", "cpm", "adam", "sc3000", "ti99", "sol20", "nabu", "spectrumnext", "vg5k",
+            "pv2000", "pc6001", "tvc", "comx", "mc1000", "spectravideo", "amstradnc", "z88",
+            "newbrain", "sinclairql", "apricot", "kaypro", "interact", "mc10", "vector06c",
+            "socrates", "scummvm", "dos"));
 
     /**
      * Rota do sistema -> app Android preferido (slash: MUGEN/TeknoParrot/Taito Type X e
@@ -3755,5 +3777,6 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
         return name.replace('_', ' ').toUpperCase();
     }
 }
+
 
 
