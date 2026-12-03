@@ -1647,7 +1647,7 @@ public class FrontendActivity extends Activity {
                 .show();
     }
 
-    /** Scraping estilo ES-DE: baixa a capa/snapshot do jogo em background. */
+    /** Scraping Revolution Arcade: baixa a capa/snapshot do jogo em background. */
     private void scrapeCover(final String rom, final File romFile) {
         android.widget.Toast.makeText(this,
                 "Buscando capa de " + rom + "...",
@@ -2242,7 +2242,7 @@ public class FrontendActivity extends Activity {
             keys.add(k);
         }
         new android.app.AlertDialog.Builder(this)
-                .setTitle("TEMA (EMULATIONSTATION)")
+                .setTitle("TEMA (REVOLUTION ARCADE)")
                 .setItems(arr, new android.content.DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(android.content.DialogInterface dialog, int which) {
