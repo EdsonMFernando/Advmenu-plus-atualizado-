@@ -2,7 +2,13 @@ name: Build APK
 
 on:
   push:
+    paths-ignore:
+      - 'logs/**'
+      - '**/*.md'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   apk:
@@ -68,6 +74,18 @@ jobs:
             done
           fi
           exit $rc
+
+      - name: Salvar log de erro na branch logs/apk (para leitura sem login)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tail -n 300 /tmp/apk-build.log > /tmp/apk-err.log || true
+          B64=$(base64 -w0 /tmp/apk-err.log)
+          SHA=$(gh api "repos/${{ github.repository }}/contents/logs/apk.log?ref=logs/apk" --jq .sha 2>/dev/null || true)
+          ARGS=(-f message="log de erro da build APK (auto)" -f branch="logs/apk" -f content="$B64")
+          [ -n "$SHA" ] && ARGS+=(-f sha="$SHA")
+          gh api -X PUT "repos/${{ github.repository }}/contents/logs/apk.log" "${ARGS[@]}" >/dev/null || echo "falhou ao salvar log"
 
       - name: Publicar APK como artefato
         uses: actions/upload-artifact@v4
