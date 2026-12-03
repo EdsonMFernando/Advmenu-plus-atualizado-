@@ -53,7 +53,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 
 /**
- * Front-end no estilo do ES-DE: carrossel de jogos, barra superior com relogio
+ * Front-end REVOLUTION ARCADE: carrossel de jogos, barra superior com relogio
  * e nome do sistema, contador no rodape. O snapshot do jogo selecionado aparece
  * como fundo: VIDEO em MP4/WebM/MKV (e AVI se o aparelho tiver decodificador —
  * se falhar, cai na imagem) com looping mutado, ou IMAGEM em JPG/PNG/WebP.
@@ -63,7 +63,7 @@ import java.util.Locale;
  *   Android/data/com.edsonmfernando.advancemame/files/media/&lt;rom&gt;.jpg|.jpeg|.png|.webp|.gif
  *
  * Tambem aceita pastas na memoria interna ou no CARTAO DE MEMORIA (estilo
- * AdvMenu Plus). Em cada raiz de armazenamento (/storage/emulated/0, /storage/XXXX-XXXX),
+ * REVOLUTION ARCADE). Em cada raiz de armazenamento (/storage/emulated/0, /storage/XXXX-XXXX),
  * o app cria e usa (nomes em maiusculas ou minusculas, tanto faz):
  *   ROMS/                     subpastas com o nome de cada emulador/sistema,
  *                             com os jogos em .zip/.7z (subpastas ate 2 niveis)
@@ -1781,10 +1781,10 @@ public class FrontendActivity extends Activity {
         }
     }
 
-    /** Menu de configuracao (engrenagem) no estilo do EmulationStation. */
+    /** Menu de configuracao (engrenagem) no estilo Revolution Arcade. */
     private void showSettingsMenu() {
         final ArrayList<String> labels = new ArrayList<>();
-        labels.add("TEMA (EMULATIONSTATION)...");
+        labels.add("TEMA (REVOLUTION ARCADE)...");
         labels.add("CONTROLE VIRTUAL: "
                 + (padView != null && padView.getVisibility() == View.VISIBLE
                         ? "LIGADO" : "DESLIGADO"));
@@ -1799,7 +1799,7 @@ public class FrontendActivity extends Activity {
         labels.add("VISUAL MULTIJOGOS (PREVIEW EM MOLDURA): "
                 + (multijogosMode ? "LIGADO" : "DESLIGADO"));
         labels.add("RECARREGAR JOGOS");
-        themedDialog("CONFIGURACAO", labels, new android.content.DialogInterface.OnClickListener() {
+        themedDialog("REVOLUTION ARCADE - CONFIGURACAO", labels, new android.content.DialogInterface.OnClickListener() {
             @Override
             public void onClick(android.content.DialogInterface dialog, int which) {
                 if (which == 0) {
