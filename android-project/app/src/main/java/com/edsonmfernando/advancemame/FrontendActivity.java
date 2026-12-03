@@ -1607,6 +1607,7 @@ public class FrontendActivity extends Activity {
     /** Emulador LIGADO por padrao; o usuario desliga na lista ON/OFF (economia). */
     private boolean emuEnabled(String key) {
         return getSharedPreferences("advmenu", MODE_PRIVATE)
+                .getBoolean("emu_on_" + key, true);
     }
 
     private void setEmuEnabled(String key, boolean on) {
@@ -1875,7 +1876,7 @@ public class FrontendActivity extends Activity {
             pkgs.add(pkg);
             apks.add(installed ? null : f);
             labels.add((installed ? "\u25b6 " : "[instalar] ")
-                    + f.getName().replaceFirst("(?i)\.apk$", ""));
+                    + f.getName().replaceFirst("(?i)\\.apk$", ""));
         }
     }
 
@@ -2011,11 +2012,7 @@ public class FrontendActivity extends Activity {
         }
         if (adapter.getCount() == 0) {
             emptyView = new TextView(this);
-            emptyView.setText("Nenhum jogo.
-
-Coloque as ROMs (zip/7z) no cartao de memoria em
-/sdcard/ROMs
-ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
+            emptyView.setText("Nenhum jogo.\n\nColoque as ROMs (zip/7z) no cartao de memoria em\n/sdcard/ROMs\nou em Android/data/com.edsonmfernando.advancemame/files/rom/");
             emptyView.setGravity(Gravity.CENTER);
             emptyView.setTextSize(16);
             emptyView.setTextColor(COR_NEIGHBOR);
@@ -2485,6 +2482,7 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
                             || "staticimage".equals(tag)) {
                         String nm = p.getAttributeValue(null, "name");
                         boolean isBg = nm != null
+                                && nm.toLowerCase(Locale.US).contains("background");
                         String tagEnd = tag;
                         int inner = p.getEventType();
                         while (inner != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
@@ -2518,7 +2516,7 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
                         if (inc != null) {
                             File f = new File(xml.getParentFile(), inc);
                             if (!f.isFile()) {
-                                f = new File(xml.getParentFile(), inc.replaceFirst("^\./", ""));
+                                f = new File(xml.getParentFile(), inc.replaceFirst("^\\./", ""));
                             }
                             if (f.isFile()) {
                                 parseThemeXml(f, tc, vars);
@@ -3240,6 +3238,7 @@ ou em Android/data/com.edsonmfernando.advancemame/files/rom/");
             texture = new TextureView(ctx);
             texture.setSurfaceTextureListener(this);
             texture.setVisibility(GONE);
+            image = new ImageView(ctx);
             image.setScaleType(ImageView.ScaleType.CENTER_CROP);
             image.setVisibility(GONE);
             dim = new ImageView(ctx);
