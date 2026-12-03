@@ -48,7 +48,7 @@ gradle assembleDebug        # Gradle 8.7+ do sistema; gera app/build/outputs/apk
 
 O workflow **Build APK** (`.github/workflows/build-apk.yml`) compila o APK automaticamente a
 cada push: va na aba **Actions** do repositorio → clique no run mais recente → baixe o artefato
-**Advmenu-Plus-apk**. Tambem pode ser disparado manualmente pelo botao **Run workflow**.
+**REVOLUTION-ARCADE-apk**. Tambem pode ser disparado manualmente pelo botao **Run workflow**.
 
 Se nao tiver o Gradle do sistema, rode `gradle wrapper` uma vez dentro de `android-project/`
 para gerar o `gradlew` local (o jar do wrapper tambem nao vai versionado).
@@ -90,7 +90,7 @@ Alem das pastas internas do app, o front-end varre CADA armazenamento do aparelh
 O front-end já vem com **DOIS temas nativos embutidos no APK** (funcionam offline, sem baixar
 nada, e são ativos já na primeira abertura — não precisa permissão de cartão):
 
-- **`NATIVO: adv-multi`** (PADRÃO) — tema **autoral criado do zero para o Advmenu Android**, no
+- **`NATIVO: adv-multi`** (PADRÃO) — tema **autoral criado do zero para o REVOLUTION ARCADE**, no
   mesmo estilo dos multijogos de PC do canal Clandoordie: fundo grafite escuro com trama sutil,
   item selecionado branco e maior, vizinhos acinzentados e destaque **azul**. Esse tema foi
   desenhado para este projeto (não existe em nenhum site).
@@ -173,7 +173,7 @@ sistema (RetroArch cobre quase tudo).
 
 **Arcade especial:** as ROMs de `hbmame` e `fba`/`fbneo` NAO sao do MAME 0.106 — sao
 conjuntos diferentes (homebrew/hacks e FinalBurn). Essas rodarao no app externo escolhido
-(FinalBurn Neo/RetroArch), nao no nucleo embutido do Advmenu Plus.
+(FinalBurn Neo/RetroArch), nao no nucleo embutido do REVOLUTION ARCADE.
 
 Na primeira abertura o app pede a permissao "Acesso a todos os arquivos" — conceda para
 o menu enxergar o cartao de memoria. As ROMs encontradas no cartao sao somadas as internas
@@ -196,7 +196,7 @@ todos os apps abaixo que estiverem instalados, mais os `.apk`s da pasta
 
 | Sistema | App Android | Como e o desempenho |
 |---|---|---|
-| Arcade (MAME 0.106) | **embutido no proprio APK** | roda no proprio Advmenu Plus, leve e fluido |
+| Arcade (MAME 0.106) | **embutido no proprio APK** | roda no proprio REVOLUTION ARCADE, leve e fluido |
 | PC (Windows) | Winlator, GameHub | bom em Snapdragon; fraco em MediaTek basicos |
 | Switch 1 | Eden (`dev.eden.eden_emulator`) | muito bom em aparelhos com Vulkan forte |
 | PS2 | AetherSX2 | excelente em flagships |
@@ -216,7 +216,7 @@ todos os apps abaixo que estiverem instalados, mais os `.apk`s da pasta
 ### Eden (emulador unico Switch 1, pronto para o Switch 2)
 
 - O **Eden** (`git.eden-emu.dev/eden-emu/eden`, open source) e o emulador unico de
-  Nintendo Switch do Advmenu Android: rota padrao `switch/` **e** `switch2/`,
+  Nintendo Switch do REVOLUTION ARCADE: rota padrao `switch/` **e** `switch2/`,
   deteccao automatica por pacote (`dev.eden.eden_emulator`) ou por nome/prefixo
   "eden" em emuladores avulsos, com RetroArch como segunda opcao.
 - O APK oficial Android do Eden e **arm64** (Snapdragon, MediaTek Dimensity e
@@ -231,7 +231,7 @@ todos os apps abaixo que estiverem instalados, mais os `.apk`s da pasta
 - Chaves (`prod.keys`) e firmware NUNCA vêm embundados (nem no Eden, nem aqui)
   — forneca os seus dentro do proprio Eden.
 
-O Advmenu Plus ABRE esses apps — a configuracao dos jogos (BIOS/keys/ firmware, pastas
+O REVOLUTION ARCADE ABRE esses apps — a configuracao dos jogos (BIOS/keys/ firmware, pastas
 de ROMs de cada sistema, graficos) e feita dentro de cada emulador. Nenhum front-end
 garante FPS de outro app: os jogos do PROPRIO APK (arcade MAME) e que rodam sem
 travamento e sem perda de frames, pois sao processados pelo nucleo embutido.
@@ -253,7 +253,7 @@ Android:
 
 TeknoParrot, Taito Type X e Lindbergh sao CARREGADORES de Windows (codigo fechado,
 amarrados as APIs do Windows) — nao existe source para portar, entao a rota correta
-no Advmenu Android e o **Winlator** (Windows emulado dentro do Android): as pastas
+no REVOLUTION ARCADE e o **Winlator** (Windows emulado dentro do Android): as pastas
 `teknoparrot`, `taitotypex`/`typex`, `lindbergh`, `mugen`, `dos`/`pcdos` e `pc`/`windows`
 do cartao abrem os jogos DIRETO no Winlator automaticamente (o menu escolhe o app
 preferido por sistema; se o Winlator nao estiver instalado, abre o escolhedor normal).
@@ -277,7 +277,7 @@ Winlator e o setup unico que nenhum front-end pode pular — o resto e automáti
 - **PS4/PS5/Switch 2:** nao existe emulador Android (nem no PC completo) — impossivel
   hoje; documentado de forma honesta porque emuladores "PS4" na Play Store sao falsos.
 
-### RetroArch 1.22.2 (oficial) no Advmenu Android
+### RetroArch 1.22.2 (oficial) no REVOLUTION ARCADE
 
 - Instale o **RetroArch 1.22.2** por uma via oficial: Google Play, ou
   `retroarch.com` / GitHub do libretro (APK oficial assinado). Nao reempacotamos esse
@@ -369,7 +369,7 @@ sistema ja tem nucleo pronto — sem baixar nem compilar nada separado.
 
 ### Compatibilidade de aparelhos (controle embutido ou nao)
 
-O Advmenu Android funciona em **qualquer aparelho Android**, com 4 ABIs buildadas
+O REVOLUTION ARCADE funciona em **qualquer aparelho Android**, com 4 ABIs buildadas
 (arm64-v8a, armeabi-v7a, x86_64, x86) — cobre Mali/MediaTek, Snapdragon, Exynos,
 Tensor, Unisoc e tambem x86.
 
@@ -450,7 +450,7 @@ snapshot se voce colocar `snapshot/NomeDaMesa.jpg|.mp4`.
    como alternativa).
 2. **Emulador HBMAME Android avulso (em construcao):** o port nativo (Fase 2 núcleo
    e Fase 3 OSD já compilando via CMake no NDK, arm64 e armv7) vai virar um APK
-   standalone — quando instalado, o Advmenu Plus Android o detecta
+   standalone — quando instalado, o REVOLUTION ARCADE Android o detecta
    automaticamente (prefixo/nome `hbmame`) e a pasta `hbmame/` passa a abrir
    nele sozinho, sem configurar nada.
 3. **Core libretro PROPRIO do HBMAME (planejado — Fase 2.6 do port):** o libretro
@@ -494,7 +494,7 @@ Tudo sai compilado/empacotado pelo GitHub Actions — voce nao compila nada:
 
 | Artefato | Workflow | O que e |
 |---|---|---|
-| **Advmenu-Plus-apk** | Build APK (a cada push) | O front-end Advmenu Plus + MAME 0.106 embutido |
+| **REVOLUTION-ARCADE-apk** | Build APK (a cada push) | O front-end REVOLUTION ARCADE + MAME 0.106 embutido |
 | **HBMAME-Android-apk** | HBMAME port (CI) | O emulador HBMAME 0.289 AVULSO (standalone) |
 | **hbmame-libmain-<abi>** | HBMAME port (CI) | libmain.so do HBMAME + **libretro_hbmame.so** (core do RetroArch) |
 | **hbm-port-log-<abi>** | HBMAME port (CI) | Log de compilacao do port |
@@ -527,7 +527,7 @@ Edite `AdvConfig.java` para mudar os padroes de fabrica e recompile.
 
 Sendo honesto sobre o limite: **os drivers de GPU (Adreno, Mali, PowerVR) sao
 fechados dos fabricantes (Qualcomm/ARM/MediaTek) - nenhum aplicativo pode
-cria-los ou substitui-los**. O que o Advmenu Plus Android controla, e faz
+cria-los ou substitui-los**. O que o REVOLUTION ARCADE Android controla, e faz
 de fabrica:
 
 - **APK multi-ABI nativo** (arm64-v8a + armeabi-v7a): roda codigo nativo em
@@ -572,3 +572,7 @@ de fabrica:
 - `alien/deps/miniz-3.1.2/miniz_export.h`: reescrito com `MINIZ_EXPORT` vazio para build estatico.
 - O objeto SDL2 usa C++ (hidapi), por isso `ANDROID_STL=c++_static` e o `c++_static`/`c++abi`
   ligados por ultimo na `libmain.so`.
+
+---
+
+REVOLUTION ARCADE — criado por EDSON MARQUES FERNANDO.
