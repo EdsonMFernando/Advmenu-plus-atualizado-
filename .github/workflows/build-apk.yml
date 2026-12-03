@@ -82,6 +82,12 @@ jobs:
         run: |
           tail -n 300 /tmp/apk-build.log > /tmp/apk-err.log || true
           B64=$(base64 -w0 /tmp/apk-err.log)
+          # cria a branch logs/apk a partir da main se ainda nao existir
+          if ! gh api "repos/${{ github.repository }}/branches/logs/apk" >/dev/null 2>&1; then
+            BASE=$(gh api "repos/${{ github.repository }}/git/ref/heads/main" --jq .object.sha)
+            gh api -X POST "repos/${{ github.repository }}/git/refs" \
+              -f ref="refs/heads/logs/apk" -f sha="$BASE" >/dev/null 2>&1 || true
+          fi
           SHA=$(gh api "repos/${{ github.repository }}/contents/logs/apk.log?ref=logs/apk" --jq .sha 2>/dev/null || true)
           ARGS=(-f message="log de erro da build APK (auto)" -f branch="logs/apk" -f content="$B64")
           [ -n "$SHA" ] && ARGS+=(-f sha="$SHA")
