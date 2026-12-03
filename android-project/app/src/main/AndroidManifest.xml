@@ -48,7 +48,7 @@
     </queries>
 
     <application
-        android:label="AdvanceMAME"
+        android:label="REVOLUTION ARCADE"
         android:icon="@mipmap/ic_launcher"
         android:hasCode="true"
         android:largeHeap="true"
@@ -57,7 +57,7 @@
 
         <activity
             android:name=".FrontendActivity"
-            android:label="Advmenu Plus"
+            android:label="REVOLUTION ARCADE"
             android:exported="true"
             android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|screenLayout|smallestScreenSize|uiMode">
