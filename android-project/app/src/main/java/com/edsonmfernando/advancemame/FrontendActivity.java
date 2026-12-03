@@ -58,7 +58,7 @@ import java.util.Locale;
  * como fundo: VIDEO em MP4/WebM/MKV (e AVI se o aparelho tiver decodificador —
  * se falhar, cai na imagem) com looping mutado, ou IMAGEM em JPG/PNG/WebP.
  *
- * Midias (estilo "media"/snaps do ES-DE), por jogo <rom>:
+ * Midias (estilo "media"/snaps de front-end), por jogo <rom>:
  *   Android/data/com.edsonmfernando.advancemame/files/media/&lt;rom&gt;.mp4|.webm|.mkv|.avi
  *   Android/data/com.edsonmfernando.advancemame/files/media/&lt;rom&gt;.jpg|.jpeg|.png|.webp|.gif
  *
@@ -690,7 +690,7 @@ public class FrontendActivity extends Activity {
     private boolean storageGranted;
     private LinkedHashMap<String, File> themeDirs = new LinkedHashMap<>();
     private String activeTheme;
-    /** Visual da lista de jogos: false = lista normal, true = roleta de wheels (AdvMenu Plus). */
+    /** Visual da lista de jogos: false = lista normal, true = roleta de wheels (REVOLUTION ARCADE). */
     private boolean roletaMode;
     /** Layout MULTIJOGOS: lista a esquerda, preview do jogo em moldura a direita. */
     private boolean multijogosMode;
@@ -1102,7 +1102,7 @@ public class FrontendActivity extends Activity {
 
     /**
      * Recarrega pastas (temas/ROMs/midias/emuladores) e a lista FORA da thread
-     * de UI. Evita o ANR "AdvanceMAME nao esta respondendo" ao abrir o app ou
+     * de UI. Evita o ANR "REVOLUTION ARCADE nao esta respondendo" ao abrir o app ou
      * trocar de modo quando ha muitas ROMs no cartao de memoria.
      */
     private void loadAdapterAsync(final boolean rescanDirs, final Runnable onDone) {
@@ -2170,7 +2170,7 @@ public class FrontendActivity extends Activity {
     }
 
     /**
-     * Layout MULTIJOGOS (estilo AdvMenu Plus do fliperama): lista de jogos na
+     * Layout MULTIJOGOS (estilo REVOLUTION ARCADE do fliperama): lista de jogos na
      * lateral esquerda e o preview (video/imagem) do jogo selecionado numa
      * moldura a direita. Desligado: preview ocupa o fundo da tela inteira.
      */
@@ -2220,7 +2220,7 @@ public class FrontendActivity extends Activity {
         recreate();
     }
 
-    /** Liga/desliga o visual de roleta de wheels na lista de jogos (estilo AdvMenu Plus). */
+    /** Liga/desliga o visual de roleta de wheels na lista de jogos (estilo REVOLUTION ARCADE). */
     private void toggleRoleta() {
         roletaMode = !roletaMode;
         getSharedPreferences("advmenu", Context.MODE_PRIVATE)
@@ -2231,7 +2231,7 @@ public class FrontendActivity extends Activity {
                 android.widget.Toast.LENGTH_SHORT).show();
     }
 
-    /** Seletor de temas: padrao Advmenu + temas ES (pastas nativas ou do cartao). */
+    /** Seletor de temas: padrao REVOLUTION ARCADE + temas de front-end (pastas nativas ou do cartao). */
     private void showThemePicker() {
         ArrayList<String> names = new ArrayList<>();
         final ArrayList<String> keys = new ArrayList<>();
@@ -3717,7 +3717,7 @@ public class FrontendActivity extends Activity {
             row.setPadding(dp(16), pad, dp(16), pad);
 
             if (roletaMode) {
-                // Visual "roleta de wheels" (AdvMenu Plus): placas em roda,
+                // Visual "roleta de wheels" (REVOLUTION ARCADE): placas em roda,
                 // item central grande e colorido, vizinhos menores e apagados.
                 int dist = Math.abs(position - selected);
                 if (dist > 3) {
