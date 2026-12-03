@@ -37,7 +37,8 @@ jobs:
             convert /tmp/icon.jpg -resize 48x48^ -gravity center -extent 48x48 $R/mipmap-mdpi/ic_launcher.png || true
           fi
           if [ "$ok" -ne 1 ] || [ ! -s $R/mipmap-xxxhdpi/ic_launcher.png ]; then
-            echo "ImageMagick indisponivel: usa o JPEG direto como icone"
+            echo "ImageMagick indisponivel: us
+a o JPEG direto como icone"
             cp /tmp/icon.jpg $R/mipmap-xxxhdpi/ic_launcher.jpg
           fi
           ls -l $R/mipmap-xxxhdpi/
@@ -75,25 +76,20 @@ jobs:
           fi
           exit $rc
 
-      - name: Salvar log de erro na branch logs/apk (para leitura sem login)
+      - name: Salvar log de erro na branch logs/apk (git push orfao)
         if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          tail -n 300 /tmp/apk-build.log > /tmp/apk-err.log || true
-          B64=$(base64 -w0 /tmp/apk-err.log)
-          # cria a branch logs/apk a partir da main se ainda nao existir
-          if ! gh api "repos/${{ github.repository }}/branches/logs/apk" >/dev/null 2>&1; then
-            BASE=$(gh api "repos/${{ github.repository }}/git/ref/heads/main" --jq .object.sha)
-            gh api -X POST "repos/${{ github.repository }}/git/refs" \
-              -f ref="refs/heads/logs/apk" -f sha="$BASE" >/dev/null 2>&1 || true
-          fi
-          SHA=$(gh api "repos/${{ github.repository }}/contents/logs/apk.log?ref=logs/apk" --jq .sha 2>/dev/null || true)
-          ARGS=(-f message="log de erro da build APK (auto)" -f branch="logs/apk" -f content="$B64")
-          [ -n "$SHA" ] && ARGS+=(-f sha="$SHA")
-          gh api -X PUT "repos/${{ github.repository }}/contents/logs/apk.log" "${ARGS[@]}" >/dev/null || echo "falhou ao salvar log"
+          cp /tmp/apk-build.log apk-build-fail.log 2>/dev/null || echo "sem log" > apk-build-fail.log
+          git config user.email "ci@local"
+          git config user.name "CI"
+          git checkout --orphan tmp-logs-apk 2>/dev/null || git checkout tmp-logs-apk
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add apk-build-fail.log
+          git commit -m "log de erro da build APK (auto)" >/dev/null 2>&1 || true
+          git push origin tmp-logs-apk:logs/apk --force
 
       - name: Publicar APK como artefato
+
         uses: actions/upload-artifact@v4
         with:
           name: Advmenu-Plus-apk
