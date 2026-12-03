@@ -2583,9 +2583,9 @@ public class FrontendActivity extends Activity {
             }
             // bios geral dos emuladores standalone (compatibilidade)
             new File(r, "EMULADORES/bios").mkdirs();
-            // pasta de cada sistema: na raiz (compatibilidade) e dentro de ROMS/ e snap/
+            // pasta de cada sistema DENTRO de ROMS/ e snap/ (raiz fica limpa,
+            // como no EmulationStation); pastas antigas na raiz continuam sendo lidas
             for (String n : CANONICAL_SYSTEM_DIRS) {
-                new File(r, n).mkdirs();
                 new File(r, "ROMS/" + n).mkdirs();
                 new File(r, "snap/" + n).mkdirs();
             }
@@ -2632,6 +2632,19 @@ public class FrontendActivity extends Activity {
                 String l = SYSTEM_FOLDERS.get(n);
                 if (label.equals(l)) {
                     return true;
+                }
+                // sistemas organizados dentro de ROMS/<sistema> ou snap/<sistema>
+                if ("roms".equals(n) || "snap".equals(n) || "snapshot".equals(n)) {
+                    File[] subs = child.listFiles();
+                    if (subs != null) {
+                        for (File sub : subs) {
+                            if (sub.isDirectory()
+                                    && label.equals(SYSTEM_FOLDERS.get(
+                                            sub.getName().toLowerCase(Locale.US)))) {
+                                return true;
+                            }
+                        }
+                    }
                 }
             }
         }
