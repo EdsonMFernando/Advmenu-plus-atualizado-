@@ -2542,7 +2542,14 @@ public class FrontendActivity extends Activity {
      */
     /** Pastas basicas criadas automaticamente no cartao (nada manual). */
     private static final String[] CARD_DIR_NAMES = {
-            "ROMS", "snap", "EMULADORES", "layout",
+            "ROMS", "snap", "EMULADORES", "layout", "BIOS", "FIRMWARE",
+    };
+
+    /** Subpastas por emulador (BIOS/<emulador>, FIRMWARE/<emulador>, EMULADORES/<emulador>). */
+    private static final String[] EMU_SUBDIRS = {
+            "retroarch", "eden", "rpcs3", "aps3e", "armsx3", "aethersx2",
+            "winlator", "gamehub", "mobox", "duckstation", "melonds",
+            "drastic", "citra", "flycast", "yabasanshiro", "vpinball",
     };
 
     /** Cria (uma unica vez, se faltando) as pastas de sistema + basicas em cada armazenamento. */
@@ -2564,13 +2571,23 @@ public class FrontendActivity extends Activity {
             if (!r.canWrite()) {
                 continue;
             }
+            // pastas basicas (memoria interna, cartao SD ou SSD USB, o que existir)
             for (String n : CARD_DIR_NAMES) {
                 new File(r, n).mkdirs();
             }
-            // BIOS dos emuladores standalone ficam em EMULADORES/bios
+            // BIOS, FIRMWARE e EMULADORES com subpasta de cada emulador
+            for (String e : EMU_SUBDIRS) {
+                new File(r, "BIOS/" + e).mkdirs();
+                new File(r, "FIRMWARE/" + e).mkdirs();
+                new File(r, "EMULADORES/" + e).mkdirs();
+            }
+            // bios geral dos emuladores standalone (compatibilidade)
             new File(r, "EMULADORES/bios").mkdirs();
+            // pasta de cada sistema: na raiz (compatibilidade) e dentro de ROMS/ e snap/
             for (String n : CANONICAL_SYSTEM_DIRS) {
                 new File(r, n).mkdirs();
+                new File(r, "ROMS/" + n).mkdirs();
+                new File(r, "snap/" + n).mkdirs();
             }
         }
     }
