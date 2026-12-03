@@ -2705,6 +2705,36 @@ public class FrontendActivity extends Activity {
                 scanGameDir(child, entry.games, PC_SCAN_SYSTEMS.contains(n) ? 3 : 1);
             }
         }
+        // Jogos organizados em ROMS/<sistema> (estrutura nova, raiz limpa)
+        for (File rootDir : roots) {
+            File[] romSubs = new File(rootDir, "ROMS").listFiles();
+            if (romSubs == null) {
+                continue;
+            }
+            for (File sub : romSubs) {
+                if (!sub.isDirectory()) {
+                    continue;
+                }
+                String n = sub.getName().toLowerCase(Locale.US);
+                String label = SYSTEM_FOLDERS.get(n);
+                if (label == null || PLATFORM_BLOCKED.contains(n)) {
+                    continue;
+                }
+                String alvo = PLATFORM_REDIRECT.get(n);
+                if (alvo != null) {
+                    label = alvo;
+                }
+                if (!emuEnabled(n)) {
+                    continue;
+                }
+                SystemEntry entry = byLabel.get(label);
+                if (entry == null) {
+                    entry = new SystemEntry(alvo != null ? alvo : n, label);
+                    byLabel.put(label, entry);
+                }
+                scanGameDir(sub, entry.games, PC_SCAN_SYSTEMS.contains(n) ? 3 : 1);
+            }
+        }
         ArrayList<SystemEntry> out = new ArrayList<>(byLabel.values());
         if (out.isEmpty()) {
             // Fallback: se nenhuma pasta foi encontrada ainda (permissao nao
