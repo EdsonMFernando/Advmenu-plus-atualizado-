@@ -1680,6 +1680,9 @@ public class FrontendActivity extends Activity {
         String k = systems.get(carousel.selected).key;
         boolean on = !emuEnabled(k);
         setEmuEnabled(k, on);
+        if (on) {
+            prepararSistema(k);
+        }
         loadAdapterAsync(true, null);
         carousel.setSelectedIndex(carousel.selected, true);
         updateCount(carousel.selected);
@@ -1687,6 +1690,60 @@ public class FrontendActivity extends Activity {
                 systems.get(Math.min(carousel.selected, systems.size() - 1)).label
                         + ": " + (on ? "LIGADO" : "DESLIGADO"),
                 android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * Ao LIGAR um sistema no ON/OFF (estilo Advmenu Plus): cria na hora as
+     * pastas do sistema em cada armazenamento (ROMS/<sistema>, snap/<sistema>,
+     * BIOS/<sistema>, FIRMWARE/<sistema>, EMULADORES/<sistema>) e orienta o
+     * usuario sobre o emulador (standalone instalado, APK na pasta EMULADORES
+     * ou núcleo do RetroArch).
+     */
+    private void prepararSistema(String k) {
+        String pkg = SYSTEM_PACKAGES.get(k);
+        boolean appInstalado = false;
+        if (pkg != null) {
+            try {
+                getPackageManager().getPackageInfo(pkg, 0);
+                appInstalado = true;
+            } catch (Throwable ignored) {
+            }
+        }
+        // pastas por armazenamento
+        ArrayList<File> roots = storageRoots();
+        boolean criou = false;
+        for (File r : roots) {
+            if (!r.canWrite()) {
+                continue;
+            }
+            String[] pastas = {
+                    "ROMS/" + k, "snap/" + k, "BIOS/" + k,
+                    "FIRMWARE/" + k, "EMULADORES/" + k,
+            };
+            for (String p : pastas) {
+                if (new File(r, p).mkdirs()) {
+                    criou = true;
+                }
+            }
+            // aponta os APKs avulsos da pasta EMULADORES/<sistema> para a
+            // lista de instalacao (EMULADORES do menu ja varre a raiz)
+            new File(r, "EMULADORES/" + k).mkdirs();
+        }
+        String msg;
+        if (appInstalado) {
+            msg = "LIGADO. Pastas criadas: ROMS/" + k + ", snap/" + k
+                    + ", BIOS/" + k + ", FIRMWARE/" + k;
+        } else if (pkg != null) {
+            msg = "LIGADO. Pastas criadas. Instale o emulador: veja EMULADORES"
+                    + " no menu (APK avulso) ou use o RetroArch";
+        } else {
+            msg = "LIGADO. Pastas criadas: ROMS/" + k + ", snap/" + k
+                    + ". Roda no RetroArch (baixe o nucleo) ou APK avulso";
+        }
+        if (criou || appInstalado || pkg != null) {
+            android.widget.Toast.makeText(this, msg,
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 
     private void toggleFavs() {
