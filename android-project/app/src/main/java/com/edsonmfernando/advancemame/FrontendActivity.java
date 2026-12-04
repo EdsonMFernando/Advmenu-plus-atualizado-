@@ -1774,6 +1774,164 @@ public class FrontendActivity extends Activity {
     }
 
     /**
+     * Baixa snapshots/capas de TODOS os jogos da lista atual (estilo
+     * Arley4dBypass), um por vez, em background. Usa o mesmo banco publico
+     * libretro-thumbnails do RetroArch. O sistema vem da pasta do jogo
+     * (ROMS/<sistema>) ou o padrao arcade/MAME.
+     */
+    private void scrapeAllCovers() {
+        final ArrayList<File> alvo = new ArrayList<>();
+        if (systemGamesMode && currentSystem != null) {
+            alvo.addAll(currentSystem.games);
+        } else {
+            for (int i = 0; i < adapter.getCount(); i++) {
+                File f = adapter.fileAt(i);
+                if (f != null) {
+                    alvo.add(f);
+                }
+            }
+        }
+        final int total = alvo.size();
+        if (total == 0) {
+            android.widget.Toast.makeText(this, "Nenhum jogo na lista",
+                    android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
+        android.widget.Toast.makeText(this,
+                "Baixando snapshots de " + total + " jogos...",
+                android.widget.Toast.LENGTH_SHORT).show();
+        bgExec.execute(new Runnable() {
+            @Override
+            public void run() {
+                int ok = 0;
+                for (int i = 0; i < alvo.size(); i++) {
+                    File f = alvo.get(i);
+                    String rom = f.getName();
+                    int d = rom.lastIndexOf('.');
+                    if (d > 0) {
+                        rom = rom.substring(0, d);
+                    }
+                    try {
+                        if (downloadCover(rom, f) != null) {
+                            ok++;
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+                final int fim = ok;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        android.widget.Toast.makeText(FrontendActivity.this,
+                                "Snapshots baixados: " + fim + " de " + total,
+                                android.widget.Toast.LENGTH_SHORT).show();
+                        loadAdapterAsync(false, null);
+                    }
+                });
+            }
+        });
+    }
+
+    /**
+     * Importa jogos/ROMs de pastas comuns do celular (Download, Bluetooth,
+     * WhatsApp, Telegram) e organiza em ROMS/<sistema> usando o nome da pasta
+     * de origem. Copia (nao move): o original fica onde esta.
+     */
+    private void importGames() {
+        android.widget.Toast.makeText(this, "Procurando jogos no celular...",
+                android.widget.Toast.LENGTH_SHORT).show();
+        bgExec.execute(new Runnable() {
+            @Override
+            public void run() {
+                int ok = 0;
+                try {
+                    String[][] fontes = {
+                            {"Download"}, {"Download/roms"}, {"Bluetooth"},
+                            {"WhatsApp/Media/WhatsApp Documents"},
+                            {"Telegram/Telegram Documents"},
+                    };
+                    for (File r : storageRoots()) {
+                        for (String[] s : fontes) {
+                            File dir = new File(r, s[0]);
+                            copiarJogosDe(dir, dir, new int[]{2});
+                        }
+                    }
+                } catch (Throwable t) {
+                    android.util.Log.e("FrontendActivity", "importGames", t);
+                }
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        android.widget.Toast.makeText(FrontendActivity.this,
+                                "Importacao concluida: confira a pasta ROMS",
+                                android.widget.Toast.LENGTH_SHORT).show();
+                        loadAdapterAsync(true, null);
+                    }
+                });
+            }
+        });
+    }
+
+    /** Copia arquivos de jogo de dir para ROMS/<pasta-de-origem>/, recursivo ate depth. */
+    private int copiarJogosDe(File dir, File origemRoot, int[] depth) {
+        if (dir == null || depth[0] < 0) {
+            return 0;
+        }
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return 0;
+        }
+        int n = 0;
+        for (File f : files) {
+            String nome = f.getName();
+            String nl = nome.toLowerCase(Locale.US);
+            if (f.isDirectory()) {
+                if (nl.startsWith(".")) {
+                    continue;
+                }
+                int[] d2 = {depth[0] - 1};
+                n += copiarJogosDe(f, origemRoot, d2);
+                continue;
+            }
+            if (!isGameFile(nl) || nl.endsWith(".exe") && isInstallerExe(nl)) {
+                continue;
+            }
+            String sistema = dir.equals(origemRoot)
+                    ? "outros" : dir.getName().toLowerCase(Locale.US);
+            if (!SYSTEM_FOLDERS.containsKey(sistema) && !"pc".equals(sistema)) {
+                sistema = sistema.replaceAll("[^a-z0-9_]", "");
+                if (sistema.length() == 0) {
+                    sistema = "outros";
+                }
+            }
+            File destinoDir = new File(origemRoot.getParentFile(), "ROMS/" + sistema);
+            destinoDir.mkdirs();
+            File destino = new File(destinoDir, nome);
+            if (destino.isFile() && destino.length() == f.length()) {
+                continue;
+            }
+            java.io.InputStream in = null;
+            java.io.FileOutputStream out = null;
+            try {
+                in = new java.io.FileInputStream(f);
+                out = new java.io.FileOutputStream(destino);
+                byte[] buf = new byte[8192];
+                int r;
+                while ((r = in.read(buf)) > 0) {
+                    out.write(buf, 0, r);
+                }
+                n++;
+            } catch (Throwable ignored) {
+                destino.delete();
+            } finally {
+                try { if (in != null) in.close(); } catch (Throwable ignored) {}
+                try { if (out != null) out.close(); } catch (Throwable ignored) {}
+            }
+        }
+        return n;
+    }
+
+    /**
      * Baixa a arte do jogo do banco publico libretro-thumbnails (o mesmo que o
      * RetroArch usa). Tenta Named_Boxarts (capa) e depois Named_Snaps (print).
      * Salva em files/media/<sistema>/<rom>.png, onde o front-end ja procura.
@@ -1894,6 +2052,8 @@ public class FrontendActivity extends Activity {
         labels.add("VISUAL MULTIJOGOS (PREVIEW EM MOLDURA): "
                 + (multijogosMode ? "LIGADO" : "DESLIGADO"));
         labels.add("RECARREGAR JOGOS");
+        labels.add("BAIXAR SNAPSHOTS (TODOS OS JOGOS)...");
+        labels.add("IMPORTAR JOGOS/ROMs DO CELULAR...");
         themedDialog("REVOLUTION ARCADE - CONFIGURACAO", labels, new android.content.DialogInterface.OnClickListener() {
             @Override
             public void onClick(android.content.DialogInterface dialog, int which) {
@@ -1915,6 +2075,10 @@ public class FrontendActivity extends Activity {
                     toggleMultijogos();
                 } else if (which == 9) {
                     reloadGames();
+                } else if (which == 10) {
+                    scrapeAllCovers();
+                } else if (which == 11) {
+                    importGames();
                 }
             }
         });
