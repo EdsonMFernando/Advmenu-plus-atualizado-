@@ -149,6 +149,82 @@ public class FrontendActivity extends Activity {
             {"nxemu", "NxEmu — Nintendo Switch"},
             {"nyushu", "Nyushu — Nintendo Switch"},
             {"lemon", "Lemon — Nintendo Switch"},
+            // ===== N64 (todos os conhecidos) =====
+            {"org.mupen64plusae.v3.fzurita", "Mupen64Plus FZ — Nintendo 64"},
+            {"mupen64", "Mupen64Plus — Nintendo 64"},
+            {"megan64", "MegaN64 — Nintendo 64"},
+            {"com.nintendo.project64", "Project64 — Nintendo 64"},
+            {"simple64", "simple64 — Nintendo 64"},
+            {"rosalie", "Rosalie's Mupen GUI — Nintendo 64"},
+            {"supra64", "Supra64 — Nintendo 64"},
+            {"dev.qwertycube.rosalie", "Rosalie's Mupen GUI — Nintendo 64"},
+            // ===== Dreamcast / NAOMI =====
+            {"com.reicast.emulator", "reicast — Sega Dreamcast"},
+            {"com.redream", "Redream — Sega Dreamcast"},
+            {"redream", "Redream — Sega Dreamcast"},
+            {"flycast", "Flycast — Dreamcast/NAOMI"},
+            {"demul", "DEMUL — Dreamcast (via front-end)"},
+            // ===== GameCube / Wii =====
+            {"org.dolphinemu", "Dolphin — GameCube/Wii"},
+            {"dolphin", "Dolphin — GameCube/Wii"},
+            {"org.dolphinemu.mmj", "Dolphin MMJ — GameCube/Wii"},
+            {"emu.tash.Siril", "Siril/Dolphin fork — GameCube/Wii"},
+            // ===== PSP =====
+            {"ppsspp", "PPSSPP — PSP"},
+            {"org.ppsspp.ppssppgold", "PPSSPP Gold — PSP"},
+            // ===== PS1 =====
+            {"com.epsxe.ePSXe", "ePSXe — PlayStation 1"},
+            {"com.epsxe", "ePSXe — PlayStation 1"},
+            {"fpse", "FPse — PlayStation 1"},
+            {"org.emulator.fpse64", "FPse64 — PlayStation 1"},
+            {"com.rock ROM", "Matsu PSX — PlayStation 1"},
+            {"com.generic.emu.ps", "Matsu PSX — PlayStation 1"},
+            {"psx", "Emulador PS1 (varredura por nome)"},
+            // ===== 3DS =====
+            {"org.citra", "Citra/Lime3DS — Nintendo 3DS"},
+            {"lime3ds", "Lime3DS — Nintendo 3DS"},
+            {"pablomk7.citra", "Citra (PabloMK7) — Nintendo 3DS"},
+            {"com.opengcitra", "OpenGCitra — Nintendo 3DS"},
+            {"mandarine", "Mandarine — Nintendo 3DS"},
+            // ===== DS =====
+            {"me.magnum.melonds", "melonDS — Nintendo DS"},
+            {"com.dsemu.drastic", "DraStic — Nintendo DS"},
+            {"com.ds.eclypsia", "DS emuladores (varredura)"},
+            // ===== GBA / GBC / GB =====
+            {"com.fastemulator", "Fast Emulator — GBA/GB"},
+            {"com.emulator.gbc", "GBC.emu — Game Boy"},
+            {"pizzaboy", "Pizza Boy — GBA/GBC"},
+            {"com.ultimategb", "Ultimate x3DSx — multi"},
+            {"vba", "VBA/mGBA — Game Boy family"},
+            {"mgba", "mGBA — GBA/GBC/GB"},
+            // ===== SNES =====
+            {"com.explusalpha.Snes9x", "Snes9x EX+ — Super Nintendo"},
+            {"snes9x", "Snes9x — Super Nintendo"},
+            {"snes", "Emulador SNES (varredura por nome)"},
+            // ===== Mega Drive / Sega =====
+            {"com.explusalpha.MdEmu", "MD.emu — Mega Drive/Master System"},
+            {"genesis", "Genesis/Gens — Mega Drive"},
+            {"gens", "Gens — Mega Drive"},
+            // ===== Saturn =====
+            {"org.devmia", "Yaba Sanshiro — Sega Saturn"},
+            {"yabause", "Yabause — Sega Saturn"},
+            {"saturn", "Emulador Saturn (varredura por nome)"},
+            // ===== Atari / outros =====
+            {"stella", "Stella — Atari 2600"},
+            {"atari", "Emuladores Atari (varredura por nome)"},
+            {"com.msx", "MSX emuladores (varredura)"},
+            {"openmsx", "openMSX — MSX"},
+            // ===== Xbox =====
+            {"org.xenia", "Xenia — Xbox 360"},
+            {"xenia", "Xenia — Xbox 360"},
+            {"x360", "Xbox 360 (varredura por nome)"},
+            {"xbox", "Xbox (varredura por nome)"},
+            // ===== PS2 adicionais =====
+            {"play!", "Play! — PlayStation 2"},
+            {"com.ps2", "PS2 (varredura por nome)"},
+            // ===== PSP/varios extras =====
+            {"com.vita", "Vita3K forks — PS Vita"},
+            {"vita3k", "Vita3K — PS Vita"},
     };
 
     /** Pastas de sistema no armazenamento (nome da pasta, no cartao) -> nome bonito. */
