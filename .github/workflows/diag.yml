@@ -1,0 +1,34 @@
+name: Diagnostico de gravacao
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/diag.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Teste 1 - Contents API (gh api PUT)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "teste contents api $(date -u)" > /tmp/diag.txt
+          B64=$(base64 -w0 /tmp/diag.txt)
+          SHA=$(gh api "repos/${{ github.repository }}/contents/logs/diag.txt" --jq .sha 2>/dev/null || true)
+          ARGS=(-f message="diag contents api" -f branch="main" -f content="$B64")
+          [ -n "$SHA" ] && ARGS+=(-f sha="$SHA")
+          gh api -X PUT "repos/${{ github.repository }}/contents/logs/diag.txt" "${ARGS[@]}" && echo "CONTENTS_OK" || echo "CONTENTS_FALHOU"
+      - name: Teste 2 - git push
+        run: |
+          git config user.email "ci@local"
+          git config user.name "CI"
+          echo "teste git push $(date -u)" > diag-git.txt
+          git add diag-git.txt
+          git commit -m "diag git push" || true
+          git push origin HEAD:logs/apk --force && echo "GIT_OK" || echo "GIT_FALHOU"
