@@ -2649,6 +2649,11 @@ public class FrontendActivity extends Activity {
             "epsxe", "fpse", "lemuroid",
             "yuzu", "ryujinx", "sudachi", "citron", "kenjinx",
             "nxemu", "nyushu", "lemon",
+            // N64 e outros sistemas (catalogo amplo)
+            "mupen64plus", "megan64", "project64", "simple64",
+            "redream", "reicast", "dolphin", "lime3ds", "mandarine",
+            "snes9x", "mdemu", "stella", "openmsx", "yabause",
+            "mgba", "pizzaboy",
     };
 
     /** Cria (uma unica vez, se faltando) as pastas de sistema + basicas em cada armazenamento. */
