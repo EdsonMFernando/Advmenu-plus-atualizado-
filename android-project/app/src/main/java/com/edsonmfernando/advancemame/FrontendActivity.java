@@ -130,6 +130,25 @@ public class FrontendActivity extends Activity {
             {"xendroid.compose", "XenDroid — Xbox 360"},
             {"org.xeniaae", "Xenia-AE — Xbox 360"},
             {"x360mobile", "X360 Mobile — Xbox 360"},
+            // PlayStation 2 (familia expandida)
+            {"nethersx2", "NetherSX2 — PlayStation 2"},
+            {"purei", "Play! — PlayStation 2"},
+            {"damonps2", "DamonPS2 — PlayStation 2"},
+            {"armsx2", "ARMSX2 — PlayStation 2"},
+            {"armsx1", "ARMSX1 — PlayStation 2"},
+            // PlayStation 1
+            {"epsxe", "ePSXe — PlayStation 1"},
+            {"fpse", "FPse — PlayStation 1"},
+            {"lemuroid", "Lemuroid — multi-sistemas"},
+            // Nintendo Switch (familia expandida)
+            {"yuzu", "Yuzu — Nintendo Switch"},
+            {"ryujinx", "Ryujinx — Nintendo Switch"},
+            {"sudachi", "Sudachi — Nintendo Switch"},
+            {"citron", "Citron — Nintendo Switch"},
+            {"kenji", "Kenji-NX — Nintendo Switch"},
+            {"nxemu", "NxEmu — Nintendo Switch"},
+            {"nyushu", "Nyushu — Nintendo Switch"},
+            {"lemon", "Lemon — Nintendo Switch"},
     };
 
     /** Pastas de sistema no armazenamento (nome da pasta, no cartao) -> nome bonito. */
@@ -2550,6 +2569,10 @@ public class FrontendActivity extends Activity {
             "retroarch", "eden", "rpcs3", "aps3e", "armsx3", "aethersx2",
             "winlator", "gamehub", "mobox", "duckstation", "melonds",
             "drastic", "citra", "flycast", "yabasanshiro", "vpinball",
+            "nethersx2", "play", "damonps2", "armsx2", "armsx1",
+            "epsxe", "fpse", "lemuroid",
+            "yuzu", "ryujinx", "sudachi", "citron", "kenjinx",
+            "nxemu", "nyushu", "lemon",
     };
 
     /** Cria (uma unica vez, se faltando) as pastas de sistema + basicas em cada armazenamento. */
