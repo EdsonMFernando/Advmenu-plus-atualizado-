@@ -76,17 +76,15 @@ a o JPEG direto como icone"
           fi
           exit $rc
 
-      - name: Salvar log de erro em logs/ na main (Contents API, branch existente)
+      - name: Salvar log de erro na branch logs/apk (git push, metodo validado)
         if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          tail -n 400 /tmp/apk-build.log > /tmp/apk-err.log 2>/dev/null || echo "log de compilacao ausente" > /tmp/apk-err.log
-          B64=$(base64 -w0 /tmp/apk-err.log)
-          SHA=$(gh api "repos/${{ github.repository }}/contents/logs/apk-fail.log" --jq .sha 2>/dev/null || true)
-          ARGS=(-f message="log de erro da build APK (auto)" -f branch="main" -f content="$B64")
-          [ -n "$SHA" ] && ARGS+=(-f sha="$SHA")
-          gh api -X PUT "repos/${{ github.repository }}/contents/logs/apk-fail.log" "${ARGS[@]}" || echo "falhou ao salvar log"
+          cp /tmp/apk-build.log apk-build-fail.log 2>/dev/null || echo "log de compilacao ausente" > apk-build-fail.log
+          git config user.email "ci@local"
+          git config user.name "CI"
+          git add -f apk-build-fail.log
+          git commit -m "log de erro da build APK (auto)" || true
+          git push origin HEAD:logs/apk --force
 
       - name: Publicar APK como artefato
 
