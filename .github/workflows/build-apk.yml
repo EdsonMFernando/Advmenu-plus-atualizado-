@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Iniciar rastro da build
+        run: echo ">> checkout ok $(date -u)" >> /tmp/apk-build.log
+
       - name: Restaurar icone dragao (base64 -> mipmap)
         run: |
           set -e
@@ -42,9 +45,14 @@ a o JPEG direto como icone"
             cp /tmp/icon.jpg $R/mipmap-xxxhdpi/ic_launcher.jpg
           fi
           ls -l $R/mipmap-xxxhdpi/
+          echo ">> icone ok $(date -u)" >> /tmp/apk-build.log
 
       - name: Preparar vendor (AdvanceMAME, SDL2, tabelas 68000)
         run: bash android-project/tools/sync-vendor.sh
+
+      - name: Marcar vendor ok
+        if: always()
+        run: echo ">> vendor $(date -u)" >> /tmp/apk-build.log
 
       - name: Instalar JDK 17
         uses: actions/setup-java@v4
@@ -76,15 +84,22 @@ a o JPEG direto como icone"
           fi
           exit $rc
 
-      - name: Salvar log de erro na branch logs/apk (git push, metodo validado)
-        if: failure()
+      - name: Salvar log de erro na branch logs/apk (git push, sempre)
+        if: always()
         run: |
-          cp /tmp/apk-build.log apk-build-fail.log 2>/dev/null || echo "log de compilacao ausente" > apk-build-fail.log
+          echo ">> salvando log $(date -u)" >> /tmp/apk-build.log 2>/dev/null || echo ">> sem log de compile" > /tmp/apk-build.log
+          cp /tmp/apk-build.log apk-build-fail.log
+          git config --global --add safe.directory "$GITHUB_WORKSPACE" || true
           git config user.email "ci@local"
           git config user.name "CI"
           git add -f apk-build-fail.log
           git commit -m "log de erro da build APK (auto)" || true
-          git push origin HEAD:logs/apk --force
+          if ! git push origin HEAD:logs/apk --force; then
+            echo "PUSH FALHOU" >> apk-build-fail.log
+            git add -f apk-build-fail.log
+            git commit -m "log: push falhou" || true
+            git push origin HEAD:logs/apk --force || echo "push falhou de novo"
+          fi
 
       - name: Publicar APK como artefato
 
