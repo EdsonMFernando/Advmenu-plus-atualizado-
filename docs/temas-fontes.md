@@ -13,6 +13,7 @@ temas do EmulationStation (theme.xml) e do HyperSpin (adaptador proprio).
 - es-theme-next-pixel (EmuELEC/OGA, GitHub): https://github.com/nicosensei/es-theme-next-pixel-EmueELEC-OGA
 - Archive.org - colecao completa ES/EmueLEC/Batocera/RetroBat: https://archive.org/details/emulationstation-emuelec-batocera-retrobat-themes
 - Video tutorial de temas ES: https://youtu.be/E2-jC2NKy0Y
+- one4all4one NESiCAxLive (BobMoraneRetro, GitHub) - tema inspirado no front-end arcade Taito NESiCAxLive: https://github.com/BobMoraneRetro/one4all4one-NESiCAxLive-bobmorane
 
 ## HyperSpin (adaptador: theme.xml + media)
 - HyperSpin Green Arcade Classics (fortplay): https://hyperspin-fe.com/files/file/19181-hyperspin-theme-plc-green-arcade-classics-by-fortplay/
