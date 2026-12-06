@@ -19,6 +19,16 @@ jobs:
       - name: Iniciar rastro da build
         run: echo ">> checkout ok $(date -u)" >> /tmp/apk-build.log
 
+      - name: Marcador de inicio (prova de execucao)
+        if: always()
+        run: |
+          echo "JOB INICIADO $(date -u)" > marcador.txt
+          git config user.email "ci@local"
+          git config user.name "CI"
+          git add marcador.txt
+          git commit -m "marcador: job iniciado" || true
+          git push origin HEAD:logs/apk --force || true
+
       - name: Restaurar icone dragao (base64 -> mipmap)
         run: |
           set -e
@@ -40,8 +50,7 @@ jobs:
             convert /tmp/icon.jpg -resize 48x48^ -gravity center -extent 48x48 $R/mipmap-mdpi/ic_launcher.png || true
           fi
           if [ "$ok" -ne 1 ] || [ ! -s $R/mipmap-xxxhdpi/ic_launcher.png ]; then
-            echo "ImageMagick indisponivel: us
-a o JPEG direto como icone"
+            echo "ImageMagick indisponivel: usa o JPEG direto como icone"
             cp /tmp/icon.jpg $R/mipmap-xxxhdpi/ic_launcher.jpg
           fi
           ls -l $R/mipmap-xxxhdpi/
