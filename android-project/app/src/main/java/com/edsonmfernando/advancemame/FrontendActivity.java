@@ -3603,6 +3603,7 @@ public class FrontendActivity extends Activity {
             return BitmapFactory.decodeFile(f.getAbsolutePath(), opts);
         } catch (Throwable t) {
             return null;
+        }
     }
 
     /**
