@@ -93,22 +93,35 @@ jobs:
           fi
           exit $rc
 
-      - name: Salvar log de erro na branch logs/apk (git push, sempre)
+      - name: Salvar log de erro na branch logs/apk (com retries e fallback)
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           echo ">> salvando log $(date -u)" >> /tmp/apk-build.log 2>/dev/null || echo ">> sem log de compile" > /tmp/apk-build.log
           cp /tmp/apk-build.log apk-build-fail.log
           git config --global --add safe.directory "$GITHUB_WORKSPACE" || true
           git config user.email "ci@local"
           git config user.name "CI"
-          git add -f apk-build-fail.log
-          git commit -m "log de erro da build APK (auto)" || true
-          if ! git push origin HEAD:logs/apk --force; then
-            echo "PUSH FALHOU" >> apk-build-fail.log
+          for i in 1 2 3; do
             git add -f apk-build-fail.log
-            git commit -m "log: push falhou" || true
-            git push origin HEAD:logs/apk --force || echo "push falhou de novo"
+            git commit -m "log de erro da build APK (auto, tentativa $i)" || true
+            if git push origin HEAD:logs/apk --force; then
+              echo "PUSH OK (tentativa $i)"
+              break
+            fi
+            echo "PUSH FALHOU (tentativa $i)"
+            sleep 5
+          done
+          # fallback: Contents API na main
+          if [ "$(git ls-remote origin refs/heads/logs/apk | cut -c1-40)" = "" ]; then
+            echo "branch logs/apk ausente"
           fi
+          B64=$(base64 -w0 apk-build-fail.log)
+          SHA0=$(gh api "repos/${{ github.repository }}/contents/logs/apk-fail.log" --jq .sha 2>/dev/null || true)
+          ARGS=(-f message="log de erro (fallback)" -f branch="main" -f content="$B64")
+          [ -n "$SHA0" ] && ARGS+=(-f sha="$SHA0")
+          gh api -X PUT "repos/${{ github.repository }}/contents/logs/apk-fail.log" "${ARGS[@]}" || echo "fallback falhou"
 
       - name: Publicar APK como artefato
 
