@@ -2778,6 +2778,7 @@ public class FrontendActivity extends Activity {
     }
 
     private void parseThemeXml(File xml, ThemeColors tc, java.util.HashMap<String, String> vars) {
+        try {
             org.xmlpull.v1.XmlPullParser p = android.util.Xml.newPullParser();
             p.setInput(new java.io.FileReader(xml));
             int evt = p.getEventType();
