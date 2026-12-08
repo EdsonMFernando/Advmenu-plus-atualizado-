@@ -639,6 +639,27 @@ public class FrontendActivity extends Activity {
         SYSTEM_PACKAGES.put("pgm", "com.retroarch");
         SYSTEM_PACKAGES.put("pgm2", "com.retroarch");
         SYSTEM_PACKAGES.put("retroarch", "com.retroarch");
+        // Arcade mesclado com HBMAME: HBMAME primeiro (standalone ou core),
+        // RetroArch como fallback. Os sets mesclados de HBMAME cobrem PGM,
+        // CPS-1/2/3, Neo Geo, Model 1/2/3, Zinc e FinalBurn.
+        SYSTEM_PACKAGES.put("hbmame", "com.retroarch");
+        SYSTEM_PACKAGES.put("pgm", "com.retroarch");
+        SYSTEM_PACKAGES.put("pgm2", "com.retroarch");
+        SYSTEM_PACKAGES.put("cps1", "com.retroarch");
+        SYSTEM_PACKAGES.put("cps2", "com.retroarch");
+        SYSTEM_PACKAGES.put("cps3", "com.retroarch");
+        SYSTEM_PACKAGES.put("neogeo", "com.retroarch");
+        SYSTEM_PACKAGES.put("neogeo64", "com.retroarch");
+        SYSTEM_PACKAGES.put("fba", "com.retroarch");
+        SYSTEM_PACKAGES.put("fbneo", "com.retroarch");
+        SYSTEM_PACKAGES.put("finalburn", "com.retroarch");
+        SYSTEM_PACKAGES.put("zinc", "com.retroarch");
+        SYSTEM_PACKAGES.put("model1", "com.retroarch");
+        SYSTEM_PACKAGES.put("model2", "com.retroarch");
+        SYSTEM_PACKAGES.put("model3", "com.retroarch");
+        SYSTEM_PACKAGES.put("triforce", "com.retroarch");
+        SYSTEM_PACKAGES.put("mugen", "com.winlator");
+        SYSTEM_PACKAGES.put("teknoparrot", "com.winlator");
     }
 
     /**
