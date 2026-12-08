@@ -2559,7 +2559,7 @@ public class FrontendActivity extends Activity {
         }
         new android.app.AlertDialog.Builder(this)
                 .setTitle("TEMA (REVOLUTION ARCADE)")
-                .setItems(arr, new android.content.DialogInterface.OnClickListener() {
+                .setItems(names.toArray(new String[0]), new android.content.DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(android.content.DialogInterface dialog, int which) {
                         activeTheme = keys.get(which);
@@ -3967,7 +3967,7 @@ public class FrontendActivity extends Activity {
             thumbs.clear();
         }
 
-        static final class Data {
+        final class Data {
             final ArrayList<String> roms;
             final ArrayList<String> titles;
             final ArrayList<File> files;
@@ -4097,6 +4097,7 @@ public class FrontendActivity extends Activity {
 
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
+            final boolean sel = (position == selected);
             LinearLayout row = new LinearLayout(FrontendActivity.this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER);
