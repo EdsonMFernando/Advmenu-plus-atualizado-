@@ -123,6 +123,27 @@ jobs:
           [ -n "$SHA0" ] && ARGS+=(-f sha="$SHA0")
           gh api -X PUT "repos/${{ github.repository }}/contents/logs/apk-fail.log" "${ARGS[@]}" || echo "fallback falhou"
 
+      - name: Publicar APK na Release (download permanente)
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.${GITHUB_RUN_NUMBER}"
+          APK="android-project/app/build/outputs/apk/debug/app-debug.apk"
+          NOTES="REVOLUTION ARCADE (AdvMenu Android) - APK arm64-v8a + armeabi-v7a
+
+          - Roda de wheels + MULTIJOGOS + lista
+          - ON/OFF de sistemas (cria ROMS/snap/BIOS/FIRMWARE/EMULADORES)
+          - Baixar snapshots em massa + importar jogos do celular
+          - Snapshots em video (MP4/AVI) e imagem (JPG)
+          - Arcade mesclado com HBMAME: PGM, CPS-1/2/3, Neo Geo, Model 1/2/3, Zinc, FinalBurn, Triforce
+          - MUGEN e TeknoParrot via Winlator"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" --title "REVOLUTION ARCADE $TAG" --notes "$NOTES" --latest
+          fi
+
       - name: Publicar APK como artefato
 
         uses: actions/upload-artifact@v4
