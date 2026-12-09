@@ -45,18 +45,18 @@ vendor sincronizado. Agora: cd android-project && gradle assembleDebug
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
-> Task :app:processDebugJavaRes NO-SOURCE
-> Task :app:compressDebugAssets
 > Task :app:processDebugManifestForPackage
-> Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugJavaResource
+> Task :app:compressDebugAssets
+> Task :app:processDebugJavaRes NO-SOURCE
 > Task :app:processDebugResources
-> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJavaResource
 
 > Task :app:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
 > Task :app:mergeDebugStartupProfile
 > Task :app:mergeLibDexDebug
 > Task :app:dexBuilderDebug
@@ -188,6 +188,6 @@ C/C++: 1 warning generated.
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 8m 19s
+BUILD SUCCESSFUL in 9m 43s
 43 actionable tasks: 43 executed
->> salvando log Wed Dec  9 12:31:52 UTC 2026
+>> salvando log Wed Dec  9 12:35:18 UTC 2026
