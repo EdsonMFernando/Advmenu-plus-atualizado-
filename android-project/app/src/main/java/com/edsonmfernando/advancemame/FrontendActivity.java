@@ -130,6 +130,8 @@ public class FrontendActivity extends Activity {
             {"xendroid.compose", "XenDroid — Xbox 360"},
             {"org.xeniaae", "Xenia-AE — Xbox 360"},
             {"x360mobile", "X360 Mobile — Xbox 360"},
+            {"xendroid", "XenDroid Plus — Xbox 360 (nativo Android)"},
+            {"com.xendroid", "XenDroid Plus — Xbox 360 (nativo Android)"},
             // PlayStation 2 (familia expandida)
             {"nethersx2", "NetherSX2 — PlayStation 2"},
             {"purei", "Play! — PlayStation 2"},
@@ -633,6 +635,8 @@ public class FrontendActivity extends Activity {
         SYSTEM_PACKAGES.put("xbla", "com.winlator");
         SYSTEM_PACKAGES.put("xbox360", "com.winlator");
         SYSTEM_PACKAGES.put("x360", "com.winlator");
+        // XenDroid Plus (nativo Android) tem prioridade na deteccao por nome
+        // (alias acima); winlator fica como fallback quando nao instalado.
         SYSTEM_PACKAGES.put("teknoparrot", "com.winlator");
         SYSTEM_PACKAGES.put("taitotypex", "com.winlator");
         SYSTEM_PACKAGES.put("typex", "com.winlator");
