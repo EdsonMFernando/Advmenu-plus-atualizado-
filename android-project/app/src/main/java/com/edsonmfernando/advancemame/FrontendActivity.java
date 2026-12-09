@@ -627,6 +627,12 @@ public class FrontendActivity extends Activity {
         SYSTEM_PACKAGES.put("windows", "com.winlator");
         SYSTEM_PACKAGES.put("winlator", "com.winlator");
         SYSTEM_PACKAGES.put("mugen", "com.winlator");
+        // Xbox: rota experimental via motor Windows (xemu/Xenia). O chihiro
+        // (placa arcade do Xbox) roda no MAME/HBMAME nativo.
+        SYSTEM_PACKAGES.put("xbox", "com.winlator");
+        SYSTEM_PACKAGES.put("xbla", "com.winlator");
+        SYSTEM_PACKAGES.put("xbox360", "com.winlator");
+        SYSTEM_PACKAGES.put("x360", "com.winlator");
         SYSTEM_PACKAGES.put("teknoparrot", "com.winlator");
         SYSTEM_PACKAGES.put("taitotypex", "com.winlator");
         SYSTEM_PACKAGES.put("typex", "com.winlator");
