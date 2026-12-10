@@ -57,3 +57,14 @@ O motor embutido baixa sozinho o que precisa para funcionar, do site oficial:
 - Cache/offline: se o aparelho ja baixou, nao baixa de novo
 - Fallback: se o download falhar, o app orienta (e aceita APK/zip colocado
   manualmente em EMULADORES/gamehub/)
+
+## Visual e temas: 100% Revolution Arcade
+O motor embutido NAO usa a interface/temas do GameHub oficial:
+- **Interface**: inexistente — o motor roda por tras; o usuario so ve o
+  Revolution Arcade (roda, MULTIJOGOS, temas)
+- **Temas**: os temas sao os da galeria do Revolution Arcade (fontes
+  enviadas pelo usuario, previa + troca em tempo real) e valem para tudo,
+  incluindo a tela de carregamento dos jogos de Windows
+- **Auto-download**: apenas drivers, container (Wine/Box64) e perfis
+  TeknoParrot; nada de interface/tema de terceiros
+- **Identidade**: marca REVOLUTION ARCADE em tudo (splash, loading, menus)
