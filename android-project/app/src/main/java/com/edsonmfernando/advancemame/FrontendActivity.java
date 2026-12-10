@@ -305,7 +305,7 @@ public class FrontendActivity extends Activity {
         SYSTEM_FOLDERS.put("astrocade", "Bally Astrocade");
         SYSTEM_FOLDERS.put("openbor", "OpenBOR");
         SYSTEM_FOLDERS.put("mugen", "MUGEN");
-        SYSTEM_FOLDERS.put("teknoparrot", "TeknoParrot (arcade 3D)");
+        SYSTEM_FOLDERS.put("teknoparrot", "TECNOPARROT");
         SYSTEM_FOLDERS.put("taitotypex", "Arcade Taito Type X");
         SYSTEM_FOLDERS.put("typex", "Arcade Taito Type X");
         SYSTEM_FOLDERS.put("hbmame", "Arcade HBMAME (homebrew/hacks)");
@@ -360,8 +360,8 @@ public class FrontendActivity extends Activity {
         SYSTEM_FOLDERS.put("pc88", "NEC PC-8801");
         SYSTEM_FOLDERS.put("pc98", "NEC PC-9801");
         SYSTEM_FOLDERS.put("scummvm", "ScummVM");
-        SYSTEM_FOLDERS.put("pc", "PC (Windows)");
-        SYSTEM_FOLDERS.put("windows", "PC (Windows)");
+        SYSTEM_FOLDERS.put("pc", "PC GAME");
+        SYSTEM_FOLDERS.put("windows", "PC GAME");
         SYSTEM_FOLDERS.put("winlator", "PC Windows (GameHub)");
         SYSTEM_FOLDERS.put("fairchild", "Fairchild Channel F");
         SYSTEM_FOLDERS.put("channelf", "Fairchild Channel F");
