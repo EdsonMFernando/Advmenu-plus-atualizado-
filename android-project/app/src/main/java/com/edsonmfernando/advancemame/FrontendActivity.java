@@ -95,7 +95,8 @@ public class FrontendActivity extends Activity {
     private static final String[] LAYOUT_DIR_NAMES = {"layout", "layouts"};
     private static final String[] EMU_DIR_NAMES = {"emuladores", "emulators"};
     private static final String[][] EMU_ALIASES = {
-            {"com.winlator", "Winlator — jogos de PC (Windows)"},
+            {"com.xiaoji.gamehub", "GameHub — jogos de PC (Windows)"},
+            {"gamehub", "GameHub — jogos de PC (Windows)"},
             {"com.gamesir.gamehub", "GameHub — jogos de PC"},
             {"com.retroarch", "RetroArch — todos os sistemas"},
             {"org.vpinball.VPinballX", "Visual Pinball X — pinball"},
@@ -361,7 +362,7 @@ public class FrontendActivity extends Activity {
         SYSTEM_FOLDERS.put("scummvm", "ScummVM");
         SYSTEM_FOLDERS.put("pc", "PC (Windows)");
         SYSTEM_FOLDERS.put("windows", "PC (Windows)");
-        SYSTEM_FOLDERS.put("winlator", "PC Windows (Winlator)");
+        SYSTEM_FOLDERS.put("winlator", "PC Windows (GameHub)");
         SYSTEM_FOLDERS.put("fairchild", "Fairchild Channel F");
         SYSTEM_FOLDERS.put("channelf", "Fairchild Channel F");
         SYSTEM_FOLDERS.put("odyssey", "Magnavox Odyssey");
@@ -589,8 +590,8 @@ public class FrontendActivity extends Activity {
         PLATFORM_REDIRECT.put("virtuacop", "Arcade HBMAME (homebrew/hacks)");
         PLATFORM_REDIRECT.put("pointblank", "Arcade HBMAME (homebrew/hacks)");
         PLATFORM_REDIRECT.put("opwolf", "Arcade HBMAME (homebrew/hacks)");
-        // MUGEN roda no Winlator
-        PLATFORM_REDIRECT.put("mugen", "PC Windows (Winlator)");
+        // MUGEN roda no GameHub
+        PLATFORM_REDIRECT.put("mugen", "PC Windows (GameHub)");
         // Aliases: fundem no sistema principal (nao criam entrada propria na roda)
         PLATFORM_REDIRECT.put("genesis", "Mega Drive");
         PLATFORM_REDIRECT.put("megacd", "Sega CD");
@@ -624,28 +625,28 @@ public class FrontendActivity extends Activity {
         SYSTEM_PACKAGES.put("pinballfx2", "com.zenstudios.zenpinball2");
         SYSTEM_PACKAGES.put("pinballfx3", "com.zenstudios.PinballFX3");
         SYSTEM_PACKAGES.put("pinballarcade", "com.farsight.PinballArcade");
-        SYSTEM_PACKAGES.put("futurepinball", "com.winlator");
-        SYSTEM_PACKAGES.put("pc", "com.winlator");
-        SYSTEM_PACKAGES.put("windows", "com.winlator");
-        SYSTEM_PACKAGES.put("winlator", "com.winlator");
-        SYSTEM_PACKAGES.put("mugen", "com.winlator");
+        SYSTEM_PACKAGES.put("futurepinball", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("pc", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("windows", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("winlator", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("mugen", "com.xiaoji.gamehub");
         // Xbox: rota experimental via motor Windows (xemu/Xenia). O chihiro
         // (placa arcade do Xbox) roda no MAME/HBMAME nativo.
-        SYSTEM_PACKAGES.put("xbox", "com.winlator");
-        SYSTEM_PACKAGES.put("xbla", "com.winlator");
-        SYSTEM_PACKAGES.put("xbox360", "com.winlator");
-        SYSTEM_PACKAGES.put("x360", "com.winlator");
+        SYSTEM_PACKAGES.put("xbox", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("xbla", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("xbox360", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("x360", "com.xiaoji.gamehub");
         // XenDroid Plus (nativo Android) tem prioridade na deteccao por nome
         // (alias acima); winlator fica como fallback quando nao instalado.
-        SYSTEM_PACKAGES.put("teknoparrot", "com.winlator");
-        SYSTEM_PACKAGES.put("taitotypex", "com.winlator");
-        SYSTEM_PACKAGES.put("typex", "com.winlator");
-        SYSTEM_PACKAGES.put("lindbergh", "com.winlator");
-        SYSTEM_PACKAGES.put("nesicaxlive", "com.winlator");
-        SYSTEM_PACKAGES.put("nesica", "com.winlator");
-        SYSTEM_PACKAGES.put("coinops", "com.winlator");
-        SYSTEM_PACKAGES.put("dos", "com.winlator");
-        SYSTEM_PACKAGES.put("pcdos", "com.winlator");
+        SYSTEM_PACKAGES.put("teknoparrot", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("taitotypex", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("typex", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("lindbergh", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("nesicaxlive", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("nesica", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("coinops", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("dos", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("pcdos", "com.xiaoji.gamehub");
         SYSTEM_PACKAGES.put("pgm", "com.retroarch");
         SYSTEM_PACKAGES.put("pgm2", "com.retroarch");
         SYSTEM_PACKAGES.put("retroarch", "com.retroarch");
@@ -668,8 +669,8 @@ public class FrontendActivity extends Activity {
         SYSTEM_PACKAGES.put("model2", "com.retroarch");
         SYSTEM_PACKAGES.put("model3", "com.retroarch");
         SYSTEM_PACKAGES.put("triforce", "com.retroarch");
-        SYSTEM_PACKAGES.put("mugen", "com.winlator");
-        SYSTEM_PACKAGES.put("teknoparrot", "com.winlator");
+        SYSTEM_PACKAGES.put("mugen", "com.xiaoji.gamehub");
+        SYSTEM_PACKAGES.put("teknoparrot", "com.xiaoji.gamehub");
     }
 
     /**
@@ -2272,7 +2273,7 @@ public class FrontendActivity extends Activity {
             scanEmulatorApks(dir, 2, pm, pkgs, apks, labels, seenPkgs);
         }
         if (labels.isEmpty()) {
-            labels.add("Pasta emuladores vazia (copie Winlator/GameHub .apk no cartao)");
+            labels.add("Pasta emuladores vazia (copie GameHub .apk no cartao)");
             pkgs.add(null);
             apks.add(null);
             sysHits.add(null);
@@ -3189,26 +3190,33 @@ public class FrontendActivity extends Activity {
         return "application/octet-stream";
     }
 
-    /** Jogos de Windows (TeknoParrot/MUGEN/PC/Type X/DOS): tenta o protocolo de shortcut
-     *  do Winlator CMod (shortcut_path) e cai para o menu de shortcuts do Winlator oficial. */
+    /** Pacote do GameHub instalado (oficial xiaoji, lite ou forks). */
+    private String gamehubPackage() {
+        String gh = findEmuByPrefixes(new String[]{"gamehub", "com.xiaoji"});
+        return gh != null ? gh : "com.xiaoji.gamehub";
+    }
+
+    /** Jogos de Windows (TeknoParrot/MUGEN/PC/Type X/DOS): abre pelo GameHub
+     *  (instalado), com menu de shortcuts como fallback. */
     private boolean launchWinlatorCombo(File f) {
         PackageManager pm = getPackageManager();
-        if (pm.getLaunchIntentForPackage("com.winlator") == null) {
+        String gh = findEmuByPrefixes(new String[]{"gamehub", "com.xiaoji"});
+        if (gh == null) {
             return false;
         }
         try {
             Intent i = new Intent();
-            i.setClassName("com.winlator", "com.winlator.ContentActivity");
+            i.setClassName(gh, gh + ".ContentActivity");
             i.putExtra("shortcut_path", f.getAbsolutePath());
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(i);
             return true;
         } catch (Throwable ignored) {
             android.widget.Toast.makeText(this,
-                    "Winlator aberto — crie/abra o shortcut do " + f.getName()
+                    "GameHub aberto — crie/abra o shortcut do " + f.getName()
                             + " (setup unico, so na primeira vez)",
                     android.widget.Toast.LENGTH_LONG).show();
-            startActivity(pm.getLaunchIntentForPackage("com.winlator"));
+            startActivity(pm.getLaunchIntentForPackage(gh));
             return true;
         }
     }
@@ -3309,11 +3317,11 @@ public class FrontendActivity extends Activity {
                     pkg = vpx;
                 }
             } else {
-                pkg = "com.winlator";
+                pkg = gamehubPackage();
             }
         }
         if ("model3".equals(sysKey)) {
-            pkg = "com.winlator";
+            pkg = gamehubPackage();
         }
         if ("hbmame".equals(sysKey)) {
             String hbm = findEmuByPrefixes(new String[]{"hbmame"});
@@ -3372,7 +3380,8 @@ public class FrontendActivity extends Activity {
                 pkg = farsight;
             }
         }
-        if ("com.winlator".equals(pkg) && launchWinlatorCombo(f)) {
+        if (gamehubPackage() != null && pkg != null && pkg.startsWith("com.xiaoji")
+                && launchWinlatorCombo(f)) {
             return;
         }
         if (pkg == null || getPackageManager().getLaunchIntentForPackage(pkg) == null) {
