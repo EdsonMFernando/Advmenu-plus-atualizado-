@@ -42,3 +42,18 @@ coloca TeknoParrot/MUGEN/jogo de PC em ROMS/<sistema>/ e abre direto.
 - GameHub Lite: verificar licenca no repo (base Xiaoji fechada; usar
   apenas as partes open-source do fork Producdevity)
 - Wine: LGPL | Box64: MIT | WinlatorMali: GPL
+
+## Auto-download de drivers e container (primeira execucao)
+O motor embutido baixa sozinho o que precisa para funcionar, do site oficial:
+- **Drivers de GPU** (Turnip/Adreno, Mali/DXML): baixados do repositorio
+  oficial do GameHub (gamehub.xiaoji.com) conforme a GPU detectada
+- **Container base (imagem Windows/Wine + Box64)**: baixado do site oficial
+  na primeira execucao, salvo em
+  Android/data/com.edsonmfernando.advancemame/files/gamehub/
+- **Perfis TeknoParrot**: atualizacoes de perfil baixadas do repositorio
+  oficial do TeknoParrot
+- Fluxo: detecta GPU -> escolhe driver -> baixa -> instala -> pronto
+  (sem o usuario escolher nada; so uma barra de progresso)
+- Cache/offline: se o aparelho ja baixou, nao baixa de novo
+- Fallback: se o download falhar, o app orienta (e aceita APK/zip colocado
+  manualmente em EMULADORES/gamehub/)
