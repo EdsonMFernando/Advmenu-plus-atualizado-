@@ -2312,6 +2312,9 @@ public class FrontendActivity extends Activity {
         if (pkg != null && !pkg.startsWith("apk:")) {
             Intent launch = getPackageManager().getLaunchIntentForPackage(pkg);
             if (launch != null) {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION
+                        | Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP
+                        | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
                 startActivity(launch);
                 return;
             }
@@ -3209,6 +3212,9 @@ public class FrontendActivity extends Activity {
             i.setClassName(gh, gh + ".ContentActivity");
             i.putExtra("shortcut_path", f.getAbsolutePath());
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            i.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION
+                    | Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP
+                    | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
             startActivity(i);
             return true;
         } catch (Throwable ignored) {
@@ -3216,7 +3222,11 @@ public class FrontendActivity extends Activity {
                     "GameHub aberto — crie/abra o shortcut do " + f.getName()
                             + " (setup unico, so na primeira vez)",
                     android.widget.Toast.LENGTH_LONG).show();
-            startActivity(pm.getLaunchIntentForPackage(gh));
+            android.content.Intent gh2 = pm.getLaunchIntentForPackage(gh);
+            if (gh2 != null) {
+                gh2.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                startActivity(gh2);
+            }
             return true;
         }
     }
@@ -3399,6 +3409,10 @@ public class FrontendActivity extends Activity {
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setDataAndType(uri, mimeFor(f));
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            // abertura direta (zero-loading): sem transicao/animacao ao entrar no emulador
+            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION
+                    | Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP
+                    | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
             if (pkg != null && getPackageManager().getLaunchIntentForPackage(pkg) != null) {
                 intent.setPackage(pkg);
             }
