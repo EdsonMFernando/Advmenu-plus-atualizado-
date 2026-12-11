@@ -101,6 +101,14 @@ C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/andro
 C/C++: typedef int (*SDL_main_func)(int argc, char *argv[]);
 C/C++:               ^
 C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/SDL_androidvulkan.c:36:
+C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/armeabi-v7a/SDL2-build/include/SDL2/SDL_syswm.h:107:15: warning: redefinition of typedef 'EGLSurface' is a C11 feature [-Wtypedef-redefinition]
+C/C++: typedef void *EGLSurface;
+C/C++:               ^
+C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/armeabi-v7a/SDL2-build/include/SDL2/SDL_egl.h:567:15: note: previous definition is here
+C/C++: typedef void *EGLSurface;
+C/C++:               ^
+C/C++: 1 warning generated.
 C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/SDL_androidwindow.c:33:
 C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/SDL_androidwindow.h:27:
 C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/../SDL_egl_c.h:28:
@@ -108,14 +116,6 @@ C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/andro
 C/C++: typedef void *EGLSurface;
 C/C++:               ^
 C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/armeabi-v7a/SDL2-build/include/SDL2/SDL_syswm.h:107:15: note: previous definition is here
-C/C++: typedef void *EGLSurface;
-C/C++:               ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/SDL_androidvulkan.c:36:
-C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/armeabi-v7a/SDL2-build/include/SDL2/SDL_syswm.h:107:15: warning: redefinition of typedef 'EGLSurface' is a C11 feature [-Wtypedef-redefinition]
-C/C++: typedef void *EGLSurface;
-C/C++:               ^
-C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/armeabi-v7a/SDL2-build/include/SDL2/SDL_egl.h:567:15: note: previous definition is here
 C/C++: typedef void *EGLSurface;
 C/C++:               ^
 C/C++: 1 warning generated.
@@ -130,14 +130,6 @@ C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/andro
 C/C++: typedef int (*SDL_main_func)(int argc, char *argv[]);
 C/C++:               ^
 C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/SDL_androidvulkan.c:36:
-C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/x86/SDL2-build/include/SDL2/SDL_syswm.h:107:15: warning: redefinition of typedef 'EGLSurface' is a C11 feature [-Wtypedef-redefinition]
-C/C++: typedef void *EGLSurface;
-C/C++:               ^
-C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/x86/SDL2-build/include/SDL2/SDL_egl.h:567:15: note: previous definition is here
-C/C++: typedef void *EGLSurface;
-C/C++:               ^
-C/C++: 1 warning generated.
 C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/SDL_androidwindow.c:33:
 C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/SDL_androidwindow.h:27:
 C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/../SDL_egl_c.h:28:
@@ -145,6 +137,14 @@ C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/andro
 C/C++: typedef void *EGLSurface;
 C/C++:               ^
 C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/x86/SDL2-build/include/SDL2/SDL_syswm.h:107:15: note: previous definition is here
+C/C++: typedef void *EGLSurface;
+C/C++:               ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/src/main/cpp/SDL2/src/video/android/SDL_androidvulkan.c:36:
+C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/x86/SDL2-build/include/SDL2/SDL_syswm.h:107:15: warning: redefinition of typedef 'EGLSurface' is a C11 feature [-Wtypedef-redefinition]
+C/C++: typedef void *EGLSurface;
+C/C++:               ^
+C/C++: /home/runner/work/Advmenu-plus-atualizado-/Advmenu-plus-atualizado-/android-project/app/.cxx/Debug/18ww5jm2/x86/SDL2-build/include/SDL2/SDL_egl.h:567:15: note: previous definition is here
 C/C++: typedef void *EGLSurface;
 C/C++:               ^
 C/C++: 1 warning generated.
@@ -179,15 +179,15 @@ C/C++:               ^
 C/C++: 1 warning generated.
 
 > Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
 > Task :app:stripDebugDebugSymbols
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 8m 23s
+BUILD SUCCESSFUL in 10m 10s
 43 actionable tasks: 43 executed
->> salvando log Fri Dec 11 12:39:51 UTC 2026
+>> salvando log Fri Dec 11 12:46:18 UTC 2026
