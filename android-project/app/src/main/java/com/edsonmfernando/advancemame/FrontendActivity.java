@@ -305,7 +305,7 @@ public class FrontendActivity extends Activity {
         SYSTEM_FOLDERS.put("astrocade", "Bally Astrocade");
         SYSTEM_FOLDERS.put("openbor", "OpenBOR");
         SYSTEM_FOLDERS.put("mugen", "MUGEN");
-        SYSTEM_FOLDERS.put("teknoparrot", "TECNOPARROT");
+        SYSTEM_FOLDERS.put("teknoparrot", "TEKNOPARROT");
         SYSTEM_FOLDERS.put("taitotypex", "Arcade Taito Type X");
         SYSTEM_FOLDERS.put("typex", "Arcade Taito Type X");
         SYSTEM_FOLDERS.put("hbmame", "Arcade HBMAME (homebrew/hacks)");
