@@ -2910,8 +2910,8 @@ public class FrontendActivity extends Activity {
             "nxemu", "nyushu", "lemon",
             // N64 e outros sistemas (catalogo amplo)
             "mupen64plus", "megan64", "project64", "simple64",
-            "redream", "reicast", "dolphin", "azahar", "lime3ds", "mandarine",
-            "snes9x", "mdemu", "stella", "openmsx", "yabause",
+            "redream", "reicast", "dolphin", "citra", "azahar", "lime3ds", "mandarine",
+            "snes9x", "mdemu", "stella", "openmsx", "yabause", "yabasanshioro2", "super3", "melon", "hakux", "x1box", "gamenative", "strato", "fractal",
             "mgba", "pizzaboy",
     };
 
@@ -3358,7 +3358,7 @@ public class FrontendActivity extends Activity {
             }
         }
         if ("ps2".equals(sysKey)) {
-            String[] ps2 = {"armsx2", "aethersx2", "nethersx2", "ps2"};
+            String[] ps2 = {"nethersx2", "armsx2", "aethersx2", "ps2"};
             String ps2emu = findEmuByPrefixes(ps2);
             if (ps2emu != null) {
                 pkg = ps2emu;
