@@ -63,3 +63,18 @@
 - Chips antigos/entrada: RetroArch (8/16-bit), DuckStation (PS1),
   PPSSPP (PSP), M64Plus FZ (N64)
 - Drivers Turnip + Mali (do WinlatorMali) entram no auto-download do motor
+
+## Stack de preferencia do dono do projeto (por console)
+Usado para definir as prioridades de deteccao automatica e as pre-configs:
+- SNES: Snes9x Plus (explusalpha) | DS: MelonDS Android 2.0.1+
+- 3DS: Citra MMJ (weihuoya) primeiro, Azahar depois
+- N64: M64Plus FZ Pro | GameCube/Wii: Dolphin (2606a+)
+- Wii U: Cemu custom (SapphireRhodonite 0.0.3+) primeiro, Fractal depois
+- Switch: Eden 0.2.1+ estavel primeiro, Citron custom para jogos antigos
+- PS1: DuckStation | PS2: NetherSX2 2.1 primeiro, ARMSX2 logo depois
+- Dreamcast: Flycast 2.7 e/ou Redream | Saturn: Yabasanshiro 2 Pro
+- Sega System 3: Super3 | PSP: PPSSPP Gold 2.0+
+- PS Vita: Vita3K (forks Plus aceitos) | Xbox OG: hakuX
+- Xbox 360: Xenolith / XenDroid / XenDroid Plus (aX360e descontinuado)
+- Pre-configs de fabrica vao seguir este stack (shaders, fullscreen,
+  auto-load state) por emulador.
