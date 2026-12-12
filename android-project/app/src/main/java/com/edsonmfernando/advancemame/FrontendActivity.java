@@ -614,6 +614,8 @@ public class FrontendActivity extends Activity {
         SYSTEM_PACKAGES.put("ps3", "net.rpcs3.rpcs3");
         SYSTEM_PACKAGES.put("psvita", "org.vita3k.emulator");
         SYSTEM_PACKAGES.put("vita", "org.vita3k.emulator");
+        // Wii U: Fractal (novo, Android) primeiro; Cemu como fallback
+        SYSTEM_PACKAGES.put("wiiu", "app.fractal.wiiu");
         SYSTEM_PACKAGES.put("switch", "dev.eden.eden_emulator");
         SYSTEM_PACKAGES.put("switch2", "dev.eden.eden_emulator");
         SYSTEM_PACKAGES.put("gamecube", "org.dolphinemu.dolphinemu");
@@ -3395,8 +3397,18 @@ public class FrontendActivity extends Activity {
             return;
         }
         if (pkg == null || getPackageManager().getLaunchIntentForPackage(pkg) == null) {
-            String alt = sysKey != null && sysKey.startsWith("switch")
-                    ? findEmuByPrefixes(new String[]{"eden"}) : null;
+            String alt = null;
+            if (sysKey != null) {
+                if (sysKey.startsWith("switch")) {
+                    alt = findEmuByPrefixes(new String[]{"eden"});
+                } else if (sysKey.startsWith("wiiu")) {
+                    alt = findEmuByPrefixes(new String[]{"fractal", "cemu"});
+                } else if (sysKey.startsWith("vita") || sysKey.startsWith("psvita")) {
+                    alt = findEmuByPrefixes(new String[]{"vita3k"});
+                } else if (sysKey.startsWith("psp")) {
+                    alt = findEmuByPrefixes(new String[]{"ppsspp"});
+                }
+            }
             if (alt == null) {
                 alt = findEmuByPrefixes(new String[]{"retroarch"});
             }
