@@ -4,7 +4,8 @@
 
 | Emulador | Console | Repositorio oficial | Licenca | Papel no Revolution Arcade |
 |---|---|---|---|---|
-| PPSSPP | PSP | github.com/hrydgard/ppsspp | GPL-2.0 | Emulador PSP (avulso pre-configurado; depois opcional embutido) |
+| PPSSPP | PSP | github.com/hrydgard/ppsspp | GPL-2.0 | Emulador PSP (versao 2.0 ou superior; forks aceitos pela deteccao) |
+| Drivers GPU | - | releases do WinlatorMali (Turnip p/ Adreno, stack Mali p/ MediaTek) | GPL | Empacotados no auto-download do motor embutido |
 | Vita3K | PS Vita | github.com/Vita3K/Vita3K | GPL-2.0 | Emulador Vita (avulso pre-configurado) |
 | Fractal | Wii U | fork Android do Cemu (link a confirmar na proxima sessao) | GPL-2.0 | Emulador Wii U priorizado |
 | Eden | Switch | git.eden-emu.dev | GPL-3.0 | Emulador Switch padrao (Sudachi/Citron/Yuzu forks no radar) |
