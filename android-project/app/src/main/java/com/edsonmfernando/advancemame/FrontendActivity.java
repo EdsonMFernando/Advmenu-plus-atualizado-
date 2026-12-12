@@ -3340,7 +3340,7 @@ public class FrontendActivity extends Activity {
             }
         }
         if ("xbox360".equals(sysKey)) {
-            String[] xb = {"xendroid", "x360mobile", "org.xeniaae"};
+            String[] xb = {"xenolith", "xendroid", "x360mobile", "org.xeniaae"};
             String xen = findEmuByPrefixes(xb);
             if (xen != null) {
                 pkg = xen;
