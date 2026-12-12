@@ -45,10 +45,10 @@ vendor sincronizado. Agora: cd android-project && gradle assembleDebug
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
-> Task :app:processDebugJavaRes NO-SOURCE
 > Task :app:processDebugManifestForPackage
-> Task :app:compressDebugAssets
+> Task :app:processDebugJavaRes NO-SOURCE
 > Task :app:processDebugResources
+> Task :app:compressDebugAssets
 > Task :app:mergeDebugJavaResource
 
 > Task :app:compileDebugJavaWithJavac
@@ -188,6 +188,6 @@ C/C++: 1 warning generated.
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 9m 39s
+BUILD SUCCESSFUL in 12m 29s
 43 actionable tasks: 43 executed
->> salvando log Sat Dec 12 18:29:21 UTC 2026
+>> salvando log Sat Dec 12 18:31:15 UTC 2026
