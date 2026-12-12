@@ -3197,7 +3197,7 @@ public class FrontendActivity extends Activity {
 
     /** Pacote do GameHub instalado (oficial xiaoji, lite ou forks). */
     private String gamehubPackage() {
-        String gh = findEmuByPrefixes(new String[]{"gamehub", "com.xiaoji"});
+        String gh = findEmuByPrefixes(new String[]{"gamehub", "com.xiaoji", "gamenative"});
         return gh != null ? gh : "com.xiaoji.gamehub";
     }
 
@@ -3205,7 +3205,7 @@ public class FrontendActivity extends Activity {
      *  (instalado), com menu de shortcuts como fallback. */
     private boolean launchWinlatorCombo(File f) {
         PackageManager pm = getPackageManager();
-        String gh = findEmuByPrefixes(new String[]{"gamehub", "com.xiaoji"});
+        String gh = findEmuByPrefixes(new String[]{"gamehub", "com.xiaoji", "gamenative"});
         if (gh == null) {
             return false;
         }
@@ -3349,14 +3349,14 @@ public class FrontendActivity extends Activity {
             }
         }
         if ("ps2".equals(sysKey)) {
-            String[] ps2 = {"aethersx2", "armsx3", "ps2"};
+            String[] ps2 = {"armsx2", "aethersx2", "nethersx2", "ps2"};
             String ps2emu = findEmuByPrefixes(ps2);
             if (ps2emu != null) {
                 pkg = ps2emu;
             }
         }
         if ("ps3".equals(sysKey)) {
-            String[] ps3 = {"rpcs3", "aps3e", "rpcsx", "ps3native", "ps3"};
+            String[] ps3 = {"armsx3", "rpcs3", "aps3e", "rpcsx", "ps3native", "ps3"};
             String ps3emu = findEmuByPrefixes(ps3);
             if (ps3emu != null) {
                 pkg = ps3emu;
@@ -3400,7 +3400,7 @@ public class FrontendActivity extends Activity {
             String alt = null;
             if (sysKey != null) {
                 if (sysKey.startsWith("switch")) {
-                    alt = findEmuByPrefixes(new String[]{"eden", "sudachi", "citron", "yuzu", "skyline"});
+                    alt = findEmuByPrefixes(new String[]{"eden", "strato", "sudachi", "citron", "yuzu", "skyline"});
                 } else if (sysKey.startsWith("wiiu")) {
                     alt = findEmuByPrefixes(new String[]{"fractal", "cemu"});
                 } else if (sysKey.startsWith("vita") || sysKey.startsWith("psvita")) {
