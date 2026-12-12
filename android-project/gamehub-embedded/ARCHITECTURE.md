@@ -68,3 +68,19 @@ O motor embutido NAO usa a interface/temas do GameHub oficial:
 - **Auto-download**: apenas drivers, container (Wine/Box64) e perfis
   TeknoParrot; nada de interface/tema de terceiros
 - **Identidade**: marca REVOLUTION ARCADE em tudo (splash, loading, menus)
+
+## Mesclagem WinlatorMali -> motor GameHub (decisao do projeto)
+O Winlator NAO e um produto do Revolution Arcade (foi removido como app/motor),
+mas seus modulos de RENDERIZACAO de codigo aberto sao mesclados no motor
+GameHub embutido, para cobrir Mali/MediaTek e processadores fracos e potentes:
+- **Módulos mesclados do WinlatorMali Bionic (GunaCharanTeja, GPL)**:
+  renderizador EGL nativo (renderer/egl.cpp), DXML (traducao grafica acelerada
+  para Mali), camadas BCn e sincronizacao por fences
+- **Módulos mesclados do Winlator padrao (GPL)**: Box64 e tuning de Wine
+  (os mesmos componentes que o GameHub Lite usa; aproveitamos patches de
+  performance por processador)
+- **Resultado**: um motor Windows unico (base GameHub Lite + renderizacao
+  WinlatorMali) que cobre Mali, Adreno, PowerVR, Exynos, fracos e potentes
+- **Licenca**: GPL -> o Revolution Arcade distribuido segue open-source,
+  com creditos a GunaCharanTeja/WinlatorMali, Producdevity/GameHub Lite,
+  Wine e Box64 no ABOUT
