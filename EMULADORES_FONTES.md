@@ -41,3 +41,25 @@
 3. Eden/Switch: pre-config
 4. Patches proprios (camada 2) por emulador
 5. Motor Windows embutido (Etapa 2)
+
+## Cenario 2026 — emuladores consolidados (integrados a deteccao automatica)
+
+| Emulador | Console | Papel | Prioridade na deteccao |
+|---|---|---|---|
+| ARMSX2 | PS2 | Sucessor do AetherSX2 (parado 2023) | 1 (AetherSX2/NetherSX2 fallback) |
+| ARMSX3 | PS3 | Base RPCS3 nativo Android, updates semanais, multiplayer online e menu nativo | 1 (RPCS3 fallback) |
+| Xenolith / XenDroid | Xbox 360 | Base Xenia Edge; principal opcao ativa | 1 / 2 |
+| hakuX | Xbox classico | Sucessor do X1 BOX, sem BIOS externa na 1.0 | 1 (motor Windows fallback) |
+| GameNative | PC/Windows | Alternativa open-source leve consolidada | detectado junto do GameHub |
+| Strato Mali | Switch | Variante para GPUs Mali (driver PanVK) | 2 (Eden 1) |
+| Azahar | 3DS | Unifica os forks do Citra | 1 (Lime3DS/Mandarine fallback) |
+| Eden | Switch | Sucessor do Yuzu, grandes otimizacoes 2026 | 1 |
+| PPSSPP 2.0+ | PSP | Versao de referencia | 1 |
+
+## Compatibilidade por processador (2026)
+- Snapdragon/Adreno: Turnip; roda tudo (8 Gen 2+ para os pesados)
+- MediaTek/Exynos/Tensor (Mali/Immortalis): MaliSX2 (corrige falhas graficas
+  historicas); ARMSX2, ARMSX3, Dolphin, hakuX, Strato Mali (PanVK), GameHub
+- Chips antigos/entrada: RetroArch (8/16-bit), DuckStation (PS1),
+  PPSSPP (PSP), M64Plus FZ (N64)
+- Drivers Turnip + Mali (do WinlatorMali) entram no auto-download do motor
