@@ -2910,7 +2910,7 @@ public class FrontendActivity extends Activity {
             "nxemu", "nyushu", "lemon",
             // N64 e outros sistemas (catalogo amplo)
             "mupen64plus", "megan64", "project64", "simple64",
-            "redream", "reicast", "dolphin", "lime3ds", "mandarine",
+            "redream", "reicast", "dolphin", "azahar", "lime3ds", "mandarine",
             "snes9x", "mdemu", "stella", "openmsx", "yabause",
             "mgba", "pizzaboy",
     };
@@ -3339,6 +3339,15 @@ public class FrontendActivity extends Activity {
             String hbm = findEmuByPrefixes(new String[]{"hbmame"});
             if (hbm != null) {
                 pkg = hbm;
+            }
+        }
+        if ("xbox".equals(sysKey)) {
+            String[] hak = {"hakux", "x1box", "chihiro"};
+            String h = findEmuByPrefixes(hak);
+            if (h != null) {
+                pkg = h;
+            } else {
+                pkg = gamehubPackage();
             }
         }
         if ("xbox360".equals(sysKey)) {
