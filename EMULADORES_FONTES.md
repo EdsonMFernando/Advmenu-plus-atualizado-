@@ -90,3 +90,19 @@ virtual editavel, como overlay do front-end (nao depende do emulador):
 - Layouts salvos por sistema (e global), na pasta layout/ (ja criada)
 - Semi-transparente, multitouch, com opcoes de tamanho/opacidade
 - Prioridade nas pre-configs da Etapa 1 (junto do RetroArch)
+
+## Layout padrao de fliperama arcade (criado pelo dono no GameHub)
+O controle virtual padrao do Revolution Arcade nasce com este layout
+(estilo arcade/luta, criado e testado pelo dono no GameHub):
+- **Lado esquerdo**: analógico 1 (manche) + D-pad
+- **Lado direito, 6 botoes estilo arcade (2x3)**:
+  soco fraco / soco medio / soco forte
+  chute fraco / chute medio / chute forte
+- **Ombros**: LB e LT (e RB/RT espelhados), incluindo analógico 2 (manche 2)
+- **Centro**: START e SELECT (posicao de fliperama arcade)
+- Multitouch (permite combinacoes de soco+chute), semi-transparente
+- Editor: arrastar/redimensionar/editar em tempo real (estilo GameHub),
+  layouts salvos por sistema na pasta layout/
+- Este layout sai de fabrica para sistemas de luta/arcade (MAME, HBMAME,
+  CPS-1/2/3, Neo Geo, Type X, Nesica); consoles recebem layout de gamepad
+  classico (A/B/X/Y) editavel pelo mesmo editor
