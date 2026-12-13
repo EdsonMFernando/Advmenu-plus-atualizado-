@@ -95,6 +95,7 @@ public class FrontendActivity extends Activity {
     private static final String[] LAYOUT_DIR_NAMES = {"layout", "layouts"};
     private static final String[] EMU_DIR_NAMES = {"emuladores", "emulators"};
     private static final String[][] EMU_ALIASES = {
+            {"gamenative", "GameNative — jogos de PC (Windows)"},
             {"com.xiaoji.gamehub", "GameHub — jogos de PC (Windows)"},
             {"gamehub", "GameHub — jogos de PC (Windows)"},
             {"com.gamesir.gamehub", "GameHub — jogos de PC"},
@@ -3197,7 +3198,7 @@ public class FrontendActivity extends Activity {
 
     /** Pacote do GameHub instalado (oficial xiaoji, lite ou forks). */
     private String gamehubPackage() {
-        String gh = findEmuByPrefixes(new String[]{"gamehub", "com.xiaoji", "gamenative", "peanut"});
+        String gh = findEmuByPrefixes(new String[]{"gamenative", "gamehub", "com.xiaoji", "peanut"});
         return gh != null ? gh : "com.xiaoji.gamehub";
     }
 
@@ -3205,7 +3206,7 @@ public class FrontendActivity extends Activity {
      *  (instalado), com menu de shortcuts como fallback. */
     private boolean launchWinlatorCombo(File f) {
         PackageManager pm = getPackageManager();
-        String gh = findEmuByPrefixes(new String[]{"gamehub", "com.xiaoji", "gamenative", "peanut"});
+        String gh = findEmuByPrefixes(new String[]{"gamenative", "gamehub", "com.xiaoji", "peanut"});
         if (gh == null) {
             return false;
         }
