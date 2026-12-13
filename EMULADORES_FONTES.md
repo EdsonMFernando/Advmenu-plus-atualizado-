@@ -121,3 +121,22 @@ SELECT + START no topo.
 - O layout virtual de fliperama (soco/chute fraco-medio-forte) espelha
   exatamente a disposicao fisica desse stick — quem aprende em um,
   joga no outro
+
+## Mapeamento fisico de referencia (arcade fighter stick — foto do dono)
+Referencia de mapeamento para TODOS os jogos e emuladores (controle fisico
+e controle virtual):
+- **Joystick** (manche) -> direcionais (MAME/arcade usa so o stick)
+- **6 botoes estilo arcade em 2 fileiras**:
+  fileira de baixo: A (vermelho), B (amarelo), C/R1 (preto)
+  fileira de cima: X (verde), Y (azul), Z/L1 (preto)
+- **SELECT e START no topo centro**
+- Mapeamento em emuladores:
+  * Arcade (MAME/HBMAME): joystick + 6 botoes (soco/chute fraco-medio-forte
+    nos 6 botoes; Start/Select = coin/start)
+  * Mega Drive: A/B/C + X/Y/Z (mapeamento identico, 1:1)
+  * Neo Geo: A/B/C/D nos 6 botoes arcade
+  * CPS-1/2/3 (Street Fighter etc.): 6 botoes de luta 1:1
+  * SNES/PSX/gamepads: A/B/X/Y e quadrado/triangulo/circulo/cruz seguindo
+    a mesma disposicao fisica
+- O layout virtual de fabrica (soco/chute fraco-medio-forte, manche 2,
+  start/select) segue esta mesma fisica, para transicao sem re-aprender
