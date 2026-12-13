@@ -78,3 +78,15 @@ Usado para definir as prioridades de deteccao automatica e as pre-configs:
 - Xbox 360: Xenolith / XenDroid / XenDroid Plus (aX360e descontinuado)
 - Pre-configs de fabrica vao seguir este stack (shaders, fullscreen,
   auto-load state) por emulador.
+
+## Requisito: controle virtual editavel (o unico recurso herdado do GameHub)
+O dono do projeto conseguiu criar/editar controle virtual no GameHub, mas NAO
+no GameNative. Decisao: o Revolution Arcade entrega o proprio controle
+virtual editavel, como overlay do front-end (nao depende do emulador):
+- **Editor estilo GameHub**: arrastar, redimensionar e editar cada botao/
+  analgico/D-pad em tempo real, salvar varios layouts
+- **Overlay do Revolution Arcade**: aparece por cima de qualquer emulador
+  (GameNative, GameHub, RetroArch, avulso) — um editor so para tudo
+- Layouts salvos por sistema (e global), na pasta layout/ (ja criada)
+- Semi-transparente, multitouch, com opcoes de tamanho/opacidade
+- Prioridade nas pre-configs da Etapa 1 (junto do RetroArch)
