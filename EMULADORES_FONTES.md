@@ -140,3 +140,17 @@ e controle virtual):
     a mesma disposicao fisica
 - O layout virtual de fabrica (soco/chute fraco-medio-forte, manche 2,
   start/select) segue esta mesma fisica, para transicao sem re-aprender
+
+## Regra universal de controle (RetroArch + emuladores avulso)
+Em TODOS os jogos dos emuladores (RetroArch e avulso), o controle segue o
+padrao arcade de 6 + 2:
+- **6 botoes estilo arcade** (2 fileiras): A/B/C + X/Y/Z — no mapeamento
+  fisico do fighter stick; no virtual, soco/chute fraco-medio-forte
+- **+ 2 botoes dedicados**: 1 START e 1 SELECT (SELECT funciona como COIN
+  nos jogos de arcade MAME/HBMAME/FBNeo)
+- Aplicado de fabrica nas pre-configs: RetroArch (cores RetroPad B/A/Y/X
+  mapeados para o padrao arcade + L1/R1) e cada emulador avulso
+- Gamepads fisicos (USB/Bluetooth/Zero Delay) sao mapeados 1:1 nessa
+  disposicao; controle virtual do front-end usa a mesma fisica
+- Console de menos botoes (SNES, NES, Mega Drive): os 6 fisicos existem,
+  o jogo usa quantos precisar; nada fica sem botao
