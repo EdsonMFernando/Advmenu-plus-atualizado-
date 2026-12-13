@@ -84,3 +84,21 @@ GameHub embutido, para cobrir Mali/MediaTek e processadores fracos e potentes:
 - **Licenca**: GPL -> o Revolution Arcade distribuido segue open-source,
   com creditos a GunaCharanTeja/WinlatorMali, Producdevity/GameHub Lite,
   Wine e Box64 no ABOUT
+
+## DECISAO 2026-12: GameNative e o motor PC principal
+- Base do motor embutido: **GameNative** (github.com/utkarshdalal/GameNative,
+  open-source, 12.4k stars, v1.4.2+; Steam/Epic/GOG/Amazon integrados;
+  leve e performatico ate em GPU Mali)
+- **GameHub e Winlator deixam de ser motores** do Revolution Arcade
+- **Mesclagem no GameNative** (todos open-source/GPL):
+  * Drivers de GPU do GameHub/Winlator: Turnip (Adreno) e stack Mali/DXML
+    (WinlatorMali Bionic) -> entram no auto-download do motor
+  * Componentes uteis do Winlator: Box64/tuning, renderizador EGL nativo
+    (para Mali e chips fracos)
+  * Componentes uteis do GameHub: containers e perfis TecnoParrot
+- **Deteccao**: PC/Windows -> GameNative (1), GameHub (2, fallback),
+  Peanut (nativo, jogos cobertos), motor embutido (Etapa 2)
+- **Vision norte (video "roda de tudo")**: Revolution Arcade = um app so,
+  roda de tudo, mais evoluido: arcade completo (MAME/HBMAME/TecnoParrot),
+  Xbox/Xbox360, temas em tempo real, snapshots em video, ON/OFF de pastas,
+  abertura direta, fontes abertos.
