@@ -106,3 +106,18 @@ O controle virtual padrao do Revolution Arcade nasce com este layout
 - Este layout sai de fabrica para sistemas de luta/arcade (MAME, HBMAME,
   CPS-1/2/3, Neo Geo, Type X, Nesica); consoles recebem layout de gamepad
   classico (A/B/X/Y) editavel pelo mesmo editor
+
+## Controle fisico de referencia: Arcade Fighter Stick (DIY/joystick arcade)
+Imagem enviada pelo dono: stick com bola (bat top), 6 botoes de frente
+2x3 (X/A verdes+vermelhos, Y/B azul+amarelo, Z-L1/C-R1 pretos) e
+SELECT + START no topo.
+- **Mapeamento fisico de fabrica** (joystick USB Zero Delay/JAMMA e
+  Bluetooth): stick -> direcionais; 6 botoes -> MAME layout padrao
+  (luzes de teste: A/B/C = socos, X/Y/Z = chutes, equivalente ao
+  layout virtual de fliperama ja definido)
+- START/SELECT fisicos -> Start/Select/Insert Coin do MAME
+- Suporte simultaneo: joystick fisico + controle virtual (overlay)
+  + gamepad Bluetooth, tudo mapeado na mesma camada de input
+- O layout virtual de fliperama (soco/chute fraco-medio-forte) espelha
+  exatamente a disposicao fisica desse stick — quem aprende em um,
+  joga no outro
