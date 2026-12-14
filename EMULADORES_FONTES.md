@@ -154,3 +154,15 @@ padrao arcade de 6 + 2:
   disposicao; controle virtual do front-end usa a mesma fisica
 - Console de menos botoes (SNES, NES, Mega Drive): os 6 fisicos existem,
   o jogo usa quantos precisar; nada fica sem botao
+
+## Configuracao rapida estilo GameHub (durante o jogo)
+O dono confirmou: chamar a funcao de CONFIGURACAO RAPIDA do jeito facil
+estilo GameHub funciona maravilhosamente bem dentro do GameNative.
+- A configuracao rapida fica DISPONIVEL EM JOGO (menu de bolso), com o
+  visual/facilidade do GameHub:
+  * ajustes de video (fullscreen, filtro, resolucao)
+  * ajustes de controle (layout do controle virtual, opacidade)
+  * audio, desempenho e velocidade
+- Chamada por botao dedicado no overlay do Revolution Arcade (ou gesto),
+  valida para GameNative, GameHub e emuladores compativeis
+- Entra junto do editor de controle virtual (etapa RetroArch pre-config)
