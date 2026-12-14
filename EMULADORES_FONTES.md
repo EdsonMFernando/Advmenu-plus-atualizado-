@@ -180,3 +180,22 @@ estilo GameHub funciona maravilhosamente bem dentro do GameNative.
   e volta ao front-end
 - Entregas parciais continuam (APK estavel a cada build), mas a etiqueta
   de "pronto" so vale com o padrao acima
+
+## PS3 e PS4 em Mali — confirmado (varredura 14/12/2026)
+- **ARMSX3 1.8/1.8.2** (11/12/2026): suporte oficial ao **driver MaliSX2**
+  (Vulkan da bmdhacks para GPUs Arm Mali). MaliSX2 0.7.0 sai junto, com
+  compatibilidade ARMSX3, LSFG e correcao de vazamento de memoria (tela
+  preta em sessoes longas de PS3). Cobre Mali-G31 a G720 (inclui G57/G68/
+  G610/G615/G715 — o Dimensity do Edge 40 Neo tem G615!)
+  * O driver aparece em primeiro na lista de drivers e instala pelo proprio
+    app; shaders nativos 16-bit e blending no tile
+  * ARMSX3 1.8.2 ainda roda **Namco System 357/369** (Tekken 6, Tekken Tag 2,
+    Gundam Extreme Vs, Taiko no Tatsujin) de romsets cAm — arcade PS3-based!
+- **PS4**: ShadPS4 portado para Android (APK; Bloodborne rodando) e fork
+  **BachataS4 0.2.2** ativo — o Revolution Arcade ja detecta ambos
+- **Acao no projeto**:
+  * Auto-download de drivers: MaliSX2 0.7.0+ entra para GPUs Mali
+    (junto de Turnip p/ Adreno e stack Mali do WinlatorMali)
+  * PS3: ARMSX3 continua o principal (1.8.2+); arcade Namco 357/369 entra
+    no catalogo arcade
+  * PS4: BachataS4/ShadPS4 seguem detectados; pre-config na etapa 1
