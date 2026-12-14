@@ -166,3 +166,17 @@ estilo GameHub funciona maravilhosamente bem dentro do GameNative.
 - Chamada por botao dedicado no overlay do Revolution Arcade (ou gesto),
   valida para GameNative, GameHub e emuladores compativeis
 - Entra junto do editor de controle virtual (etapa RetroArch pre-config)
+
+## ALVO FINAL (decisao do dono, 14/12/2026)
+- **Prazo total: 2 meses** para o Revolution Arcade completo
+- **Padrao de qualidade: sem bugs, sem travamentos, sem lag, sem gambiarra**
+- **Referencia visual/comportamental**: sistema "roda de tudo" do video
+  (ADEUS VARIOS EMULADORES) — copia fiel na fluidez e facilidade, porem
+  MAIS COMPLETO: arcade fisico (MAME/HBMAME/TecnoParrot), Xbox/Xbox360,
+  roda de wheels estilo fliperama com MULTIJOGOS, temas em tempo real,
+  snapshots em video, motor Windows embutido, fontes abertos
+- Cada etapa entra SO quando estiver estavel (sem "provisorio" acumulado):
+  antes de marcar como pronto, testar abertura direta, snapshot, controle
+  e volta ao front-end
+- Entregas parciais continuam (APK estavel a cada build), mas a etiqueta
+  de "pronto" so vale com o padrao acima
