@@ -232,3 +232,21 @@ Arcade NAO o substitui, mas serve de referencia de UX:
   VideoCardz, GitHub/gitlab dos projetos
 - Regra: toda varredura futura (a cada status) confere versoes novas dos
   emuladores do stack e novos drivers Mali antes das etapas seguintes
+
+## Suporte multi-GPU (regra do dono: nao so Mali)
+O Revolution Arcade tem que funcionar em TODOS os processadores Android:
+- **MediaTek Dimensity/Helio (GPU Mali)**: MaliSX2 0.7.1+ (auto-download,
+  G31 a G720), stack Mali/DXML do WinlatorMali para o motor PC
+- **Snapdragon (GPU Adreno)**: driver Turnip (auto-download) + perfil
+  de desempenho Adreno por emulador
+- **Samsung Exynos (GPU Xclipse/AMD RDNA2 ou Mali)**: perfil Xclipse
+  (driver Turnip funciona em Xclipse em varios casos) + MaliSX2 quando Mali
+- **Google Tensor (GPU Mali)**: MaliSX2 (G715/G720)
+- **PowerVR (MediaTek antigos)**: perfil de compatibilidade (GameNative
+  esta preparando fixes para PowerVR/Xclipse)
+- **Kirin (Huawei, Mali)**: MaliSX2 quando o Android permitir
+- Regra de projeto: cada pre-config de emulador escolhe automaticamente o
+  driver/perfil pela GPU detectada (Mali -> MaliSX2, Adreno -> Turnip,
+  Xclipse -> Turnip quando aplicavel), sem configuracao manual
+- Testes de desempenho (etapa 7 e release): validar em Mali G615 e em
+  Adreno antes de marcar "pronto"
