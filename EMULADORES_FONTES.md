@@ -199,3 +199,17 @@ estilo GameHub funciona maravilhosamente bem dentro do GameNative.
   * PS3: ARMSX3 continua o principal (1.8.2+); arcade Namco 357/369 entra
     no catalogo arcade
   * PS4: BachataS4/ShadPS4 seguem detectados; pre-config na etapa 1
+
+## Referencia de front-end: ES-DE (EmulationStation Desktop Edition)
+Ultima versao estavel: **3.5.0** (30/09/2026); 3.5.1 em desenvolvimento.
+O ES-DE e outro front-end multi-emulador (desktop/Android) — o Revolution
+Arcade NAO o substitui, mas serve de referencia de UX:
+- **Tela dupla no Android**: escolher em qual tela abrir cada jogo/sistema
+  (por sistema e por jogo) — util para aparelhos com segunda tela
+- **Navegacao sem travadas**: eventos de navegacao non-blocking (menos
+  stutter ao navegar sistemas e listas) — principio que o zero-loading do
+  Revolution Arcade ja segue
+- Suporte amplo a emuladores standalone (mesma filosofia de deteccao do
+  nosso front-end)
+- Aplicavel: preferencia de tela por sistema/jogo entra como opcao no
+  ON/OFF se o aparelho for dual-screen
