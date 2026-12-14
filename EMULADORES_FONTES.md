@@ -250,3 +250,20 @@ O Revolution Arcade tem que funcionar em TODOS os processadores Android:
   Xclipse -> Turnip quando aplicavel), sem configuracao manual
 - Testes de desempenho (etapa 7 e release): validar em Mali G615 e em
   Adreno antes de marcar "pronto"
+
+## Consoles portateis / handhelds (decisao do dono)
+O Revolution Arcade roda em portateis Android e considera-os publico-alvo
+de primeira classe (nao so celulares):
+- **Android handhelds**: AYN Odin 2/Portal, Anbernic RG556/RG55X/RG Cube/
+  RG406, Retroid Pocket 4/5, AYANEO Pocket (Air/Air Pro/S2), Miyoo, TrimUI,
+  Legion Go (modo Android quando aplicavel) e similares
+  * Perfis padrao: controle fisico integrado mapeado 1:1 (padrao arcade
+    6+2), orientacao horizontal, o controle virtual fica OCULTO quando o
+    aparelho tem gamepad fisico (opcional ligar no editor)
+  * Ajuste automatico de resolucao/DPI da roda para telas 16:9/4:3/1:1
+- **PC handhelds** (Steam Deck, ROG Ally, Legion Go, MSI Claw):
+  o Revolution Arcade roda em modo desktop/PC (front-end roda em Linux/
+  Windows via emulacao de ambiente), com as mesmas rodas de arcade;
+  no Steam Deck o caminho natural e a build Linux do front-end
+- Deteccao automatica: gamepad fisico presente -> overlay de controle
+  virtual desligado por padrao; sem gamepad -> overlay ligado
