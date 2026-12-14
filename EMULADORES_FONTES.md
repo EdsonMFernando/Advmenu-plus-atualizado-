@@ -213,3 +213,22 @@ Arcade NAO o substitui, mas serve de referencia de UX:
   nosso front-end)
 - Aplicavel: preferencia de tela por sistema/jogo entra como opcao no
   ON/OFF se o aparelho for dual-screen
+
+## Varredura Mali/ecossistema (14/12/2026 — sites BR e internacionais)
+- **MaliSX2 0.7.1** (14/12/2026, bmdhacks): driver Vulkan para Mali em
+  Android/Linux, carregado por emuladores que aceitam drivers custom:
+  **ARMSX2 (PS2), ARMSX3 (PS3), Dolphin (GC/Wii), Eden (Switch), hakuX
+  (Xbox) e Vita3K-Plus (Vita)** — roda em mais kernels Android, indexa
+  draws do ARMSX2 em uma chamada e vem com profile de velocidade novo
+  * Cobertura: Mali-G31, G51, G52, G57, G610, G615/G68, G715, G720
+- **Revolution Arcade acompanha**: MaliSX2 no auto-download para TODAS
+  as GPUs Mali (G31+); emuladores acima aceitam o driver no proprio app
+- **Contexto 2026 (Android Authority, 29/11/2026)**: 2026 foi o ano mais
+  movimentado da emulacao Android (original Xbox, PS2, PS3 e PC);
+  IA acelerou projetos bons, mas tambem gerou apps apressados — o
+  Revolution Arcade so adota emuladores com comunidade e releases ativas
+- Fontes de acompanhamento continuo: EmuTalk (releases semanais),
+  Android Authority, TudoCelular, Mobile Gamer, Autoridade Tech,
+  VideoCardz, GitHub/gitlab dos projetos
+- Regra: toda varredura futura (a cada status) confere versoes novas dos
+  emuladores do stack e novos drivers Mali antes das etapas seguintes
