@@ -102,3 +102,15 @@ GameHub embutido, para cobrir Mali/MediaTek e processadores fracos e potentes:
   roda de tudo, mais evoluido: arcade completo (MAME/HBMAME/TecnoParrot),
   Xbox/Xbox360, temas em tempo real, snapshots em video, ON/OFF de pastas,
   abertura direta, fontes abertos.
+
+## ATUALIZACAO 2026-12 (decisao final do dono): GameHub e o motor PC
+Teste pratico do dono: GameNative e Winlator sao muito dificeis de
+configurar ("da muita dor de cabeca"); GameHub e muito mais facil.
+- **Motor PC principal: GameHub** (facil de configurar, funciona de verdade)
+- **GameNative**: fallback/opcao (se instalado, o front-end detecta)
+- **Winlator**: FORA (nem produto nem base)
+- **Motor embutido (Etapa 2)**: base **GameHub Lite**, com a facilidade de
+  configuracao que o dono aprovou (configuracao rapida em jogo, controle
+  virtual editavel) + drivers Mali/Turnip do WinlatorMali no auto-download
+- Regra de projeto: facilidade de configuracao vence performance bruta —
+  o emulador que o dono consegue configurar sozinho e o emulador certo
