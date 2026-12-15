@@ -304,3 +304,21 @@ dispositivos Android:
 - Multijogador: ate 4+ controles simultaneos (arcade 2P, consoles 4P)
 - Aparelhos: celular, tablet, handheld, TV/Box, projetor, automotivo — o
   mesmo reconhecimento universal em todos
+
+## Telas e exibicao: universalidade visual (decisao do dono)
+O Revolution Arcade se adapta a TODAS as telas e modos de exibicao:
+- **Tipos**: LED, LCD, Plasma, OLED, projetores (com correcao de escala)
+- **Resolucoes**: SD/HD pronto, Full HD, 2K, 4K e 8K — assets da roda
+  (wheels, temas, snapshots) em vetor/escala automatica, sem pixelar
+  em 4K/8K e sem pesar em aparelhos fracos (modo leve usa SD/HD)
+- **Proporcoes**: 16:9, 4:3, 21:9, 1:1, rotacao automatica para fliperama
+  vertical (CRT rotativo) e telas verticais
+- **Oculos de realidade virtual**: os aparelhos VR Android (ex: Oculus/
+  Quest via streaming, Gear VR, Cardboard) exibem o front-end em tela
+  virtual gigante — jogo e roda em ambiente de cinema/cabine de fliperama
+  (suporte via apps de streaming VR; etapa posterior a release final)
+- **Holografia/projecao especial**: a arquitetura de escala automatica e
+  proporcao variavel ja atende exibicoes nao convencionais; VR/hologramas
+  entram como experimental pos-release
+- Prioridade: 1) celulares/handhelds/TV, 2) 4K/8K (escala vetorial),
+  3) VR (pos-release)
