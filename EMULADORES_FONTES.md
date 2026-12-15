@@ -322,3 +322,25 @@ O Revolution Arcade se adapta a TODAS as telas e modos de exibicao:
   entram como experimental pos-release
 - Prioridade: 1) celulares/handhelds/TV, 2) 4K/8K (escala vetorial),
   3) VR (pos-release)
+
+## FUTURE-PROOF (regra do dono): toda tecnologia de hoje e do futuro
+O Revolution Arcade deve funcionar nas tecnologias de hoje E nas que
+forem criadas daqui pra frente:
+- **Arquitetura preparada**: perfis automaticos por dispositivo (GPU,
+  tela, entrada, desempenho) em vez de listas fixas — aparelho novo entra
+  sem codigo novo, o front-end detecta e escolhe o perfil
+- **Assets vetoriais + escalaveis**: temas/wheels/snapshots nao envelhecem
+  com novas resolucoes (8K, tela dobravel, rollable, holografica)
+- **Drivers por auto-download**: quando sair driver novo (MaliSX2, Turnip,
+  proximos), o front-end atualiza sem nova versao do app
+- **Novos emuladores**: a deteccao por prefixo + registro em EMULADORES_
+  FONTES.md permite adicionar qualquer emulador novo (2027, 2028...) com
+  varredura periodica de releases
+- **Novos tipos de entrada**: qualquer gamepad/dispositivo HID reconhecido;
+  padrao arcade 6+2 como base de mapeamento
+- **Novas GPUs/SoCs**: perfis por caracteristica (Vulkan, APIs, RAM),
+  nao por modelo — SoC novo funciona de primeira ou via perfil compat
+- **Varredura periodica**: a cada status do dono, conferir novidades
+  (emuladores, drivers, dispositivos) e atualizar o stack
+- Compromisso: o Revolution Arcade nao fica preso a 2026 — acompanha o
+  ecossistema Android/de emulacao continuamente
