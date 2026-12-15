@@ -267,3 +267,21 @@ de primeira classe (nao so celulares):
   no Steam Deck o caminho natural e a build Linux do front-end
 - Deteccao automatica: gamepad fisico presente -> overlay de controle
   virtual desligado por padrao; sem gamepad -> overlay ligado
+
+## UNIVERSALIDADE (regra do dono): todo aparelho Android
+O Revolution Arcade tem que funcionar em TODOS os dispositivos Android,
+nao apenas nos fortes:
+- Celulares (Samsung, Motorola, Xiaomi, etc.) — topo e intermediarios
+- Handhelds Android (Odin, Anbernic, Retroid, TrimUI, AYANEO, Miyoo...)
+- TVs e TV Box (Fire TV Stick, Mi Box, Box Android TV) — perfil 10 pes,
+  navegacao 100% por controle/controle remoto, sem toque necessario
+- Projetores Android
+- Tablets
+- Automotivos Android (multimedia)
+- Requisitos minimos alvo: Android 7+ , 2 GB RAM (modo leve desliga
+  snapshots em video e efeitos), Android 10+ para experiencias completas
+- Perfis automaticos por aparelho: GPU (MaliSX2/Turnip/compat), tela
+  (proporcao/resolucao), entrada (toque, gamepad fisico, controle remoto),
+  desempenho (modo leve para aparelhos fracos)
+- Nenhum aparelho fica fora: no minimo, o front-end roda e abre jogos
+  dos emuladores compativeis com o aparelho
