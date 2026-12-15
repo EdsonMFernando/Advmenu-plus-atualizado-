@@ -285,3 +285,22 @@ nao apenas nos fortes:
   desempenho (modo leve para aparelhos fracos)
 - Nenhum aparelho fica fora: no minimo, o front-end roda e abre jogos
   dos emuladores compativeis com o aparelho
+
+## Controles: reconhecimento universal (USB, JAMMA, Bluetooth, Wi-Fi)
+O Revolution Arcade reconhece TODOS os tipos de controle, em TODOS os
+dispositivos Android:
+- **USB com fio**: gamepads (Zero Delay/PS3/PS4/Xbox/Switch Pro genericos),
+  fliperama USB, adaptadores JAMMA-USB, teclado/mouse
+  * **JAMMA/arcade USB**: mapeamento de fabrica no padrao arcade 6+2
+    (A/B/C + X/Y/Z + START/SELECT-COIN), joystick = direcionais
+- **Bluetooth**: gamepads (Xbox Series/Switch Pro/8BitDo/Backbone/Razer
+  Kishi BT etc.), tablet/celular/handheld/TV Box
+- **Wi-Fi**: controles que usam rede (Steam Link, Moonlight, protocolos de
+  controle por Wi-Fi) quando o aparelho suportar
+- Deteccao automatica na entrada: o front-end identifica o controle, aplica
+  o mapeamento 1:1 do padrao arcade (sem config manual) e mostra um aviso
+  de controle conectado; com gamepad fisico presente, o controle virtual
+  fica oculto por padrao
+- Multijogador: ate 4+ controles simultaneos (arcade 2P, consoles 4P)
+- Aparelhos: celular, tablet, handheld, TV/Box, projetor, automotivo — o
+  mesmo reconhecimento universal em todos
