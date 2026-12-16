@@ -430,3 +430,24 @@ inicial (15/12/2026) e o que ja confirma:
 - Stack vivo: ARMSX2 (diario), ARMSX3 (1.8.2, 11/12), malisx2 (0.7.1,
   14/12), Bachata-S4, Peanuts Native, GameNative — todos com atividade
   recente; nenhum abandonado
+
+## Varredura GitHub de frontends arcade/emuladores (16/12/2026)
+- **RetroArch 1.22.2** (20/11/2026): versao atual do core multi-emulador
+  — base da etapa RetroArch pre-config do Revolution Arcade
+- **Flycast 2.7** (Dreamcast): localizacao + **Naomi multiscreen** —
+  multijogador em cabines de 2/4 telas (interessante para o arcade fisico)
+- **Provenance**: builds alfa automaticas diarias (16/12) — projeto vivo
+- **ES-DE Android fork (theofficialgman)**: build Android da comunidade
+- **Daijisho**: frontend Android popular com widgets/temas — referencia
+  de UX para temas e roda
+- **EmulatorJS Arcade 1.1.0** (GBAtemp): jogos retro online com amigos
+  (multiplayer online) — recurso futuro interessante, nao prioritario
+- **LCOM Arcade (rodrgds/lcom-ng)**: front-end arcade Android com
+  mosaic de icones, downloads on-demand e APK nativo (out/2026) —
+  referencia para o catalogo on-demand do Revolution Arcade
+- **Arena Arcade (AdrianP2001)**: APK publico arcade 64-bit — referencia
+- **tvbox-arcade-skill (Andersonkesto)**: converte TV Box Rockchip RK322x
+  em arcade dedicado via ADB/RetroArch/Pegasus — valida o perfil TV Box
+- **Conclusao**: nenhuma novidade exige mudanca imediata; RetroArch 1.22.2
+  e Flycast 2.7 (Naomi multiscreen) entram na pre-config; LCOM/EmulatorJS
+  Arcade ficam como referencias de UX/recurso futuro
