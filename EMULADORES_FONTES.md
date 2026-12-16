@@ -381,3 +381,18 @@ inicial (15/12/2026) e o que ja confirma:
 - Acoes aplicadas: GameNative segue no stack (fallback PC, agora com DX12
   em Mali documentado); Frame Generation do Eden e auto-threads do ARMSX2
   entram nos perfis de desempenho (opcoes ON/OFF, padrao automatico)
+
+## Varredura nos parceiros do canal (15/12/2026)
+- **ARMSX2 3.0.3** (10/12/2026, gfbox): estavel recomendada; distribui
+  tarefas pelos nucleos rapidos e GUARDA o melhor ajuste por jogo;
+  **EyeToy usando a camera do aparelho**; overlays no menu rapido;
+  jogos mais rapidos em GPUs Mali
+- **GameNative 1.1.1** (Autoridade Tech, 28/07): DX12 em Mali, MODS,
+  STEAM e EPIC GAMES no celular (login via streaming/box64)
+- Perceber: parceiros de nivel do canal — gfbox, Canaltech, VideoCardz,
+  TugaTech, DLuz Games, VMGameDroid, DroidPorts, EmuHub — entram na
+  rotina de varredura de duas camadas
+- Acoes: perfil PS2 do Revolution Arcade usa ARMSX2 3.0.3+ (auto-threads
+  + ajuste por jogo ja sao o comportamento); EyeToy/camera fica como
+  recurso ON/OFF experimental; GameNative DX12/Mali documentado no stack
+  (fallback PC forte em aparelhos Mali)
