@@ -344,3 +344,20 @@ forem criadas daqui pra frente:
   (emuladores, drivers, dispositivos) e atualizar o stack
 - Compromisso: o Revolution Arcade nao fica preso a 2026 — acompanha o
   ecossistema Android/de emulacao continuamente
+
+## Canal de referencia: Autoridade Tech (@autoridadetech, BR)
+O dono indicou como fonte permanente de novidades Android. Varredura
+inicial (15/12/2026) e o que ja confirma:
+- **PS4 — BachataS4/BachataS4+**: rodando em GPU MALI (06/08), Bloodborne
+  nos celulares (04/08), instalacao de PKG e mais jogos (07/09); The Last
+  of Us e Elden Ring no PS4 Android (video do canal); portal/community em
+  github.com/JICA98/Bachata-S4
+- **Switch — Peanuts Native**: porta nativa (nao emulador classico) que
+  roda jogos de Switch em CELULARES FRACOS (02/12) — candidato forte ao
+  stack do Revolution Arcade para Switch low-end, ao lado de Eden/Strato
+- **Fontes de varredura permanente (a cada status do dono)**:
+  * youtube.com/@autoridadetech (videos e autoridadetech.com.br)
+  * EmuTalk, GitHub releases dos projetos, TudoCelular, Mobile Gamer,
+    VideoCardz, Android Authority
+- Acao: BachataS4+ confirmado para PS4 (detectado); avaliar Peanuts
+  Native como emulador de Switch para aparelhos fracos na pre-config
