@@ -3410,7 +3410,7 @@ public class FrontendActivity extends Activity {
             String alt = null;
             if (sysKey != null) {
                 if (sysKey.startsWith("switch")) {
-                    alt = findEmuByPrefixes(new String[]{"eden", "strato", "sudachi", "citron", "yuzu", "skyline"});
+                    alt = findEmuByPrefixes(new String[]{"peanuts", "eden", "strato", "sudachi", "citron", "yuzu", "skyline"});
                 } else if (sysKey.startsWith("wiiu")) {
                     alt = findEmuByPrefixes(new String[]{"fractal", "cemu"});
                 } else if (sysKey.startsWith("vita") || sysKey.startsWith("psvita")) {
