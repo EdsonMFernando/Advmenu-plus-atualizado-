@@ -396,3 +396,23 @@ inicial (15/12/2026) e o que ja confirma:
   + ajuste por jogo ja sao o comportamento); EyeToy/camera fica como
   recurso ON/OFF experimental; GameNative DX12/Mali documentado no stack
   (fallback PC forte em aparelhos Mali)
+
+## Fontes novas do dono (16/12/2026) — varredura completa
+1. **EmuCR (emucr.com)**: pulsos diarios de releases de TODOS os emuladores
+   (VBA-M, Vita3K, ShadPS4, Stella, PCSX2 2.9.237, RPCS3, PCSX-Redux,
+   NxEmu experimental de Switch, OpenMSX...) — FONTE PRIMARIA para a
+   varredura diaria do Revolution Arcade
+2. **RetroHandhelds (retrohandhelds.gg)**: noticia de handhelds —
+   GammaOS 1.5.1 para Retroid Pocket Duo Lite, Anbernic RG DDS,
+   MANGMI Air X Pro, Legion Go 2 no CES 2027, AYANEO microSD —
+   FONTE para novos handhelds Android e perfis de aparelho
+3. **Obtainium (F-Droid)**: instala/atualiza apps direto das paginas de
+   releases (GitHub/GitLab/APKPure/Telegram/Direct APK...) com
+   notificacao de versao nova — **IDEAL PARA O AUTO-UPDATE**: os
+   emuladores do Revolution Arcade podem ser instalados e atualizados
+   via Obtainium, e o front-end indica quando emulador novo saiu
+4. Reddit r/EmulationOnAndroid e MobileGamer tag emuladores: bloqueiam
+   acesso automatizado — cobertos por varredura por termos (ja funciona)
+- **Integracao no Revolution Arcade**: Obtainium entra no guia de
+  instalacao (o usuario atualiza emuladores com 1 toque); EmuCR e
+  RetroHandhelds entram na rotina de varredura de 2 camadas
