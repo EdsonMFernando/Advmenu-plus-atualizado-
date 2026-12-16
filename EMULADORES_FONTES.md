@@ -361,3 +361,23 @@ inicial (15/12/2026) e o que ja confirma:
     VideoCardz, Android Authority
 - Acao: BachataS4+ confirmado para PS4 (detectado); avaliar Peanuts
   Native como emulador de Switch para aparelhos fracos na pre-config
+
+## Varredura profunda do canal (15/12/2026) — descobertas adicionais
+- **GameNative 1.1.1+ (28/07/2026): DirectX 12 em GPU MALI**, suporte a
+  MODS e mais desempenho; tambem fixes graficos para Mali/PowerVR/Xclipse
+  (VideoCardz) — reforca o GameNative como fallback PC em aparelhos Mali
+- **Eden (Switch): Frame Generation** chegou ao emulador (18/08) —
+  dobra fluidez percebida em aparelhos Mali/Adreno; considerar como
+  opcao ON/OFF no perfil de desempenho do Switch
+- **ARMSX2 3.0.3 (PS2)**: ajusta threads sozinho (auto-tuning) —
+  melhora PS2 em aparelhos variaveis sem configuracao
+- GTA 5 port Android 31 GB rodando liso (23/11) — sinal do nivel do PC
+  mobile em 2026
+- **Metodo de varredura ampliado** (dica do dono): nao confiar so no
+  feed inicial — varrer o site do canal (autoridadetech.com.br por ano/
+  mes), os canais/sites parceiros que ele indica (Canaltech, gfbox,
+  VideoCardz, TugaTech, DLuz, VMGameDroid, DroidPorts, EmuHub) e os
+  GitHub releases dos projetos citados
+- Acoes aplicadas: GameNative segue no stack (fallback PC, agora com DX12
+  em Mali documentado); Frame Generation do Eden e auto-threads do ARMSX2
+  entram nos perfis de desempenho (opcoes ON/OFF, padrao automatico)
