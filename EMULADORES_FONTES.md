@@ -416,3 +416,17 @@ inicial (15/12/2026) e o que ja confirma:
 - **Integracao no Revolution Arcade**: Obtainium entra no guia de
   instalacao (o usuario atualiza emuladores com 1 toque); EmuCR e
   RetroHandhelds entram na rotina de varredura de 2 camadas
+
+## Varredura GitHub (16/12/2026) — releases ativas do stack
+- **ARMSX2 (PS2)**: nightlies DIARIOS ativos (ultimo: nightly-20261214,
+  14/12) — projeto vivo e saudavel
+- **ARMSX2 v3.0.0: "PS2 Mode"** (Android Authority, 01/12): UI alternativa
+  que COPIA o menu do BIOS do PS2 (aquele navegador classico de memoria)
+  * Aplicacao no Revolution Arcade: o "PS2 Mode" entra na GALERIA DE
+    TEMAS como pre-config opcional — nostalgic ON/OFF; e o caminho das
+    rodas estilo fliperama tem aqui mais um modelo comprovado
+- Metodo GitHub: releases/latest da API nao retorna pre-releases/nightly;
+  varredura correta abre a pagina de releases e le tags + datas
+- Stack vivo: ARMSX2 (diario), ARMSX3 (1.8.2, 11/12), malisx2 (0.7.1,
+  14/12), Bachata-S4, Peanuts Native, GameNative — todos com atividade
+  recente; nenhum abandonado
