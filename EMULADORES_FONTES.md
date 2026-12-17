@@ -509,3 +509,24 @@ inicial (15/12/2026) e o que ja confirma:
 - Prioridade: item 1 e o unico com risco real ao modelo do Revolution
   Arcade (sideload); itens 2-5 sao ganhos naturais da arquitetura
   future-proof (perfis + varredura)
+
+## Instalacao na era da verificacao de dev (plano, 17/12/2026)
+Contexto: verificacao global em janeiro 2027 (7 lojas primeiro, demais
+ate marco 2027; no Brasil JA VALE desde 30/09/2026). Aparelhos
+Google-certificados (Android 8+): apps de dev nao-registrado nao
+instalam por padrao; "advanced flow" permite 1x com espera de 1 dia;
+ADB no PC tambem vale; handhelds sem certificacao Google nem sentem.
+**Plano do Revolution Arcade (caminho principal = Play Store)**:
+1. O Revolution Arcade sera distribuido NA PLAY STORE (dev registrado,
+   taxa unica $25, fonte aberta mantida no GitHub) — instalacao normal,
+   sem espera, sem aviso de seguranca, automatico em todos os aparelhos
+2. Emuladores de terceiros: o front-end detecta os instalados e orienta
+   a instalacao dos que faltam via Obtainium/Play quando disponivel;
+   no Android pos-2027, guia claro do "advanced flow" quando necessario
+3. GitHub/APK direto segue como alternativa para quem prefere (com aviso
+   de que exige advanced flow/ADB no Android novo)
+4. Beneficio extra da Play Store: atualizacao automatica do Revolution
+   Arcade, confianca do usuario e visibilidade (catalogo de arcade)
+- Custo: $25 uma unica vez + documento de identidade do dono (Edson)
+- Cronograma: Play Store entra na etapa 9 (release final), ainda no
+  prazo dos 2 meses; antes disso, sideload normal
