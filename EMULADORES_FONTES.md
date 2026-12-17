@@ -451,3 +451,20 @@ inicial (15/12/2026) e o que ja confirma:
 - **Conclusao**: nenhuma novidade exige mudanca imediata; RetroArch 1.22.2
   e Flycast 2.7 (Naomi multiscreen) entram na pre-config; LCOM/EmulatorJS
   Arcade ficam como referencias de UX/recurso futuro
+
+## Varredura: sites e canais YouTube de frontends (16/12/2026)
+- **Cartridge**: novo front-end de emulacao Android (video xWw5Inrkb3g) —
+  monitorar; checar GitHub/temas/tema motor
+- **Jump 1.8**: front-end Android de um dev solo melhorando rapido
+  (video DxTfYL6J73s) — monitorar
+- **RomFlix (ArcadePunks)**: front-end Android retro com catalogo de
+  roms — referencia de catalogo/download
+- **Socket Frontend**: front-end nostalgico (cabine estilo 90s) —
+  referencia estetica para temas de cabine
+- **ES-DE 3.5.0 em handhelds** (AndroGaming, 02/10): os pontos elogiados
+  sao exatamente os nossos — tela dupla por jogo/sistema, integracao com
+  mais emuladores, melhorias no launch do RetroArch; confirma prioridades
+- **Rapster's Guides**: guias de frontends Android — fonte de comparacao
+- **Conclusao**: Cartridge e Jump sao os novos rivais diretos — entrar na
+  rotina de monitoramento; Socket/RomFlix como referencias esteticas e
+  de catalogo; nenhuma novidade exige mudanca imediata no codigo
