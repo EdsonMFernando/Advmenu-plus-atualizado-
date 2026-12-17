@@ -487,3 +487,25 @@ inicial (15/12/2026) e o que ja confirma:
   praticavamos; nenhum rival cobre arcade fisico/MULTIJOGOS/motor PC;
   RetroHrai e o mais forte na estetica minimalista — referencia para a
   galeria de temas (etapa 6)
+
+## AGENDA 2027 (varredura 16/12/2026) — o que agregar ao Revolution Arcade
+1. **Verificacao de desenvolvedores Google (global a partir de 19/11/2027,
+   anunciada nov/2026)**: APKs de fora vao exigir verificacao do dev —
+   ameaca ao sideload de emuladores
+   * AGIR: o Revolution Arcade deve oferecer guia oficial de instalacao
+     avancada (ADB / sideload verificado) e acompanhar o impacto no
+     Obtainium; considerar distribuicao por canal verificado (Play Store)
+     com fonte aberta no GitHub —varredura trimestral da politica
+2. **Android 17: "quase console"** (Google, jogos): melhorias de desempenho
+   para jogos mobile (vazamento NotebookCheck; celular como console)
+   * AGIR: testar perfis no Android 17 quando disponivel no Edge 40 Neo;
+     recursos de jogo do Android 17 podem melhorar o front-end sem custo
+3. **Android 18 em desenvolvimento** (beta antecipado): acompanhar recursos
+   de gaming; manter APK compativel com minimo Android 7 e APIs novas
+4. **Legion Go 2 (CES 2027, Intel Arc G3 Extreme + TMR joysticks)** e
+   novos handhelds: perfis de aparelho novos (RetroHandhelds monitora)
+5. **NxEmu (Switch experimental)** e proximos emuladores: agregar pela
+   deteccao por prefixo quando ficarem usaveis
+- Prioridade: item 1 e o unico com risco real ao modelo do Revolution
+  Arcade (sideload); itens 2-5 sao ganhos naturais da arquitetura
+  future-proof (perfis + varredura)
