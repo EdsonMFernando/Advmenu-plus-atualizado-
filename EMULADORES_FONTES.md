@@ -468,3 +468,22 @@ inicial (15/12/2026) e o que ja confirma:
 - **Conclusao**: Cartridge e Jump sao os novos rivais diretos — entrar na
   rotina de monitoramento; Socket/RomFlix como referencias esteticas e
   de catalogo; nenhuma novidade exige mudanca imediata no codigo
+
+## Varredura internacional de frontends (16/12/2026)
+- **ES-DE (update abr/2026, Android Authority)**: adicionou suporte a
+  emuladores de **Xbox, Xbox 360 e Triforce (arcade Namco)** + Linux ARM.
+  Confirma que Xbox/X360/Triforce sao o caminho do mercado — o Revolution
+  Arcade ja tem hakuX/Xenolith/XenDroid/Triforce no stack e foi ALEM
+  (arcade fisico, MULTIJOGOS, motor PC embutido)
+- **RetroHrai!** (v0.5.1, jun/2026): launcher Android "bonito e simples"
+  (solo dev) — rival direto na simplicidade; monitorar GitHub Releases
+- **iiSU**: citado como top-3 frontend 2026 (HeldGames) — investigar
+- **Sites de comparacao 2026**: HeldGames, RetroBezel, EverythingXiaomi,
+  XDA, RetroSensei, MEFMobile, Emulation General Wiki — entram na rotina
+  de varredura (comparecem rankings; ver se o Revolution Arcade aparece)
+- **Canais YouTube internacionais**: RESET Collection, RetroHrai,
+  RetroDroid, GoldenAge Retro, RetroX — monitorar novidades
+- **Conclusao**: ES-DE confirmou a rota Xbox/X360/Triforce que ja
+  praticavamos; nenhum rival cobre arcade fisico/MULTIJOGOS/motor PC;
+  RetroHrai e o mais forte na estetica minimalista — referencia para a
+  galeria de temas (etapa 6)
