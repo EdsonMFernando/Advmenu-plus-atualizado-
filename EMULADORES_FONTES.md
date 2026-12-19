@@ -530,3 +530,21 @@ ADB no PC tambem vale; handhelds sem certificacao Google nem sentem.
 - Custo: $25 uma unica vez + documento de identidade do dono (Edson)
 - Cronograma: Play Store entra na etapa 9 (release final), ainda no
   prazo dos 2 meses; antes disso, sideload normal
+
+## MESCLADO HBMAME + emuladores: PRONTO E FUNCIONANDO (confirmacao do dono, 19/12/2026)
+O dono confirmou que a mesclagem do HBMAME com os emuladores esta feita
+e funcionando. Estado verificado no codigo (FrontendActivity.java):
+- Pasta "Arcade HBMAME (homebrew/hacks)" integrada aos sistemas
+  (SYSTEM_FOLDERS), ao lado de Arcade MAME, Type X, FinalBurn Neo, PGM
+- Lancamento: emulador hbmame com prioridade; fallback RetroArch
+  (cores arcade) — mesmo padrao dos outros sistemas
+- Port nativo HBMAME 0.289 Fase 2.5 concluida (libhbmemu.a, 116/116
+  arquivos, CI verde na build #143)
+- Ordem do trabalho atualizada: a etapa 3 (HBMAME standalone) fica
+  marcada como MESCLADO PRONTO — restam apenas os toques de integracao
+  final (tema/visual do HBMAME e catalogo homebrew/hacked) que entram
+  junto das etapas 6-8
+- Fila efetiva agora: 1. Release do APK (fix download + validar build
+  161) -> 2. RetroArch + editor de controle + config rapida -> 3.
+  Etapa 1 Windows -> 4. OpenBOR -> 5. Temas -> 6. Motor embutido ->
+  7. Zero-loading -> 8. Release final + fontes
