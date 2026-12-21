@@ -577,3 +577,18 @@ e funcionando. Estado verificado no codigo (FrontendActivity.java):
   contra o guia; ate agora alinhado
 - Builds: #160 segue como ultima run (falha; rebuild pendente) — fix no
   proximo bloco junto da Release do APK
+
+## Atualizacao de versoes dos emuladores do stack (21/12/2026)
+- **ARMSX3 1.9.6** (21/12, hoje): PS3 — Ratchet & Clank: Full Frontal
+  Assault avanca (Acid Refinery), pathfinding de inimigos suave; projeto
+  com releases semanais ativas (jpolo1224)
+- **ARMSX2 nightly-20261220**: PS2 — builds noturnas automatizadas para
+  a comunidade (unsigned); versao estavel continua 3.0.3 (perfil do
+  Revolution Arcade usa 3.0.3+, nightly so para testes)
+- shadPS4 (PS4): pre-release 17/12 — projeto vivo
+- RetroArch 1.22.2 (20/11) e melonDS 1.1 (18/11): sem mudanca
+- Acao: pre-config PS3 passa a aceitar ARMSX3 1.9.6+; restante sem
+  mudanca necessaria na deteccao (prefixos cobrem)
+- Nota: os updates sao absorvidos via Obtainium/Play pelo usuario; o
+  front-end nao precisa de nova versao para cada release de emulador
+  (arquitetura de deteccao por prefixo + varredura)
