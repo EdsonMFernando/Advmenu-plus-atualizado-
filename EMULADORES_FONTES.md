@@ -562,3 +562,18 @@ e funcionando. Estado verificado no codigo (FrontendActivity.java):
   desempenho, padrao automatico quando estavel)
 - Fonte do video: canal BrunoAndroid (@BrunoAndroid) — entra na rotina
   de varredura junto de Autoridade Tech
+
+## Varredura 21/12/2026 (BR e mundo)
+- **PS3 (ARMSX3/RPCS3 Android): Ridge Racer 7 e Black Ops II corrigidos**
+  (NotebookCheck, dez/2026) — compatibilidade PS3 em Android subindo;
+  atualizar ARMSX3 via Obtainium quando a versao com fixes sair estavel
+- **Switch 2 — REALIDADE CONFIRMADA (HeldGames, corrigido 01/10)**:
+  NENHUM jogo comercial de Switch 2 roda em emulador publico; o projeto
+  com builds disponiveis declara nao rodar jogos comerciais nem firmware.
+  **Regra**: Revolution Arcade NAO promete Switch 2 ainda; sistema switch2
+  fica oculto ate existir emulador funcional (varredura trimestral)
+- NxEmu: progress report dez/2026 no r/emulation — experimental, monitorar
+- CodexRetro (BR): guia "emulador por console 2026" — conferir stack
+  contra o guia; ate agora alinhado
+- Builds: #160 segue como ultima run (falha; rebuild pendente) — fix no
+  proximo bloco junto da Release do APK
