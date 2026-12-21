@@ -548,3 +548,17 @@ e funcionando. Estado verificado no codigo (FrontendActivity.java):
   161) -> 2. RetroArch + editor de controle + config rapida -> 3.
   Etapa 1 Windows -> 4. OpenBOR -> 5. Temas -> 6. Motor embutido ->
   7. Zero-loading -> 8. Release final + fontes
+
+## BannerHub 7.0 (video BrunoAndroid, 20/12/2026)
+- BannerHub = GameHub ReVanced do The412Banner: GameHub estendido com
+  bibliotecas GOG/Epic/Amazon, Component Manager, HUD Winlator, controles
+  e configs por jogo, sem conta e com privacidade reforçada
+- Versao nova (video): **Frame Generation** (dobro de FPS percebido) e
+  **SteamOS/120 FPS** no Android; v3.8.1 recente no GitHub (voice chat e
+  audio PC por jogo na 3.8.0)
+- **Integracao no Revolution Arcade**: BannerHub entra como opcao do
+  motor PC (mesma familia GameHub), na ordem: GameHub -> BannerHub ->
+  GameNative -> Peanut. Frame Generation como ON/OFF (perfil de
+  desempenho, padrao automatico quando estavel)
+- Fonte do video: canal BrunoAndroid (@BrunoAndroid) — entra na rotina
+  de varredura junto de Autoridade Tech
