@@ -592,3 +592,11 @@ e funcionando. Estado verificado no codigo (FrontendActivity.java):
 - Nota: os updates sao absorvidos via Obtainium/Play pelo usuario; o
   front-end nao precisa de nova versao para cada release de emulador
   (arquitetura de deteccao por prefixo + varredura)
+
+## Status 24/12/2026
+- **Build APK #161 VERDE (22/12, 13m29s)**: patch Peanuts Native validado;
+  APK estavel de volta (sequencia: #143 ok, #160 falhou sem log, #161 ok)
+- **GameNative usa IA do Snapdragon (NPU)** ao rodar jogos de PC no
+  Android (TudoCelular) — desempenho extra em aparelhos Qualcomm; entra
+  no perfil PC como ganho automatico quando presente; BannerHub/GameHub
+  nao mudam de ordem (GameHub -> BannerHub -> GameNative)
